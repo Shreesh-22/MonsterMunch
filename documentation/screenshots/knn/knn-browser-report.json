@@ -328,7 +328,7 @@
     {
       "name": "four reaction outcomes exercised by real encounters",
       "ok": true,
-      "detail": "[\"incorrect-reject\",\"correct-eat\",\"incorrect-eat\",\"correct-reject\"]"
+      "detail": "[\"incorrect-reject\",\"correct-eat\",\"correct-reject\",\"incorrect-eat\"]"
     },
     {
       "name": "no application console errors",
