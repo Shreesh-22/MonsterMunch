@@ -98,6 +98,7 @@ export class Application {
       case 'leaderboard': this.state.navigate('LEADERBOARD'); break;
       case 'continue-adventure': if(this.matches.length===1)void this.begin(this.matches[0]); break;
       case 'new-adventure': if(!this.sessionBusy&&this.state.snapshot.current==='MAIN_MENU'&&this.matches.length){this.sessionBusy=true;void this.newSession().finally(()=>this.sessionBusy=false);} break;
+      case 'skip-training': void this.skipTraining(); break;
       case 'begin-main-game': if(this.session?.trainingComplete)void this.advance('MAIN_GAME').catch(()=>this.notify('Progress could not be saved. Please try again.','warning')); break;
       case 'back-menu': case 'exit': this.session=null; this.state.navigate('MAIN_MENU'); break;
       case 'dashboard': this.state.navigate('STUDENT_DASHBOARD'); break;
@@ -159,6 +160,13 @@ export class Application {
     if(!this.session)return;
     const next={...this.session,checkpoint,lastSavedAt:new Date().toISOString()};
     await this.repository.save(next);this.session=next;this.state.setProgress(next.tutorialComplete,next.trainingComplete);this.state.navigate(checkpoint);
+  }
+  private async skipTraining():Promise<void>{
+    if(this.state.snapshot.current!=='TRAINING'||!this.session?.tutorialComplete||this.sessionBusy)return;
+    this.sessionBusy=true;
+    try{await this.advance('EXPLORATION');}
+    catch{this.notify('Progress could not be saved. Please try Skip Training again.','warning');}
+    finally{this.sessionBusy=false;}
   }
   private async finishTutorial():Promise<void>{
     if(this.state.snapshot.current!=='TUTORIAL')return;

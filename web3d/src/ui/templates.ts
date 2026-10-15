@@ -54,10 +54,11 @@ export function createTemplates(root: HTMLElement): Record<string, HTMLElement> 
   settings.querySelector('#sp-pane-controls .mmc-keylist')!.innerHTML = [['Move','W A S D / Arrow keys'],['Run','Shift'],['Zoom in / out','Q / E'],['City map','M'],['Day / night','N'],['Collision debug','G'],['Pause / back','Escape']].map(([label,keys])=>`<div class="mmc-keylist__row"><span class="mmc-setting__label">${label}</span><span class="mmc-keylist__keys"><kbd class="mmc-kbd">${keys}</kbd></span></div>`).join('');
   settings.querySelector('.mmc-settings__actions')!.insertAdjacentHTML('afterbegin',button('Cancel','close'));
   mount('SETTINGS',settings,true);
-  const training = panel('Training Lab', '<p class="mmc-body mmc-muted">Your tutorial is complete! Training scenarios are coming soon. Your adventure stays here until real training is ready.</p>');
+  const training = panel('Training Lab', '<p class="mmc-body mmc-muted">Your tutorial is complete! Training scenarios are coming soon. You can skip training and explore the city now.</p>');
   const trainingBody=component('training/training-panel'); trainingBody.querySelector('.mmc-counter__value')!.textContent='No examples yet'; trainingBody.querySelector('.mmc-progress')!.setAttribute('data-value','0');
   trainingBody.querySelectorAll<HTMLButtonElement>('.mmc-classify').forEach(b=>b.disabled=true); trainingBody.querySelector('.mmc-prompt__text')!.textContent='Waiting for a training item.';
   trainingBody.querySelector('.mmc-hint')!.textContent='Training examples are coming soon. No learning has started yet.';
+  training.insertAdjacentHTML('beforeend',button('Skip Training — Explore City','skip-training',true));
   training.append(trainingBody);
   const progress=component('training/training-progress'); progress.querySelector('.mmc-counter__value')!.textContent='No progress yet'; progress.querySelector('.mmc-pips')?.remove(); progress.querySelectorAll('.mmc-num').forEach(p=>p.textContent='—'); progress.querySelectorAll('.mmc-progress').forEach(p=>p.setAttribute('data-value','0')); training.append(progress);
   // Developer-only shortcut: needs a dev build AND ?devSkip in the URL (see documentation/GAME_FLOW.md).

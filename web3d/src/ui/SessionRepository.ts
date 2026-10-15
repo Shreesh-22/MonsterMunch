@@ -5,7 +5,7 @@ export const sessionKey='mmc.sessions.v1';
 export const normalizeName=(name:string)=>name.trim().normalize('NFC').toLocaleLowerCase('en-US');
 export function validSession(value:unknown):value is LocalSession {
  const s=value as LocalSession;
- return !!s && typeof s.id==='string' && !!s.id && typeof s.displayName==='string' && s.displayName.trim().length>0 && s.displayName.length<=32 && typeof s.tutorialComplete==='boolean' && typeof s.trainingComplete==='boolean' && typeof s.lastSavedAt==='string' && Number.isFinite(Date.parse(s.lastSavedAt)) && ['TUTORIAL','TRAINING','TRAINING_COMPLETE','MAIN_GAME','EXPLORATION','RESULTS'].includes(s.checkpoint) && (!s.trainingComplete||s.tutorialComplete) && (s.checkpoint==='TUTORIAL'||s.tutorialComplete) && (!['TRAINING_COMPLETE','MAIN_GAME','EXPLORATION','RESULTS'].includes(s.checkpoint)||s.trainingComplete);
+ return !!s && typeof s.id==='string' && !!s.id && typeof s.displayName==='string' && s.displayName.trim().length>0 && s.displayName.length<=32 && typeof s.tutorialComplete==='boolean' && typeof s.trainingComplete==='boolean' && typeof s.lastSavedAt==='string' && Number.isFinite(Date.parse(s.lastSavedAt)) && ['TUTORIAL','TRAINING','TRAINING_COMPLETE','MAIN_GAME','EXPLORATION','RESULTS'].includes(s.checkpoint) && (!s.trainingComplete||s.tutorialComplete) && (s.checkpoint==='TUTORIAL'||s.tutorialComplete) && (!['TRAINING_COMPLETE','MAIN_GAME','RESULTS'].includes(s.checkpoint)||s.trainingComplete);
 }
 /** Browser-only adapter; replace with an authenticated backend adapter later. Never key records by display name. */
 export class LocalSessionRepository implements SessionRepository {
