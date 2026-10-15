@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Monster Munch City 3D</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><circle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%237a4fd6%22/></svg>">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#7fb7d6;font-family:system-ui,sans-serif}
+  #app{position:fixed;inset:0}
+  #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:#fff;background:#4f8fb5;z-index:10}
+  #loading .bar{width:260px;height:10px;border-radius:5px;background:rgba(255,255,255,.3);overflow:hidden}
+  #loading .fill{height:100%;width:0;background:#fff;transition:width .2s}
+  #hud{position:fixed;top:8px;left:8px;padding:6px 8px;background:rgba(0,0,0,.55);color:#fff;font:12px/1.4 monospace;border-radius:6px;z-index:5;white-space:pre}
+  #quality{position:fixed;top:8px;right:8px;z-index:5}
+  #help{position:fixed;bottom:8px;left:8px;color:#fff;background:rgba(0,0,0,.45);padding:4px 8px;border-radius:6px;font-size:12px;z-index:5}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="loading"><div id="loadText">Loading Monster Munch City…</div><div class="bar"><div class="fill" id="loadFill"></div></div></div>
+<div id="hud"></div>
+<select id="quality"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+<div id="help">WASD / Arrow keys to move · Shift to run · Q/E zoom · N day/night · G collision</div>
+<div id="toast" style="position:fixed;bottom:40px;left:50%;transform:translateX(-50%);background:rgba(20,20,30,.8);color:#fff;padding:8px 14px;border-radius:8px;font:14px system-ui;z-index:6;display:none;max-width:80vw;text-align:center"></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,463 @@
+{
+ "districts": {
+  "maple_hill": {
+   "objects": 88,
+   "by_collection": {
+    "01_Terrain": 11,
+    "02_Roads": 9,
+    "03_Sidewalks": 6,
+    "05_Water": 4,
+    "06_Buildings": 4,
+    "07_Vegetation": 46,
+    "08_Street_Details": 4,
+    "09_Lighting": 4
+   },
+   "buildings": [
+    "Apartments_A",
+    "House_K",
+    "Townhouses_B",
+    "Apartments_B"
+   ],
+   "bridges": [],
+   "cars": [],
+   "lamps": 4,
+   "trees": 31,
+   "water": [
+    "Shore_Foam__-2_-2",
+    "Shore_Foam__-3_-2",
+    "Shore_Foam__-3_-3",
+    "Shore_Foam__-2_-3"
+   ]
+  },
+  "residential_south": {
+   "objects": 117,
+   "by_collection": {
+    "01_Terrain": 13,
+    "02_Roads": 8,
+    "03_Sidewalks": 6,
+    "04_Bridges": 2,
+    "05_Water": 5,
+    "06_Buildings": 4,
+    "07_Vegetation": 69,
+    "08_Street_Details": 3,
+    "09_Lighting": 7
+   },
+   "buildings": [
+    "House_G",
+    "Cottage_H",
+    "House_I",
+    "House_J"
+   ],
+   "bridges": [
+    "Bridge_South_St",
+    "Bridge_Maple_Ln"
+   ],
+   "cars": [],
+   "lamps": 7,
+   "trees": 55,
+   "water": [
+    "Shore_Foam__-1_-2",
+    "Shore_Foam__-1_-3",
+    "Shore_Foam__0_-3",
+    "Shore_Foam__0_-2",
+    "Shore_Foam__0_-4"
+   ]
+  },
+  "harbor": {
+   "objects": 137,
+   "by_collection": {
+    "01_Terrain": 16,
+    "02_Roads": 10,
+    "03_Sidewalks": 6,
+    "04_Bridges": 1,
+    "05_Water": 5,
+    "06_Buildings": 2,
+    "07_Vegetation": 86,
+    "08_Street_Details": 7,
+    "09_Lighting": 4
+   },
+   "buildings": [
+    "Community_Center",
+    "Shopping_Plaza"
+   ],
+   "bridges": [
+    "Bridge_Harbor"
+   ],
+   "cars": [
+    "Prop_Van_Delivery_011"
+   ],
+   "lamps": 4,
+   "trees": 73,
+   "water": [
+    "Shore_Foam__1_-2",
+    "Shore_Foam__1_-4",
+    "Shore_Foam__2_-4",
+    "Shore_Foam__2_-3",
+    "Shore_Foam__1_-3"
+   ]
+  },
+  "wharf_food_street": {
+   "objects": 163,
+   "by_collection": {
+    "01_Terrain": 17,
+    "02_Roads": 7,
+    "03_Sidewalks": 10,
+    "04_Bridges": 2,
+    "05_Water": 10,
+    "06_Buildings": 8,
+    "07_Vegetation": 81,
+    "08_Street_Details": 25,
+    "09_Lighting": 3
+   },
+   "buildings": [
+    "Burger_Diner",
+    "Pizza_Shop",
+    "Fries_Kiosk",
+    "Townhouses_A",
+    "Bakery",
+    "Cafe_Corner",
+    "Grocery_Market",
+    "Ice_Cream"
+   ],
+   "bridges": [
+    "Bridge_W_Ave",
+    "Footbridge_Wharf"
+   ],
+   "cars": [
+    "Prop_Van_Delivery_010"
+   ],
+   "lamps": 3,
+   "trees": 44,
+   "water": [
+    "West_Water",
+    "West_Pond",
+    "West_Walls",
+    "West_Waterfall",
+    "West_Splash",
+    "West_Lilies",
+    "Shore_Foam__-3_0",
+    "Shore_Foam__-3_-1",
+    "Shore_Foam__-2_-1",
+    "Shore_Foam__-2_0"
+   ]
+  },
+  "central_plaza": {
+   "objects": 157,
+   "by_collection": {
+    "01_Terrain": 8,
+    "02_Roads": 16,
+    "03_Sidewalks": 9,
+    "04_Bridges": 1,
+    "05_Water": 2,
+    "06_Buildings": 11,
+    "07_Vegetation": 54,
+    "08_Street_Details": 26,
+    "09_Lighting": 30
+   },
+   "buildings": [
+    "Burger_Diner_RoofBurger",
+    "Pizza_Slice_Sign",
+    "Academy",
+    "Shop_E3",
+    "Supermart",
+    "Shop_S1",
+    "Corner_Store",
+    "Shop_E2",
+    "Shop_S2",
+    "Cottage_C",
+    "House_D"
+   ],
+   "bridges": [
+    "Bridge_Food_Rd"
+   ],
+   "cars": [],
+   "lamps": 30,
+   "trees": 27,
+   "water": [
+    "Shore_Foam__-1_-1",
+    "Shore_Foam__0_-1"
+   ]
+  },
+  "lake_park": {
+   "objects": 88,
+   "by_collection": {
+    "01_Terrain": 7,
+    "02_Roads": 9,
+    "03_Sidewalks": 6,
+    "04_Bridges": 1,
+    "05_Water": 8,
+    "06_Buildings": 2,
+    "07_Vegetation": 33,
+    "08_Street_Details": 19,
+    "09_Lighting": 3
+   },
+   "buildings": [
+    "Gazebo",
+    "Park_Greenhouse"
+   ],
+   "bridges": [
+    "Footbridge_Park"
+   ],
+   "cars": [
+    "Prop_Car_White_000",
+    "Prop_Car_Red_001",
+    "Prop_Car_Mint_002",
+    "Prop_Car_Blue_003",
+    "Prop_Car_Red_004",
+    "Prop_Car_White_005",
+    "Prop_Car_Blue_006",
+    "Prop_Car_Red_007",
+    "Prop_Car_White_008",
+    "Prop_Van_Delivery_009"
+   ],
+   "lamps": 3,
+   "trees": 29,
+   "water": [
+    "Park_Water",
+    "Park_Pond",
+    "Park_Walls",
+    "Park_Waterfall",
+    "Park_Splash",
+    "Park_Lilies",
+    "Shore_Foam__1_-1",
+    "Shore_Foam__1_0"
+   ]
+  },
+  "learning_isle": {
+   "objects": 65,
+   "by_collection": {
+    "01_Terrain": 9,
+    "02_Roads": 5,
+    "03_Sidewalks": 6,
+    "04_Bridges": 1,
+    "05_Water": 2,
+    "06_Buildings": 1,
+    "07_Vegetation": 35,
+    "08_Street_Details": 4,
+    "09_Lighting": 2
+   },
+   "buildings": [
+    "Library"
+   ],
+   "bridges": [
+    "Bridge_Learning"
+   ],
+   "cars": [],
+   "lamps": 2,
+   "trees": 22,
+   "water": [
+    "Shore_Foam__-2_1",
+    "Shore_Foam__-2_2"
+   ]
+  },
+  "academy_labs": {
+   "objects": 127,
+   "by_collection": {
+    "01_Terrain": 11,
+    "02_Roads": 6,
+    "03_Sidewalks": 10,
+    "04_Bridges": 1,
+    "05_Water": 3,
+    "06_Buildings": 2,
+    "07_Vegetation": 84,
+    "08_Street_Details": 9,
+    "09_Lighting": 1
+   },
+   "buildings": [
+    "Research_Lab",
+    "Greenhouse"
+   ],
+   "bridges": [
+    "Footbridge_Academy"
+   ],
+   "cars": [],
+   "lamps": 1,
+   "trees": 63,
+   "water": [
+    "Shore_Foam__0_1",
+    "Shore_Foam__-1_1",
+    "Shore_Foam__-1_2"
+   ]
+  },
+  "observatory_heights": {
+   "objects": 99,
+   "by_collection": {
+    "01_Terrain": 13,
+    "02_Roads": 6,
+    "03_Sidewalks": 4,
+    "05_Water": 10,
+    "06_Buildings": 4,
+    "07_Vegetation": 55,
+    "08_Street_Details": 6,
+    "09_Lighting": 1
+   },
+   "buildings": [
+    "Lab_Annex",
+    "Research_Annex_2",
+    "Observatory",
+    "Innovation_Pavilion"
+   ],
+   "bridges": [],
+   "cars": [],
+   "lamps": 1,
+   "trees": 40,
+   "water": [
+    "Obs_Water",
+    "Obs_Pond",
+    "Obs_Walls",
+    "Obs_Waterfall",
+    "Obs_Splash",
+    "Obs_Lilies",
+    "Shore_Foam__1_1",
+    "Shore_Foam__2_1",
+    "Shore_Foam__2_2",
+    "Shore_Foam__1_2"
+   ]
+  }
+ },
+ "collections": {
+  "01_Terrain": {
+   "objects": 73,
+   "exported": 72,
+   "not_exported": {
+    "hidden template": 1
+   }
+  },
+  "02_Roads": {
+   "objects": 5,
+   "exported": 5,
+   "not_exported": {}
+  },
+  "03_Sidewalks": {
+   "objects": 5,
+   "exported": 5,
+   "not_exported": {}
+  },
+  "04_Bridges": {
+   "objects": 9,
+   "exported": 9,
+   "not_exported": {}
+  },
+  "05_Water": {
+   "objects": 20,
+   "exported": 19,
+   "not_exported": {
+    "replaced in game": 1
+   }
+  },
+  "06_Buildings": {
+   "objects": 38,
+   "exported": 38,
+   "not_exported": {}
+  },
+  "07_Vegetation": {
+   "objects": 551,
+   "exported": 538,
+   "not_exported": {
+    "hidden template": 13
+   }
+  },
+  "08_Street_Details": {
+   "objects": 128,
+   "exported": 95,
+   "not_exported": {
+    "hidden template": 32,
+    "non-mesh": 1
+   }
+  },
+  "09_Lighting": {
+   "objects": 58,
+   "exported": 55,
+   "not_exported": {
+    "non-mesh": 3
+   }
+  },
+  "10_Cameras": {
+   "objects": 6,
+   "exported": 0,
+   "not_exported": {
+    "non-mesh": 6
+   }
+  },
+  "11_Animation_Controllers": {
+   "objects": 3,
+   "exported": 0,
+   "not_exported": {
+    "hidden template": 1,
+    "non-mesh": 2
+   }
+  },
+  "12_Water_Animation": {
+   "objects": 30,
+   "exported": 0,
+   "not_exported": {
+    "replaced in game": 29,
+    "non-mesh": 1
+   }
+  },
+  "16_Ambient_VFX": {
+   "objects": 5,
+   "exported": 0,
+   "not_exported": {
+    "replaced in game": 5
+   }
+  },
+  "18_Gameplay_Zones": {
+   "objects": 7,
+   "exported": 0,
+   "not_exported": {
+    "hidden template": 7
+   }
+  }
+ },
+ "excluded": [
+  "05_Water/Sea: replaced in game",
+  "08_Street_Details/Statue_Pedestal_Anchor: non-mesh",
+  "09_Lighting/Key_Sun: non-mesh",
+  "09_Lighting/Fill_Cool: non-mesh",
+  "09_Lighting/Rim_Warm: non-mesh",
+  "10_Cameras/ISO_Camera: non-mesh",
+  "10_Cameras/ISO_Camera_Overview: non-mesh",
+  "10_Cameras/TopDown_Camera_Overview: non-mesh",
+  "10_Cameras/Preview_Cam_Water: non-mesh",
+  "10_Cameras/Preview_Cam_Fountain: non-mesh",
+  "10_Cameras/Preview_Cam_Wharf: non-mesh",
+  "11_Animation_Controllers/FX_Wind_Field: non-mesh",
+  "11_Animation_Controllers/FX_Turbulence_Field: non-mesh",
+  "12_Water_Animation/Ocean_Surface: replaced in game",
+  "12_Water_Animation/FX_Droplet: replaced in game",
+  "12_Water_Animation/FX_Fountain_Splash: replaced in game",
+  "12_Water_Animation/FX_Park_Waterfall_Spray: replaced in game",
+  "12_Water_Animation/FX_West_Waterfall_Spray: replaced in game",
+  "12_Water_Animation/FX_Obs_Waterfall_Spray: replaced in game",
+  "12_Water_Animation/FX_Park_Waterfall_Mist: replaced in game",
+  "12_Water_Animation/FX_West_Waterfall_Mist: replaced in game",
+  "12_Water_Animation/FX_Obs_Waterfall_Mist: replaced in game",
+  "12_Water_Animation/Fountain_Jets_Root: non-mesh",
+  "12_Water_Animation/Fountain_Jet_00: replaced in game",
+  "12_Water_Animation/Fountain_Jet_01: replaced in game",
+  "12_Water_Animation/Fountain_Jet_02: replaced in game",
+  "12_Water_Animation/Fountain_Jet_03: replaced in game",
+  "12_Water_Animation/Fountain_Jet_04: replaced in game",
+  "12_Water_Animation/Fountain_Jet_05: replaced in game",
+  "12_Water_Animation/Fountain_Jet_06: replaced in game",
+  "12_Water_Animation/Fountain_Jet_07: replaced in game",
+  "12_Water_Animation/Fountain_Jet_08: replaced in game",
+  "12_Water_Animation/Fountain_Jet_09: replaced in game",
+  "12_Water_Animation/Fountain_Jet_10: replaced in game",
+  "12_Water_Animation/Fountain_Jet_11: replaced in game",
+  "12_Water_Animation/Fountain_Jet_12: replaced in game",
+  "12_Water_Animation/Fountain_Jet_13: replaced in game",
+  "12_Water_Animation/Fountain_Jet_14: replaced in game",
+  "12_Water_Animation/Fountain_Jet_15: replaced in game",
+  "12_Water_Animation/Fountain_Jet_16: replaced in game",
+  "12_Water_Animation/Fountain_Jet_17: replaced in game",
+  "12_Water_Animation/Fountain_Jet_18: replaced in game",
+  "12_Water_Animation/Fountain_Jet_19: replaced in game",
+  "16_Ambient_VFX/FX_Petal: replaced in game",
+  "16_Ambient_VFX/FX_Leaf: replaced in game",
+  "16_Ambient_VFX/FX_Leaf_Orange: replaced in game",
+  "16_Ambient_VFX/FX_Petal_Emitter: replaced in game",
+  "16_Ambient_VFX/FX_Leaf_Emitter: replaced in game"
+ ]
+}

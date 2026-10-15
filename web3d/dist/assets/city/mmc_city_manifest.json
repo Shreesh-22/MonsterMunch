@@ -1,0 +1,221 @@
+{
+ "version": 2,
+ "source": "blender/Monster_Munch_City_export_work.blend (copy of approved v05 master)",
+ "coordinates": "Blender x,y,z(up) -> Three.js x, z, -y; GLBs exported +Y up in world coordinates",
+ "compression": "draco",
+ "palette": "mmc_material_palette.json",
+ "collision": "mmc_city_full_collision.json",
+ "vegetation_lod_low": "mmc_city_vegetation_lod_low.glb",
+ "world_bounds_blender_xy": [
+  -93,
+  -108,
+  98,
+  99
+ ],
+ "spawn_blender_xy": [
+  0,
+  -14
+ ],
+ "districts": [
+  {
+   "id": "maple_hill",
+   "label": "Maple Hill (south-west island) + Apartments A",
+   "file": "mmc_city_maple_hill.glb",
+   "bounds_blender_xy": [
+    -100,
+    -110,
+    -32,
+    -32
+   ],
+   "objects": 88,
+   "triangles": 326940,
+   "bytes_raw": 6031048,
+   "bytes": 974804
+  },
+  {
+   "id": "residential_south",
+   "label": "Southern residential streets, South St & Maple Ln bridges",
+   "file": "mmc_city_residential_south.glb",
+   "bounds_blender_xy": [
+    -32,
+    -110,
+    32,
+    -32
+   ],
+   "objects": 117,
+   "triangles": 369883,
+   "bytes_raw": 4050184,
+   "bytes": 672004
+  },
+  {
+   "id": "harbor",
+   "label": "Harbor island: Community Center, Shopping Plaza, market",
+   "file": "mmc_city_harbor.glb",
+   "bounds_blender_xy": [
+    32,
+    -110,
+    100,
+    -32
+   ],
+   "objects": 137,
+   "triangles": 423888,
+   "bytes_raw": 3762100,
+   "bytes": 707992
+  },
+  {
+   "id": "wharf_food_street",
+   "label": "Wharf island + Food Street (Burger Diner, Pizza Shop, Fries Kiosk, Bakery, Caf\u00e9, Grocery, Ice Cream), west canal & waterfall",
+   "file": "mmc_city_wharf_food_street.glb",
+   "bounds_blender_xy": [
+    -100,
+    -32,
+    -32,
+    32
+   ],
+   "objects": 163,
+   "triangles": 490110,
+   "bytes_raw": 6890276,
+   "bytes": 1302808
+  },
+  {
+   "id": "central_plaza",
+   "label": "Central Plaza & fountain, Supermart, shops, Academy, ring road",
+   "file": "mmc_city_central_plaza.glb",
+   "bounds_blender_xy": [
+    -32,
+    -32,
+    32,
+    32
+   ],
+   "objects": 157,
+   "triangles": 468780,
+   "bytes_raw": 8610484,
+   "bytes": 1275544
+  },
+  {
+   "id": "lake_park",
+   "label": "Lake park: pond, canal, waterfall, gazebo, greenhouse, parking lot",
+   "file": "mmc_city_lake_park.glb",
+   "bounds_blender_xy": [
+    32,
+    -32,
+    100,
+    32
+   ],
+   "objects": 88,
+   "triangles": 240194,
+   "bytes_raw": 3189200,
+   "bytes": 526144
+  },
+  {
+   "id": "learning_isle",
+   "label": "Learning island: Library, Learning bridge",
+   "file": "mmc_city_learning_isle.glb",
+   "bounds_blender_xy": [
+    -100,
+    32,
+    -32,
+    100
+   ],
+   "objects": 65,
+   "triangles": 184966,
+   "bytes_raw": 2898800,
+   "bytes": 533296
+  },
+  {
+   "id": "academy_labs",
+   "label": "Research Lab, Greenhouse, Academy footbridge",
+   "file": "mmc_city_academy_labs.glb",
+   "bounds_blender_xy": [
+    -32,
+    32,
+    32,
+    100
+   ],
+   "objects": 127,
+   "triangles": 377150,
+   "bytes_raw": 3353956,
+   "bytes": 613428
+  },
+  {
+   "id": "observatory_heights",
+   "label": "Observatory plateau: Observatory, Innovation Pavilion, Lab Annex, Research Annex 2, Obs pond & waterfall",
+   "file": "mmc_city_observatory_heights.glb",
+   "bounds_blender_xy": [
+    32,
+    32,
+    100,
+    100
+   ],
+   "objects": 99,
+   "triangles": 263938,
+   "bytes_raw": 2613508,
+   "bytes": 530600
+  }
+ ],
+ "gameplay_zones": [
+  {
+   "name": "Zone_Central_Plaza",
+   "xyz": [
+    0,
+    0,
+    0.2
+   ],
+   "radius": 9
+  },
+  {
+   "name": "Zone_Wharf_Square",
+   "xyz": [
+    -63,
+    3,
+    0.2
+   ],
+   "radius": 7.5
+  },
+  {
+   "name": "Zone_Learning_Courtyard",
+   "xyz": [
+    -30,
+    70,
+    1.5
+   ],
+   "radius": 6
+  },
+  {
+   "name": "Zone_Observatory_Plaza",
+   "xyz": [
+    66,
+    49,
+    2
+   ],
+   "radius": 5.5
+  },
+  {
+   "name": "Zone_Park_Lawn",
+   "xyz": [
+    50,
+    26,
+    0.2
+   ],
+   "radius": 4
+  },
+  {
+   "name": "Zone_Harbor_Market",
+   "xyz": [
+    70,
+    -80,
+    0.2
+   ],
+   "radius": 2.8
+  },
+  {
+   "name": "Zone_Picnic_Lawn",
+   "xyz": [
+    55,
+    8,
+    0.2
+   ],
+   "radius": 3
+  }
+ ]
+}

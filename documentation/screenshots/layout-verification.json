@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "Menu fits 1280",
+    "Settings body/footer fit without overlap 1280",
+    "150% text retains separate footer 1280",
+    "Menu fits 390",
+    "Settings body/footer fit without overlap 390",
+    "150% text retains separate footer 390"
+  ]
+}

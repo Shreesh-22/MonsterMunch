@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "footprints": "Structural wall/roof hulls; decoration-only entries fall back to their own mesh hull",
+  "coordinates": "Three.js x/z; north = -Z = Blender +Y",
+  "bounds": {
+    "minX": -93,
+    "maxX": 98,
+    "minZ": -99,
+    "maxZ": 108
+  },
+  "centerX": 2.5,
+  "centerZ": 4.5,
+  "span": 296,
+  "cell": 0.5,
+  "districts": [
+    {
+      "id": "maple_hill",
+      "label": "Maple Hill (south-west island) + Apartments A",
+      "bounds_blender_xy": [
+        -100,
+        -110,
+        -32,
+        -32
+      ]
+    },
+    {
+      "id": "residential_south",
+      "label": "Southern residential streets, South St & Maple Ln bridges",
+      "bounds_blender_xy": [
+        -32,
+        -110,
+        32,
+        -32
+      ]
+    },
+    {
+      "id": "harbor",
+      "label": "Harbor island: Community Center, Shopping Plaza, market",
+      "bounds_blender_xy": [
+        32,
+        -110,
+        100,
+        -32
+      ]
+    },
+    {
+      "id": "wharf_food_street",
+      "label": "Wharf island + Food Street (Burger Diner, Pizza Shop, Fries Kiosk, Bakery, Café, Grocery, Ice Cream), west canal & waterfall",
+      "bounds_blender_xy": [
+        -100,
+        -32,
+        -32,
+        32
+      ]
+    },
+    {
+      "id": "central_plaza",
+      "label": "Central Plaza & fountain, Supermart, shops, Academy, ring road",
+      "bounds_blender_xy": [
+        -32,
+        -32,
+        32,
+        32
+      ]
+    },
+    {
+      "id": "lake_park",
+      "label": "Lake park: pond, canal, waterfall, gazebo, greenhouse, parking lot",
+      "bounds_blender_xy": [
+        32,
+        -32,
+        100,
+        32
+      ]
+    },
+    {
+      "id": "learning_isle",
+      "label": "Learning island: Library, Learning bridge",
+      "bounds_blender_xy": [
+        -100,
+        32,
+        -32,
+        100
+      ]
+    },
+    {
+      "id": "academy_labs",
+      "label": "Research Lab, Greenhouse, Academy footbridge",
+      "bounds_blender_xy": [
+        -32,
+        32,
+        32,
+        100
+      ]
+    },
+    {
+      "id": "observatory_heights",
+      "label": "Observatory plateau: Observatory, Innovation Pavilion, Lab Annex, Research Annex 2, Obs pond & waterfall",
+      "bounds_blender_xy": [
+        32,
+        32,
+        100,
+        100
+      ]
+    }
+  ],
+  "bridges": [
+    "Bridge_Food_Rd",
+    "Bridge_Harbor",
+    "Bridge_Learning",
+    "Bridge_Maple_Ln",
+    "Bridge_South_St",
+    "Bridge_W_Ave",
+    "Footbridge_Academy",
+    "Footbridge_Park",
+    "Footbridge_Wharf"
+  ],
+  "buildings": 38,
+  "counts": {
+    "roads": 23,
+    "paths": 36,
+    "land": 127,
+    "bridges": 42,
+    "water": 10
+  },
+  "rectangles": {
+    "land": 834,
+    "paths": 651,
+    "roads": 301,
+    "water": 55,
+    "bridges": 54
+  },
+  "sources": [
+    {
+      "file": "mmc_city_maple_hill.glb",
+      "sha256": "8f27d0ea65c91e660d5a851fa99f80b36737f3214bae5487dd85633ffc2103e8"
+    },
+    {
+      "file": "mmc_city_residential_south.glb",
+      "sha256": "5a52558aca8d3fc724eb675ab5c2a39eaff22997bd678886dfbadcd00f540970"
+    },
+    {
+      "file": "mmc_city_harbor.glb",
+      "sha256": "387976f58bb55d44d21404ef5707f8fa49cef63abe644ac4d7d50cefbda7b00e"
+    },
+    {
+      "file": "mmc_city_wharf_food_street.glb",
+      "sha256": "36ce82c5e58f4dc2174ff421d963a725f9c1e952136c76d90b6fb3e27a021a13"
+    },
+    {
+      "file": "mmc_city_central_plaza.glb",
+      "sha256": "64c584ffe9752c9150a585032095ba819ed2b75d65133af862050789b36299fc"
+    },
+    {
+      "file": "mmc_city_lake_park.glb",
+      "sha256": "76584b7090d4fd99b1158a66a00fa23d08373f615441ed3114cb9553ff4d447f"
+    },
+    {
+      "file": "mmc_city_learning_isle.glb",
+      "sha256": "e8eb5c4cad9a1b4f65273717f808d4e88687253971b425755a5ffa55b9bea260"
+    },
+    {
+      "file": "mmc_city_academy_labs.glb",
+      "sha256": "a5596ec6034716334f90082550d072bc1de1c8049af437825e7571c1db6d1a3e"
+    },
+    {
+      "file": "mmc_city_observatory_heights.glb",
+      "sha256": "179a18f4c79280f0530e80fdae62c85bc7bba1472c91faea7c1efec4b3028289"
+    }
+  ],
+  "manifestSha256": "ae1d7e0fa1baed4ffe8eeca4f0180a94bd4ced9a11c0e8b600241513d4859eca"
+}

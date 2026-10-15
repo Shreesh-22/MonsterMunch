@@ -1,0 +1,47 @@
+{
+ "q": "low",
+ "loadWallMs": 1909,
+ "cityStats": {
+  "meshes": 3381,
+  "materials": 81,
+  "lodSwaps": 1461,
+  "loadMs": 1155
+ },
+ "opt": {
+  "meshesBefore": 3309,
+  "instancedGroups": 0,
+  "instances": 0,
+  "mergedGroups": 657,
+  "mergedMeshes": 2660,
+  "drawablesAfter": 1378
+ },
+ "bulbs": 165,
+ "alarms": 12,
+ "autoCars": [
+  "Prop_Car_Red_004",
+  "Prop_Car_Blue_003",
+  "Prop_Car_White_005"
+ ],
+ "spawn": {
+  "calls": 299,
+  "tris": 598789,
+  "geos": 296,
+  "progs": 9
+ },
+ "sway": {
+  "pctPixelsChanged": 0
+ },
+ "fountain": {
+  "pctPixelsChanged": 1.59
+ },
+ "pond_waterfall_park": {
+  "pctPixelsChanged": 2.38
+ },
+ "canal_west": {
+  "pctPixelsChanged": 0.72
+ },
+ "obs_waterfall": {
+  "pctPixelsChanged": 1.67
+ },
+ "messages": []
+}

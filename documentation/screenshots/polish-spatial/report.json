@@ -1,0 +1,439 @@
+{
+  "schedule": [
+    {
+      "name": "Prop_Car_Red_004",
+      "offset": 3,
+      "period": 24,
+      "duration": 5,
+      "position": [
+        42.29999923706055,
+        0.09000000357627869,
+        15.350000381469727
+      ]
+    },
+    {
+      "name": "Prop_Car_Blue_003",
+      "offset": 11,
+      "period": 24,
+      "duration": 5,
+      "position": [
+        49.70000076293945,
+        0.09000000357627869,
+        17.850000381469727
+      ]
+    },
+    {
+      "name": "Prop_Car_White_005",
+      "offset": 19,
+      "period": 24,
+      "duration": 5,
+      "position": [
+        49.70000076293945,
+        0.09000000357627869,
+        15.350000381469727
+      ]
+    }
+  ],
+  "audio": {
+    "results": [
+      {
+        "distance": 1.9988150750980067,
+        "volume": 1,
+        "rms": 0.0702264041481208,
+        "id": "e0a3cec7-d612-453e-ac9b-2485ca4d98e1",
+        "position": {
+          "x": 42.30140871800288,
+          "y": 0.09055791420757296,
+          "z": 15.379958256331903
+        },
+        "targetGain": 1,
+        "currentGain": 1,
+        "voices": 1
+      },
+      {
+        "distance": 11.997221361937957,
+        "volume": 1,
+        "rms": 0.0483474889462256,
+        "id": "e0a3cec7-d612-453e-ac9b-2485ca4d98e1",
+        "position": {
+          "x": 42.30281508597492,
+          "y": 0.09111528872968604,
+          "z": 15.379831999220253
+        },
+        "targetGain": 0.6869699073935603,
+        "currentGain": 0.6869699358940125,
+        "voices": 1
+      },
+      {
+        "distance": 19.996382835786182,
+        "volume": 1,
+        "rms": 0.012626085338415926,
+        "id": "e0a3cec7-d612-453e-ac9b-2485ca4d98e1",
+        "position": {
+          "x": 42.30421523488166,
+          "y": 0.09167159154859637,
+          "z": 15.379621964707988
+        },
+        "targetGain": 0.17936671911821828,
+        "currentGain": 0.17936672270298004,
+        "voices": 1
+      },
+      {
+        "distance": 28.99480876248185,
+        "volume": 1,
+        "rms": 0.000016301492399570108,
+        "id": "e0a3cec7-d612-453e-ac9b-2485ca4d98e1",
+        "position": {
+          "x": 42.30560607236349,
+          "y": 0.09222628810010675,
+          "z": 15.379328742643963
+        },
+        "targetGain": 0.0002521668820919102,
+        "currentGain": 0.000252166879363358,
+        "voices": 1
+      },
+      {
+        "distance": 29.993418919675218,
+        "volume": 1,
+        "rms": 5.13593048340888e-12,
+        "id": "e0a3cec7-d612-453e-ac9b-2485ca4d98e1",
+        "position": {
+          "x": 42.30698452662592,
+          "y": 0.09277884536351927,
+          "z": 15.378953156496166
+        },
+        "targetGain": 7.295344211764813e-11,
+        "currentGain": 7.295344189861552e-11,
+        "voices": 1
+      },
+      {
+        "distance": 99.99165585324197,
+        "volume": 1,
+        "rms": 0,
+        "id": "e0a3cec7-d612-453e-ac9b-2485ca4d98e1",
+        "position": {
+          "x": 42.308347553223996,
+          "y": 0.0933287323738273,
+          "z": 15.378496261039148
+        },
+        "targetGain": 0,
+        "currentGain": 0,
+        "voices": 1
+      },
+      {
+        "distance": 1.9905069514831335,
+        "volume": 0.5,
+        "rms": 0.03223475478981556,
+        "id": "e0a3cec7-d612-453e-ac9b-2485ca4d98e1",
+        "position": {
+          "x": 42.30969214178617,
+          "y": 0.09387542073193193,
+          "z": 15.377959339391849
+        },
+        "targetGain": 1,
+        "currentGain": 1,
+        "voices": 1
+      },
+      {
+        "distance": 1.989176439721788,
+        "volume": 0,
+        "rms": 0,
+        "id": "e0a3cec7-d612-453e-ac9b-2485ca4d98e1",
+        "position": {
+          "x": 42.311015322663046,
+          "y": 0.09441838511239284,
+          "z": 15.377343899414159
+        },
+        "targetGain": 1,
+        "currentGain": 1,
+        "voices": 1
+      }
+    ],
+    "activeMove": {
+      "far": 0,
+      "approaching": 0.009857049421160623,
+      "leaving": 0,
+      "active": 1,
+      "remaining": 0
+    },
+    "manager": {
+      "contextState": "running",
+      "createdContexts": 1,
+      "volume": 1,
+      "actualVolume": 1,
+      "listener": {
+        "x": 142.29999923706055,
+        "y": 0.08880674209540486,
+        "z": 15.350000381469727
+      },
+      "sources": [
+        {
+          "id": "e0a3cec7-d612-453e-ac9b-2485ca4d98e1",
+          "position": {
+            "x": 42.31482747050808,
+            "y": 0.09601973781458101,
+            "z": 15.375044825964482
+          },
+          "distance": 99.98517516331363,
+          "targetGain": 0,
+          "currentGain": 0,
+          "voices": 0
+        }
+      ]
+    }
+  },
+  "sources": {
+    "audio": {
+      "contextState": "running",
+      "createdContexts": 1,
+      "volume": 1,
+      "actualVolume": 1,
+      "listener": {
+        "x": -85,
+        "y": -1.8509995725011035,
+        "z": 85
+      },
+      "sources": [
+        {
+          "id": "e0a3cec7-d612-453e-ac9b-2485ca4d98e1",
+          "position": {
+            "x": 42.32577977908138,
+            "y": 0.1013462479712831,
+            "z": 15.361815328139782
+          },
+          "distance": 145.13835680117765,
+          "targetGain": 0,
+          "currentGain": 0,
+          "voices": 0
+        },
+        {
+          "id": "593478db-d33a-48a6-b4af-3898fe74a487",
+          "position": {
+            "x": 49.71358735150083,
+            "y": 0.09549105903226067,
+            "z": 17.87588459358517
+          },
+          "distance": 150.52304246188618,
+          "targetGain": 0,
+          "currentGain": 0,
+          "voices": 1
+        },
+        {
+          "id": "070e1401-5117-4f4c-ada0-e547a7221162",
+          "position": {
+            "x": 49.70000076293945,
+            "y": 0.09000000357627869,
+            "z": 15.350000381469727
+          },
+          "distance": 151.65414643771362,
+          "targetGain": 0,
+          "currentGain": 0,
+          "voices": 1
+        }
+      ]
+    },
+    "visuals": [
+      {
+        "name": "Prop_Car_Red_004",
+        "active": true,
+        "halos": true
+      },
+      {
+        "name": "Prop_Car_Blue_003",
+        "active": true,
+        "halos": true
+      },
+      {
+        "name": "Prop_Car_White_005",
+        "active": true,
+        "halos": true
+      }
+    ]
+  },
+  "independent": [
+    {
+      "car": "e0a3cec7-d612-453e-ac9b-2485ca4d98e1",
+      "audio": [
+        {
+          "id": "e0a3cec7-d612-453e-ac9b-2485ca4d98e1",
+          "position": {
+            "x": 42.329932335701756,
+            "y": 0.10506819391597524,
+            "z": 15.34625407702342
+          },
+          "distance": 0.00022433618109379827,
+          "targetGain": 1,
+          "currentGain": 0,
+          "voices": 0
+        },
+        {
+          "id": "593478db-d33a-48a6-b4af-3898fe74a487",
+          "position": {
+            "x": 49.7242275059516,
+            "y": 0.10045863646595019,
+            "z": 17.86466654392554
+          },
+          "distance": 7.811403308522344,
+          "targetGain": 0.9350192222768507,
+          "currentGain": 0.9073079824447632,
+          "voices": 1
+        },
+        {
+          "id": "070e1401-5117-4f4c-ada0-e547a7221162",
+          "position": {
+            "x": 49.71358735150083,
+            "y": 0.09549105903226067,
+            "z": 15.37588459358517
+          },
+          "distance": 7.3837203925047215,
+          "targetGain": 0.9521384908212358,
+          "currentGain": 0.9237772822380066,
+          "voices": 1
+        }
+      ]
+    },
+    {
+      "car": "593478db-d33a-48a6-b4af-3898fe74a487",
+      "audio": [
+        {
+          "id": "e0a3cec7-d612-453e-ac9b-2485ca4d98e1",
+          "position": {
+            "x": 42.3299933588342,
+            "y": 0.10536614066964417,
+            "z": 15.34468252204742
+          },
+          "distance": 7.8121603173999885,
+          "targetGain": 0.9349870302251467,
+          "currentGain": 0,
+          "voices": 0
+        },
+        {
+          "id": "593478db-d33a-48a6-b4af-3898fe74a487",
+          "position": {
+            "x": 49.72503204742067,
+            "y": 0.10090768293883583,
+            "z": 17.863259554181926
+          },
+          "distance": 0.00016239424238402578,
+          "targetGain": 1,
+          "currentGain": 0.9073079824447632,
+          "voices": 1
+        },
+        {
+          "id": "070e1401-5117-4f4c-ada0-e547a7221162",
+          "position": {
+            "x": 49.714828996386984,
+            "y": 0.09601973781458101,
+            "z": 15.375044825964482
+          },
+          "distance": 2.488240134472504,
+          "targetGain": 1,
+          "currentGain": 0.9237772822380066,
+          "voices": 1
+        }
+      ]
+    },
+    {
+      "car": "070e1401-5117-4f4c-ada0-e547a7221162",
+      "audio": [
+        {
+          "id": "e0a3cec7-d612-453e-ac9b-2485ca4d98e1",
+          "position": {
+            "x": 42.329988137147566,
+            "y": 0.10564932174810769,
+            "z": 15.343125901442157
+          },
+          "distance": 7.386120581182721,
+          "targetGain": 0.9520485541665936,
+          "currentGain": 0,
+          "voices": 0
+        },
+        {
+          "id": "593478db-d33a-48a6-b4af-3898fe74a487",
+          "position": {
+            "x": 49.725781304960286,
+            "y": 0.1013462479712831,
+            "z": 17.861815328139784
+          },
+          "distance": 2.487704511701023,
+          "targetGain": 1,
+          "currentGain": 0.920723021030426,
+          "voices": 1
+        },
+        {
+          "id": "070e1401-5117-4f4c-ada0-e547a7221162",
+          "position": {
+            "x": 49.716037891734764,
+            "y": 0.09654263209556276,
+            "z": 15.37413472496539
+          },
+          "distance": 0.0000974071017936784,
+          "targetGain": 1,
+          "currentGain": 0.9348120093345642,
+          "voices": 1
+        }
+      ]
+    }
+  ],
+  "render": {
+    "calls": 384,
+    "triangles": 675259
+  },
+  "settings": [
+    1,
+    0.5,
+    0,
+    0
+  ],
+  "quality": {
+    "quality": "low",
+    "before": [
+      -0.25490630084793,
+      0.09,
+      13.74509369915207
+    ],
+    "after": [
+      -0.25490630084793,
+      0.09,
+      13.74509369915207
+    ],
+    "contexts": 1,
+    "staleSources": 0
+  },
+  "buttons": [
+    {
+      "label": "Continue Adventure",
+      "width": 360,
+      "height": 68,
+      "padding": "14px 20px",
+      "borderRadius": "20px",
+      "fontSize": "20px"
+    },
+    {
+      "label": "＋\nNew Adventure",
+      "width": 360,
+      "height": 68,
+      "padding": "14px 20px",
+      "borderRadius": "20px",
+      "fontSize": "20px"
+    },
+    {
+      "label": "Leaderboard",
+      "width": 360,
+      "height": 68,
+      "padding": "14px 20px",
+      "borderRadius": "20px",
+      "fontSize": "20px"
+    },
+    {
+      "label": "Settings",
+      "width": 360,
+      "height": 68,
+      "padding": "14px 20px",
+      "borderRadius": "20px",
+      "fontSize": "20px"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

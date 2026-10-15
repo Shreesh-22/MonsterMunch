@@ -1,0 +1,23 @@
+{
+  "runtimeQuality": "medium",
+  "resolution": 4096,
+  "centerX": 2.5,
+  "centerZ": 4.5,
+  "span": 296,
+  "cameraPosition": [
+    2.5,
+    400,
+    4.5
+  ],
+  "cameraUp": [
+    0,
+    0,
+    -1
+  ],
+  "direction": [
+    0,
+    -1,
+    -2.220446049250313e-16
+  ],
+  "drawCalls": 2060
+}

@@ -1,0 +1,1231 @@
+{
+  "errors": [],
+  "alignment": [
+    {
+      "name": "Apartments_A",
+      "district": "maple_hill",
+      "kind": "landmark",
+      "world": [
+        -37.5,
+        0,
+        42.99999928474426
+      ],
+      "bounds": {
+        "min": [
+          -44.09999990463257,
+          0.3499999940395355,
+          38.94999933242798
+        ],
+        "max": [
+          -30.90000009536743,
+          14.350000381469727,
+          47.04999923706055
+        ]
+      },
+      "source": "/assets/minimap/city-floating.webp",
+      "sourceSha256": "8f27d0ea65c91e660d5a851fa99f80b36737f3214bae5487dd85633ffc2103e8",
+      "mapX": 36.486488342285156,
+      "mapY": 63.00675582885742,
+      "expectedX": 36.486486486486484,
+      "expectedY": 63.0067565151163,
+      "facing": "translate(36.486486486486484 63.00675651511631) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.000005856717336226736
+    },
+    {
+      "name": "Road surface: maple_hill",
+      "district": "maple_hill",
+      "kind": "road",
+      "world": [
+        -63.87289301554362,
+        1.18,
+        59.645731608072914
+      ],
+      "source": "/assets/minimap/city-floating.webp",
+      "mapX": 27.576725006103516,
+      "mapY": 68.63031768798828,
+      "expectedX": 27.576725332586616,
+      "expectedY": 68.63031473245707,
+      "facing": "translate(27.57672533258662 68.63031473245707) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.000008801586742687115
+    },
+    {
+      "name": "Bridge_South_St",
+      "district": "residential_south",
+      "kind": "bridge",
+      "world": [
+        14.649999618530273,
+        0.88,
+        34
+      ],
+      "bounds": {
+        "min": [
+          9.686621189117432,
+          -3.5799999237060547,
+          29.789999961853027
+        ],
+        "max": [
+          19.613378047943115,
+          2.829357385635376,
+          38.21000003814697
+        ]
+      },
+      "source": "/assets/minimap/city-floating.webp",
+      "sourceSha256": "5a52558aca8d3fc724eb675ab5c2a39eaff22997bd678886dfbadcd00f540970",
+      "mapX": 54.10472869873047,
+      "mapY": 59.966217041015625,
+      "expectedX": 54.10472960085482,
+      "expectedY": 59.96621621621622,
+      "facing": "translate(54.104729600854824 59.96621621621622) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.000003618135271671826
+    },
+    {
+      "name": "Road surface: residential_south",
+      "district": "residential_south",
+      "kind": "road",
+      "world": [
+        10.601358731587727,
+        0.6,
+        48.906044006347656
+      ],
+      "source": "/assets/minimap/city-floating.webp",
+      "mapX": 52.736946105957024,
+      "mapY": 65.00204467773438,
+      "expectedX": 52.73694551742829,
+      "expectedY": 65.00204189403637,
+      "facing": "translate(52.73694551742829 65.00204189403637) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.00000842188439926848
+    },
+    {
+      "name": "Bridge_Harbor",
+      "district": "harbor",
+      "kind": "bridge",
+      "world": [
+        35.202999114990234,
+        0.78,
+        65.0999526977539
+      ],
+      "bounds": {
+        "min": [
+          30.780121714275868,
+          -3.5799999237060547,
+          57.814671563504355
+        ],
+        "max": [
+          39.625876515704604,
+          2.7885000705718994,
+          72.38523383200345
+        ]
+      },
+      "source": "/assets/minimap/city-floating.webp",
+      "sourceSha256": "387976f58bb55d44d21404ef5707f8fa49cef63abe644ac4d7d50cefbda7b00e",
+      "mapX": 61.048309326171875,
+      "mapY": 70.47295379638672,
+      "expectedX": 61.04831051182102,
+      "expectedY": 70.47295699248443,
+      "facing": "translate(61.04831051182103 70.47295699248443) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.000010090433110575004
+    },
+    {
+      "name": "Community_Center",
+      "district": "harbor",
+      "kind": "landmark",
+      "world": [
+        47,
+        0,
+        79.1350028514862
+      ],
+      "bounds": {
+        "min": [
+          41.982500076293945,
+          0.3499999940395355,
+          73.50000238418579
+        ],
+        "max": [
+          52.017499923706055,
+          8.700000762939453,
+          84.77000331878662
+        ]
+      },
+      "source": "/assets/minimap/city-floating.webp",
+      "sourceSha256": "387976f58bb55d44d21404ef5707f8fa49cef63abe644ac4d7d50cefbda7b00e",
+      "mapX": 65.03378295898438,
+      "mapY": 75.21453094482422,
+      "expectedX": 65.03378378378379,
+      "expectedY": 75.21452799036696,
+      "facing": "translate(65.03378378378378 75.21452799036696) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.000009079585543865545
+    },
+    {
+      "name": "Shopping_Plaza",
+      "district": "harbor",
+      "kind": "landmark",
+      "world": [
+        59.950000047683716,
+        0,
+        78.47499990463257
+      ],
+      "bounds": {
+        "min": [
+          52.90000009536743,
+          0.2999999523162842,
+          74
+        ],
+        "max": [
+          67,
+          12.09999942779541,
+          82.94999980926514
+        ]
+      },
+      "source": "/assets/minimap/city-floating.webp",
+      "sourceSha256": "387976f58bb55d44d21404ef5707f8fa49cef63abe644ac4d7d50cefbda7b00e",
+      "mapX": 69.40878295898438,
+      "mapY": 74.9915542602539,
+      "expectedX": 69.40878379989314,
+      "expectedY": 74.99155402183533,
+      "facing": "translate(69.40878379989314 74.99155402183533) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.000002587200823292012
+    },
+    {
+      "name": "Road surface: harbor",
+      "district": "harbor",
+      "kind": "road",
+      "world": [
+        34.153099060058594,
+        0.46,
+        70.41495768229166
+      ],
+      "source": "/assets/minimap/city-floating.webp",
+      "mapX": 60.693614959716804,
+      "mapY": 72.26856994628906,
+      "expectedX": 60.69361454731709,
+      "expectedY": 72.268566784558,
+      "facing": "translate(60.6936145473171 72.26856678455799) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.000009437999249708668
+    },
+    {
+      "name": "Waterfront edge: harbor",
+      "district": "harbor",
+      "kind": "waterfront",
+      "world": [
+        78.64730834960938,
+        -0.27,
+        96.99655151367188
+      ],
+      "source": "/assets/minimap/city-floating.webp",
+      "mapX": 75.7254409790039,
+      "mapY": 81.24883270263672,
+      "expectedX": 75.72544201000316,
+      "expectedY": 81.24883497083509,
+      "facing": "translate(75.72544201000316 81.24883497083509) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.000007374905980333991
+    },
+    {
+      "name": "Road surface: wharf_food_street",
+      "district": "wharf_food_street",
+      "kind": "road",
+      "world": [
+        -58.707237243652344,
+        0.09,
+        -2.680187384287516
+      ],
+      "source": "/assets/minimap/city-floating.webp",
+      "mapX": 29.32187843322754,
+      "mapY": 47.57426071166992,
+      "expectedX": 29.32187930957691,
+      "expectedY": 47.57426101882179,
+      "facing": "translate(29.32187930957691 47.57426101882179) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.0000027487078447951176
+    },
+    {
+      "name": "Academy",
+      "district": "central_plaza",
+      "kind": "landmark",
+      "world": [
+        -18.600000381469727,
+        0,
+        -30.27500057220459
+      ],
+      "bounds": {
+        "min": [
+          -29.850000381469727,
+          0.3999999463558197,
+          -40.400001525878906
+        ],
+        "max": [
+          -7.350000381469727,
+          14.4399995803833,
+          -20.149999618530273
+        ]
+      },
+      "source": "/assets/minimap/city-floating.webp",
+      "sourceSha256": "64c584ffe9752c9150a585032095ba819ed2b75d65133af862050789b36299fc",
+      "mapX": 42.871620178222656,
+      "mapY": 38.25168991088867,
+      "expectedX": 42.87162149274671,
+      "expectedY": 38.251688995876826,
+      "facing": "translate(42.87162149274671 38.251688995876826) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.0000047408261994814114
+    },
+    {
+      "name": "Bridge_Food_Rd",
+      "district": "central_plaza",
+      "kind": "bridge",
+      "world": [
+        -22,
+        0.88,
+        17.950000762939453
+      ],
+      "bounds": {
+        "min": [
+          -26.21000125741769,
+          -3.5799999237060547,
+          13.085266801359165
+        ],
+        "max": [
+          -17.78999874258231,
+          2.8314106464385986,
+          22.81473472451974
+        ]
+      },
+      "source": "/assets/minimap/city-floating.webp",
+      "sourceSha256": "64c584ffe9752c9150a585032095ba819ed2b75d65133af862050789b36299fc",
+      "mapX": 41.72297286987305,
+      "mapY": 54.54391860961914,
+      "expectedX": 41.72297297297297,
+      "expectedY": 54.54391917666873,
+      "facing": "translate(41.722972972972975 54.54391917666874) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.0000017059844657190127
+    },
+    {
+      "name": "Central_Plaza_Fountain",
+      "district": "central_plaza",
+      "kind": "landmark",
+      "world": [
+        0,
+        0.18,
+        0
+      ],
+      "bounds": {
+        "min": [
+          -3.859999895095825,
+          0.30000001192092896,
+          -3.859999895095825
+        ],
+        "max": [
+          3.859999895095825,
+          2.9800000190734863,
+          3.859999895095825
+        ]
+      },
+      "source": "/assets/minimap/city-floating.webp",
+      "sourceSha256": "64c584ffe9752c9150a585032095ba819ed2b75d65133af862050789b36299fc",
+      "mapX": 49.1554069519043,
+      "mapY": 48.47972869873047,
+      "expectedX": 49.1554054054054,
+      "expectedY": 48.47972972972973,
+      "facing": "translate(49.1554054054054 48.479729729729726) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.000005501634647353844
+    },
+    {
+      "name": "Road surface: central_plaza",
+      "district": "central_plaza",
+      "kind": "road",
+      "world": [
+        13.311365763346354,
+        0.09,
+        -15.709318161010742
+      ],
+      "source": "/assets/minimap/city-floating.webp",
+      "mapX": 53.652488708496094,
+      "mapY": 43.17252731323242,
+      "expectedX": 53.65248843356295,
+      "expectedY": 43.17252764830718,
+      "facing": "translate(53.65248843356296 43.17252764830718) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.0000012829588176703498
+    },
+    {
+      "name": "Road surface: lake_park",
+      "district": "lake_park",
+      "kind": "road",
+      "world": [
+        37.17500813802083,
+        0.09,
+        -28.29154396057129
+      ],
+      "source": "/assets/minimap/city-floating.webp",
+      "mapX": 61.71453094482422,
+      "mapY": 38.921775817871094,
+      "expectedX": 61.71452977635838,
+      "expectedY": 38.921775688996185,
+      "facing": "translate(61.71452977635839 38.921775688996185) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.00000347963221730243
+    },
+    {
+      "name": "Bridge_Learning",
+      "district": "learning_isle",
+      "kind": "bridge",
+      "world": [
+        -33.96656055025398,
+        1.38,
+        -60.7622842807659
+      ],
+      "bounds": {
+        "min": [
+          -39.79061931977054,
+          -3.5799999237060547,
+          -68.21878523272431
+        ],
+        "max": [
+          -28.142501780737415,
+          3.9610180854797363,
+          -53.30578332880748
+        ]
+      },
+      "source": "/assets/minimap/city-floating.webp",
+      "sourceSha256": "e8eb5c4cad9a1b4f65273717f808d4e88687253971b425755a5ffa55b9bea260",
+      "mapX": 37.68021774291992,
+      "mapY": 27.95193099975586,
+      "expectedX": 37.6802160303196,
+      "expectedY": 27.951930986227737,
+      "facing": "translate(37.6802160303196 27.951930986227737) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.000005069455107495716
+    },
+    {
+      "name": "Library",
+      "district": "learning_isle",
+      "kind": "landmark",
+      "world": [
+        -41.87000012397766,
+        1.2,
+        -78.5
+      ],
+      "bounds": {
+        "min": [
+          -47,
+          1.7000000476837158,
+          -83.5
+        ],
+        "max": [
+          -36.74000024795532,
+          11.09999966621399,
+          -73.5
+        ]
+      },
+      "source": "/assets/minimap/city-floating.webp",
+      "sourceSha256": "e8eb5c4cad9a1b4f65273717f808d4e88687253971b425755a5ffa55b9bea260",
+      "mapX": 35.010135650634766,
+      "mapY": 21.959459304809567,
+      "expectedX": 35.01013509325079,
+      "expectedY": 21.95945945945946,
+      "facing": "translate(35.01013509325079 21.959459459459456) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.000001712184072830325
+    },
+    {
+      "name": "Road surface: learning_isle",
+      "district": "learning_isle",
+      "kind": "road",
+      "world": [
+        -43.212399800618485,
+        0.09,
+        -36.67310333251953
+      ],
+      "source": "/assets/minimap/city-floating.webp",
+      "mapX": 34.55662155151367,
+      "mapY": 36.09016799926758,
+      "expectedX": 34.55662168898024,
+      "expectedY": 36.09016779306772,
+      "facing": "translate(34.55662168898024 36.09016779306773) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 7.335513026469326e-7
+    },
+    {
+      "name": "Waterfront edge: learning_isle",
+      "district": "learning_isle",
+      "kind": "waterfront",
+      "world": [
+        -31.991668701171875,
+        1.49,
+        -65.07876586914062
+      ],
+      "source": "/assets/minimap/city-floating.webp",
+      "mapX": 38.347408294677734,
+      "mapY": 26.493659973144535,
+      "expectedX": 38.34740922257707,
+      "expectedY": 26.493660179344385,
+      "facing": "translate(38.34740922257707 26.493660179344385) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.000002813581684496435
+    },
+    {
+      "name": "Footbridge_Academy",
+      "district": "academy_labs",
+      "kind": "bridge",
+      "world": [
+        -12.55544928865204,
+        1.21,
+        -61.26207631593761
+      ],
+      "bounds": {
+        "min": [
+          -14.375571007386265,
+          -3.299999952316284,
+          -67.45944538125957
+        ],
+        "max": [
+          -10.735327569917816,
+          2.3403403759002686,
+          -55.064707250615655
+        ]
+      },
+      "source": "/assets/minimap/city-floating.webp",
+      "sourceSha256": "a5596ec6034716334f90082550d072bc1de1c8049af437825e7571c1db6d1a3e",
+      "mapX": 44.913700103759766,
+      "mapY": 27.783082962036133,
+      "expectedX": 44.91369956464458,
+      "expectedY": 27.783082325696757,
+      "facing": "translate(44.91369956464458 27.783082325696757) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.0000024686701382617083
+    },
+    {
+      "name": "Greenhouse",
+      "district": "academy_labs",
+      "kind": "landmark",
+      "world": [
+        -18.5,
+        1.2,
+        -78.77999997138977
+      ],
+      "bounds": {
+        "min": [
+          -24.5,
+          1.5000000596046448,
+          -83.25
+        ],
+        "max": [
+          -12.5,
+          7.6600000858306885,
+          -74.30999994277954
+        ]
+      },
+      "source": "/assets/minimap/city-floating.webp",
+      "sourceSha256": "a5596ec6034716334f90082550d072bc1de1c8049af437825e7571c1db6d1a3e",
+      "mapX": 42.9054069519043,
+      "mapY": 21.864864349365234,
+      "expectedX": 42.9054054054054,
+      "expectedY": 21.864864874530483,
+      "facing": "translate(42.9054054054054 21.864864874530483) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.000004834376324873351
+    },
+    {
+      "name": "Road surface: academy_labs",
+      "district": "academy_labs",
+      "kind": "road",
+      "world": [
+        -0.6801873644193013,
+        0.09,
+        -32.207237243652344
+      ],
+      "source": "/assets/minimap/city-floating.webp",
+      "mapX": 48.925613403320305,
+      "mapY": 37.598907470703125,
+      "expectedX": 48.92561237688537,
+      "expectedY": 37.59890633660394,
+      "facing": "translate(48.92561237688537 37.59890633660394) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.000004527687100535105
+    },
+    {
+      "name": "Observatory",
+      "district": "observatory_heights",
+      "kind": "landmark",
+      "world": [
+        78,
+        1.8,
+        -58.47499990463257
+      ],
+      "bounds": {
+        "min": [
+          73.05000019073486,
+          2.4499999284744263,
+          -63.94999980926514
+        ],
+        "max": [
+          82.94999980926514,
+          12.06143832206726,
+          -53
+        ]
+      },
+      "source": "/assets/minimap/city-floating.webp",
+      "sourceSha256": "179a18f4c79280f0530e80fdae62c85bc7bba1472c91faea7c1efec4b3028289",
+      "mapX": 75.50675964355469,
+      "mapY": 28.72466278076172,
+      "expectedX": 75.50675675675676,
+      "expectedY": 28.72466219438089,
+      "facing": "translate(75.50675675675676 28.72466219438089) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.000008719420853927554
+    },
+    {
+      "name": "Road surface: observatory_heights",
+      "district": "observatory_heights",
+      "kind": "road",
+      "world": [
+        38.07360967000325,
+        0.09,
+        -33.20939636230469
+      ],
+      "source": "/assets/minimap/city-floating.webp",
+      "mapX": 62.018112182617195,
+      "mapY": 37.260337829589844,
+      "expectedX": 62.0181113750011,
+      "expectedY": 37.26033906678896,
+      "facing": "translate(62.0181113750011 37.26033906678896) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.0000043732989872426825
+    },
+    {
+      "name": "Waterfront edge: observatory_heights",
+      "district": "observatory_heights",
+      "kind": "waterfront",
+      "world": [
+        94.2652359008789,
+        0.1,
+        -57.49555969238281
+      ],
+      "source": "/assets/minimap/city-floating.webp",
+      "mapX": 81.00177001953125,
+      "mapY": 29.055553436279297,
+      "expectedX": 81.00176888543207,
+      "expectedY": 29.05555415797878,
+      "facing": "translate(81.00176888543206 29.05555415797878) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.000003979005353669653
+    },
+    {
+      "name": "Main road intersection 1",
+      "kind": "intersection",
+      "world": [
+        -24,
+        0.09,
+        -2
+      ],
+      "source": "/assets/minimap/city-floating.webp",
+      "rasterPrecisionWorldUnits": 0.5,
+      "mapX": 41.047298431396484,
+      "mapY": 47.804054260253906,
+      "expectedX": 41.0472972972973,
+      "expectedY": 47.80405405405405,
+      "facing": "translate(41.0472972972973 47.804054054054056) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.0000034119689596555017
+    },
+    {
+      "name": "Main road intersection 2",
+      "kind": "intersection",
+      "world": [
+        40,
+        0.09,
+        15
+      ],
+      "source": "/assets/minimap/city-floating.webp",
+      "rasterPrecisionWorldUnits": 0.5,
+      "mapX": 62.66891860961913,
+      "mapY": 53.547298431396484,
+      "expectedX": 62.66891891891891,
+      "expectedY": 53.547297297297305,
+      "facing": "translate(62.66891891891892 53.5472972972973) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.0000034795392384329335
+    },
+    {
+      "name": "Main road intersection 3",
+      "kind": "intersection",
+      "world": [
+        -2,
+        0.09,
+        32
+      ],
+      "source": "/assets/minimap/city-floating.webp",
+      "rasterPrecisionWorldUnits": 0.5,
+      "mapX": 48.47972869873047,
+      "mapY": 59.2905387878418,
+      "expectedX": 48.47972972972973,
+      "expectedY": 59.29054054054054,
+      "facing": "translate(48.479729729729726 59.29054054054054) rotate(180)",
+      "width": 2048,
+      "errorWorldUnits": 0.000006019007244767491
+    }
+  ],
+  "layouts": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "size": "small",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 200,
+      "scale": 9.25
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "size": "default",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 280,
+      "scale": 9.25
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "size": "large",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 320,
+      "scale": 9.25
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "size": "small",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 200,
+      "scale": 9.25
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "size": "default",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 280,
+      "scale": 9.25
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "size": "large",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 320,
+      "scale": 9.25
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "size": "small",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 200,
+      "scale": 9.25
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "size": "default",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 280,
+      "scale": 9.25
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "size": "large",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 320,
+      "scale": 9.25
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "size": "small",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 200,
+      "scale": 9.25
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "size": "default",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 280,
+      "scale": 9.25
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "size": "large",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 320,
+      "scale": 9.25
+    },
+    {
+      "width": 640,
+      "height": 480,
+      "size": "small",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 140,
+      "scale": 9.25
+    },
+    {
+      "width": 640,
+      "height": 480,
+      "size": "default",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 196,
+      "scale": 9.25
+    },
+    {
+      "width": 640,
+      "height": 480,
+      "size": "large",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 224,
+      "scale": 9.25
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "size": "small",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 140,
+      "scale": 9.25
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "size": "default",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 196,
+      "scale": 9.25
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "size": "large",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 210,
+      "scale": 9.25
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "size": "small",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 140,
+      "scale": 9.25
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "size": "default",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 140,
+      "scale": 9.25
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "size": "large",
+      "badgeWidth": 44,
+      "overflow": false,
+      "overlaps": false,
+      "mapWidth": 140,
+      "scale": 9.25
+    }
+  ],
+  "center": {
+    "x": 683.0001294132651,
+    "y": 354.9996866500253,
+    "expectedX": 683,
+    "expectedY": 355
+  },
+  "presentation": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "viewportBackground": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "radius": "0px",
+      "panelBackground": "rgba(0, 0, 0, 0)",
+      "dim": "rgba(34, 34, 27, 0.62)",
+      "headerHintOverlapsClose": false,
+      "titleCenterError": 0,
+      "toolbarCenterError": 0.0078125,
+      "alphaBounds": {
+        "left": 674.4565124511719,
+        "top": 201.36925506591797,
+        "right": 1246.8573379516602,
+        "bottom": 818.8789443969727
+      },
+      "viewport": {
+        "left": 380,
+        "top": 159.5,
+        "right": 1540,
+        "bottom": 862.5
+      },
+      "buttons": [
+        {
+          "width": 44.59423828125,
+          "height": 44.59442138671875
+        },
+        {
+          "width": 44.859375,
+          "height": 44
+        },
+        {
+          "width": 44.171875,
+          "height": 44
+        },
+        {
+          "width": 159.9375,
+          "height": 44
+        },
+        {
+          "width": 121.203125,
+          "height": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "viewportBackground": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "radius": "0px",
+      "panelBackground": "rgba(0, 0, 0, 0)",
+      "dim": "rgba(34, 34, 27, 0.62)",
+      "headerHintOverlapsClose": false,
+      "titleCenterError": 0,
+      "toolbarCenterError": 0.0078125,
+      "alphaBounds": {
+        "left": 494.93914794921875,
+        "top": 151.0751190185547,
+        "right": 871.9261627197266,
+        "bottom": 557.7711334228516
+      },
+      "viewport": {
+        "left": 103,
+        "top": 123.5,
+        "right": 1263,
+        "bottom": 586.5
+      },
+      "buttons": [
+        {
+          "width": 46.892578125,
+          "height": 46.892608642578125
+        },
+        {
+          "width": 44.859375,
+          "height": 44
+        },
+        {
+          "width": 44.171875,
+          "height": 44
+        },
+        {
+          "width": 159.9375,
+          "height": 44
+        },
+        {
+          "width": 121.203125,
+          "height": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "viewportBackground": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "radius": "0px",
+      "panelBackground": "rgba(0, 0, 0, 0)",
+      "dim": "rgba(34, 34, 27, 0.62)",
+      "headerHintOverlapsClose": false,
+      "titleCenterError": 0,
+      "toolbarCenterError": 0.0078125,
+      "alphaBounds": {
+        "left": 471.43865966796875,
+        "top": 148.2195281982422,
+        "right": 809.3369293212891,
+        "bottom": 512.7463531494141
+      },
+      "viewport": {
+        "left": 60,
+        "top": 123.5,
+        "right": 1220,
+        "bottom": 538.5
+      },
+      "buttons": [
+        {
+          "width": 44.07427978515625,
+          "height": 44.07439422607422
+        },
+        {
+          "width": 44.859375,
+          "height": 44
+        },
+        {
+          "width": 44.171875,
+          "height": 44
+        },
+        {
+          "width": 159.9375,
+          "height": 44
+        },
+        {
+          "width": 121.203125,
+          "height": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "viewportBackground": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "radius": "0px",
+      "panelBackground": "rgba(0, 0, 0, 0)",
+      "dim": "rgba(34, 34, 27, 0.62)",
+      "headerHintOverlapsClose": false,
+      "titleCenterError": 0,
+      "toolbarCenterError": 0.0078125,
+      "alphaBounds": {
+        "left": 93.58163452148438,
+        "top": 162.3331527709961,
+        "right": 675.7546463012695,
+        "bottom": 790.385139465332
+      },
+      "viewport": {
+        "left": 24,
+        "top": 120,
+        "right": 744,
+        "bottom": 834.5
+      },
+      "buttons": [
+        {
+          "width": 44,
+          "height": 44
+        },
+        {
+          "width": 44.859375,
+          "height": 44
+        },
+        {
+          "width": 44.171875,
+          "height": 44
+        },
+        {
+          "width": 159.9375,
+          "height": 44
+        },
+        {
+          "width": 121.203125,
+          "height": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "width": 640,
+      "height": 480,
+      "viewportBackground": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "radius": "0px",
+      "panelBackground": "rgba(0, 0, 0, 0)",
+      "dim": "rgba(34, 34, 27, 0.62)",
+      "headerHintOverlapsClose": false,
+      "titleCenterError": 0,
+      "toolbarCenterError": 0.0078125,
+      "alphaBounds": {
+        "left": 222.51736450195312,
+        "top": 99.80976104736328,
+        "right": 417.9311752319336,
+        "bottom": 310.6234359741211
+      },
+      "viewport": {
+        "left": 12,
+        "top": 85.53125,
+        "right": 628,
+        "bottom": 325.5
+      },
+      "buttons": [
+        {
+          "width": 44,
+          "height": 44
+        },
+        {
+          "width": 44,
+          "height": 44
+        },
+        {
+          "width": 44,
+          "height": 44
+        },
+        {
+          "width": 151.9375,
+          "height": 44
+        },
+        {
+          "width": 113.203125,
+          "height": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "viewportBackground": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "radius": "0px",
+      "panelBackground": "rgba(0, 0, 0, 0)",
+      "dim": "rgba(34, 34, 27, 0.62)",
+      "headerHintOverlapsClose": false,
+      "titleCenterError": 0,
+      "toolbarCenterError": 0.0078125,
+      "alphaBounds": {
+        "left": 46.341094970703125,
+        "top": 224.09772491455078,
+        "right": 344.3429183959961,
+        "bottom": 545.5840072631836
+      },
+      "viewport": {
+        "left": 12,
+        "top": 81.109375,
+        "right": 378,
+        "bottom": 689.5
+      },
+      "buttons": [
+        {
+          "width": 44,
+          "height": 44
+        },
+        {
+          "width": 44,
+          "height": 44
+        },
+        {
+          "width": 44,
+          "height": 44
+        },
+        {
+          "width": 151.9375,
+          "height": 44
+        },
+        {
+          "width": 113.203125,
+          "height": 44
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "viewportBackground": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "radius": "0px",
+      "panelBackground": "rgba(0, 0, 0, 0)",
+      "dim": "rgba(34, 34, 27, 0.62)",
+      "headerHintOverlapsClose": false,
+      "titleCenterError": 0,
+      "toolbarCenterError": 0.0078125,
+      "alphaBounds": {
+        "left": 39.774566650390625,
+        "top": 159.96097564697266,
+        "right": 280.7786178588867,
+        "bottom": 419.9576950073242
+      },
+      "viewport": {
+        "left": 12,
+        "top": 95.171875,
+        "right": 308,
+        "bottom": 485.5
+      },
+      "buttons": [
+        {
+          "width": 44,
+          "height": 44
+        },
+        {
+          "width": 44,
+          "height": 44
+        },
+        {
+          "width": 44,
+          "height": 44
+        },
+        {
+          "width": 151.9375,
+          "height": 44
+        },
+        {
+          "width": 113.203125,
+          "height": 44
+        }
+      ],
+      "overflow": false
+    }
+  ],
+  "resume": {
+    "distance": 2.2550923086607564
+  },
+  "passed": true
+}

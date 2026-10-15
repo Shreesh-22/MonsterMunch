@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "checks": [
+    "TypeScript",
+    "production build",
+    "floating-map-asset.py",
+    "illustrated-navigation.mjs",
+    "visibility-minimap.mjs",
+    "floating-map-touch.mjs",
+    "game-flow.mjs",
+    "local-minimap.mjs",
+    "spatial-audio.mjs",
+    "polish-spatial-browser.mjs"
+  ],
+  "alignmentLocations": 28,
+  "maxWorldAlignmentError": 1.0090433110575004e-05,
+  "responsiveMinimapConfigurations": 21,
+  "fullMapViewports": 7,
+  "touchTextLayouts": 6,
+  "fullMapRuntimeBytes": 276204,
+  "minimapArtworkPreserved": true,
+  "runtimeThreeDrawCallsAdded": 0,
+  "unrelatedConcurrentChange": "characters/munch/Munch_v04.blend; left untouched by this task"
+}

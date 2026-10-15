@@ -1,0 +1,1317 @@
+{
+  "bridges": [
+    {
+      "name": "Bridge_South_St",
+      "min": [
+        9.686621189117432,
+        -3.5799999237060547,
+        29.789999961853027
+      ],
+      "max": [
+        19.613378047943115,
+        2.829357385635376,
+        38.21000003814697
+      ]
+    },
+    {
+      "name": "Bridge_Maple_Ln",
+      "min": [
+        8.693178653717041,
+        -3.5799999237060547,
+        45.78999996185303
+      ],
+      "max": [
+        19.106820583343506,
+        2.8245699405670166,
+        54.21000003814697
+      ]
+    },
+    {
+      "name": "Bridge_Harbor",
+      "min": [
+        30.780121714275868,
+        -3.5799999237060547,
+        57.814671563504355
+      ],
+      "max": [
+        39.625876515704604,
+        2.7885000705718994,
+        72.38523383200345
+      ]
+    },
+    {
+      "name": "Bridge_W_Ave",
+      "min": [
+        -53.51685868271779,
+        -1.4800000190734863,
+        -4.79581673374555
+      ],
+      "max": [
+        -46.48369826308299,
+        2.8288750648498535,
+        4.0808587216415155
+      ]
+    },
+    {
+      "name": "Footbridge_Wharf",
+      "min": [
+        -52.80544710159302,
+        -0.949999988079071,
+        -9.299999833106995
+      ],
+      "max": [
+        -46.39454984664917,
+        1.6100000143051147,
+        -7.099999785423279
+      ]
+    },
+    {
+      "name": "Bridge_Food_Rd",
+      "min": [
+        -26.21000125741769,
+        -3.5799999237060547,
+        13.085266801359165
+      ],
+      "max": [
+        -17.78999874258231,
+        2.8314106464385986,
+        22.81473472451974
+      ]
+    },
+    {
+      "name": "Footbridge_Park",
+      "min": [
+        51.49999785922933,
+        -0.949999988079071,
+        -20.299039954910985
+      ],
+      "max": [
+        53.699999089012856,
+        1.6133774518966675,
+        -13.700960045089014
+      ]
+    },
+    {
+      "name": "Bridge_Learning",
+      "min": [
+        -39.79061931977054,
+        -3.5799999237060547,
+        -68.21878523272431
+      ],
+      "max": [
+        -28.142501780737415,
+        3.9610180854797363,
+        -53.30578332880748
+      ]
+    },
+    {
+      "name": "Footbridge_Academy",
+      "min": [
+        -14.375571007386265,
+        -3.299999952316284,
+        -67.45944538125957
+      ],
+      "max": [
+        -10.735327569917816,
+        2.3403403759002686,
+        -55.064707250615655
+      ]
+    }
+  ],
+  "errors": [],
+  "cardinals": [
+    {
+      "name": "north",
+      "position": [
+        0,
+        0.18,
+        10
+      ],
+      "heading": 3.141592653589793,
+      "transform": "translate(50 50) rotate(0.00)",
+      "mapTransform": "translate(-49.1554%, -51.8581%)",
+      "center": {
+        "x": 95,
+        "y": 95
+      },
+      "expectedCenter": {
+        "x": 95,
+        "y": 95
+      },
+      "scale": 9.25,
+      "src": "/assets/minimap/city-illustrated.webp",
+      "imageCount": 1,
+      "markers": 0
+    },
+    {
+      "name": "south",
+      "position": [
+        0,
+        0.1,
+        18
+      ],
+      "heading": 0,
+      "transform": "translate(50 50) rotate(180.00)",
+      "mapTransform": "translate(-49.1554%, -54.5608%)",
+      "center": {
+        "x": 95,
+        "y": 95
+      },
+      "expectedCenter": {
+        "x": 95,
+        "y": 95
+      },
+      "scale": 9.25,
+      "src": "/assets/minimap/city-illustrated.webp",
+      "imageCount": 1,
+      "markers": 0
+    },
+    {
+      "name": "east",
+      "position": [
+        4,
+        0.09,
+        14
+      ],
+      "heading": 1.5707963267948966,
+      "transform": "translate(50 50) rotate(90.00)",
+      "mapTransform": "translate(-50.5068%, -53.2095%)",
+      "center": {
+        "x": 95,
+        "y": 95
+      },
+      "expectedCenter": {
+        "x": 95,
+        "y": 95
+      },
+      "scale": 9.25,
+      "src": "/assets/minimap/city-illustrated.webp",
+      "imageCount": 1,
+      "markers": 0
+    },
+    {
+      "name": "west",
+      "position": [
+        -4,
+        0.09,
+        14
+      ],
+      "heading": -1.5707963267948966,
+      "transform": "translate(50 50) rotate(270.00)",
+      "mapTransform": "translate(-47.8041%, -53.2095%)",
+      "center": {
+        "x": 95,
+        "y": 95
+      },
+      "expectedCenter": {
+        "x": 95,
+        "y": 95
+      },
+      "scale": 9.25,
+      "src": "/assets/minimap/city-illustrated.webp",
+      "imageCount": 1,
+      "markers": 0
+    }
+  ],
+  "districts": [
+    {
+      "name": "maple_hill",
+      "position": [
+        -68,
+        0.91,
+        69
+      ],
+      "heading": 0,
+      "transform": "translate(50 50) rotate(180.00)",
+      "mapTransform": "translate(-26.1824%, -71.7905%)",
+      "center": {
+        "x": 95,
+        "y": 95
+      },
+      "expectedCenter": {
+        "x": 95,
+        "y": 95
+      },
+      "scale": 9.25,
+      "src": "/assets/minimap/city-illustrated.webp",
+      "imageCount": 1,
+      "markers": 0
+    },
+    {
+      "name": "residential_south",
+      "position": [
+        -4.5,
+        0.1,
+        66.5
+      ],
+      "heading": 0,
+      "transform": "translate(50 50) rotate(180.00)",
+      "mapTransform": "translate(-47.6351%, -70.9459%)",
+      "center": {
+        "x": 95,
+        "y": 95
+      },
+      "expectedCenter": {
+        "x": 95,
+        "y": 95
+      },
+      "scale": 9.25,
+      "src": "/assets/minimap/city-illustrated.webp",
+      "imageCount": 1,
+      "markers": 0
+    },
+    {
+      "name": "harbor",
+      "position": [
+        66,
+        0.19,
+        71
+      ],
+      "heading": 0,
+      "transform": "translate(50 50) rotate(180.00)",
+      "mapTransform": "translate(-71.4527%, -72.4662%)",
+      "center": {
+        "x": 95,
+        "y": 95
+      },
+      "expectedCenter": {
+        "x": 95,
+        "y": 95
+      },
+      "scale": 9.25,
+      "src": "/assets/minimap/city-illustrated.webp",
+      "imageCount": 1,
+      "markers": 0
+    },
+    {
+      "name": "wharf_food_street",
+      "position": [
+        -66,
+        0.18,
+        0
+      ],
+      "heading": 0,
+      "transform": "translate(50 50) rotate(180.00)",
+      "mapTransform": "translate(-26.8581%, -48.4797%)",
+      "center": {
+        "x": 95,
+        "y": 95
+      },
+      "expectedCenter": {
+        "x": 95,
+        "y": 95
+      },
+      "scale": 9.25,
+      "src": "/assets/minimap/city-illustrated.webp",
+      "imageCount": 1,
+      "markers": 0
+    },
+    {
+      "name": "central_plaza",
+      "position": [
+        3.5,
+        0.22,
+        -3.5
+      ],
+      "heading": 0,
+      "transform": "translate(50 50) rotate(180.00)",
+      "mapTransform": "translate(-50.3378%, -47.2973%)",
+      "center": {
+        "x": 95,
+        "y": 95
+      },
+      "expectedCenter": {
+        "x": 95,
+        "y": 95
+      },
+      "scale": 9.25,
+      "src": "/assets/minimap/city-illustrated.webp",
+      "imageCount": 1,
+      "markers": 0
+    },
+    {
+      "name": "lake_park",
+      "position": [
+        58.5,
+        0.15,
+        -7.5
+      ],
+      "heading": 0,
+      "transform": "translate(50 50) rotate(180.00)",
+      "mapTransform": "translate(-68.9189%, -45.9459%)",
+      "center": {
+        "x": 95,
+        "y": 95
+      },
+      "expectedCenter": {
+        "x": 95,
+        "y": 95
+      },
+      "scale": 9.25,
+      "src": "/assets/minimap/city-illustrated.webp",
+      "imageCount": 1,
+      "markers": 0
+    },
+    {
+      "name": "learning_isle",
+      "position": [
+        -53,
+        1.36,
+        -79
+      ],
+      "heading": 0,
+      "transform": "translate(50 50) rotate(180.00)",
+      "mapTransform": "translate(-31.25%, -21.7905%)",
+      "center": {
+        "x": 95,
+        "y": 95
+      },
+      "expectedCenter": {
+        "x": 95,
+        "y": 95
+      },
+      "scale": 9.25,
+      "src": "/assets/minimap/city-illustrated.webp",
+      "imageCount": 1,
+      "markers": 0
+    },
+    {
+      "name": "academy_labs",
+      "position": [
+        -7,
+        1.39,
+        -73
+      ],
+      "heading": 0,
+      "transform": "translate(50 50) rotate(180.00)",
+      "mapTransform": "translate(-46.7905%, -23.8176%)",
+      "center": {
+        "x": 95,
+        "y": 95
+      },
+      "expectedCenter": {
+        "x": 95,
+        "y": 95
+      },
+      "scale": 9.25,
+      "src": "/assets/minimap/city-illustrated.webp",
+      "imageCount": 1,
+      "markers": 0
+    },
+    {
+      "name": "observatory_heights",
+      "position": [
+        66,
+        1.79,
+        -66
+      ],
+      "heading": 0,
+      "transform": "translate(50 50) rotate(180.00)",
+      "mapTransform": "translate(-71.4527%, -26.1824%)",
+      "center": {
+        "x": 95,
+        "y": 95
+      },
+      "expectedCenter": {
+        "x": 95,
+        "y": 95
+      },
+      "scale": 9.25,
+      "src": "/assets/minimap/city-illustrated.webp",
+      "imageCount": 1,
+      "markers": 0
+    }
+  ],
+  "bridgeCrossings": [
+    {
+      "name": "Bridge_South_St",
+      "samples": 33,
+      "first": {
+        "x": 6.649999618530273,
+        "z": 34
+      },
+      "last": {
+        "x": 22.649999618530273,
+        "z": 34
+      }
+    },
+    {
+      "name": "Bridge_Maple_Ln",
+      "samples": 33,
+      "first": {
+        "x": 5.899999618530273,
+        "z": 50
+      },
+      "last": {
+        "x": 21.899999618530273,
+        "z": 50
+      }
+    },
+    {
+      "name": "Bridge_Harbor",
+      "samples": 33,
+      "first": {
+        "x": 35.202999114990234,
+        "z": 57.099952697753906
+      },
+      "last": {
+        "x": 35.202999114990234,
+        "z": 73.0999526977539
+      }
+    },
+    {
+      "name": "Bridge_W_Ave",
+      "samples": 16,
+      "first": {
+        "x": -50.00027847290039,
+        "z": -8.357479006052017
+      },
+      "last": {
+        "x": -50.00027847290039,
+        "z": 3.142520993947983
+      }
+    },
+    {
+      "name": "Footbridge_Wharf",
+      "samples": 25,
+      "first": {
+        "x": -53.599998474121094,
+        "z": -8.199999809265137
+      },
+      "last": {
+        "x": -41.599998474121094,
+        "z": -8.199999809265137
+      }
+    },
+    {
+      "name": "Bridge_Food_Rd",
+      "samples": 33,
+      "first": {
+        "x": -22,
+        "z": 9.950000762939453
+      },
+      "last": {
+        "x": -22,
+        "z": 25.950000762939453
+      }
+    },
+    {
+      "name": "Footbridge_Park",
+      "samples": 19,
+      "first": {
+        "x": 52.599998474121094,
+        "z": -22.5
+      },
+      "last": {
+        "x": 52.599998474121094,
+        "z": -13.5
+      }
+    },
+    {
+      "name": "Bridge_Learning",
+      "samples": 33,
+      "first": {
+        "x": -33.96656055025398,
+        "z": -68.7622842807659
+      },
+      "last": {
+        "x": -33.96656055025398,
+        "z": -52.7622842807659
+      }
+    },
+    {
+      "name": "Footbridge_Academy",
+      "samples": 15,
+      "first": {
+        "x": -12.55544928865204,
+        "z": -69.2620763159376
+      },
+      "last": {
+        "x": -12.55544928865204,
+        "z": -53.26207631593761
+      }
+    }
+  ],
+  "boundaries": [
+    {
+      "position": [
+        -93,
+        0,
+        -99
+      ],
+      "heading": 0,
+      "transform": "translate(50 50) rotate(180.00)",
+      "mapTransform": "translate(-17.7365%, -15.0338%)",
+      "center": {
+        "x": 95,
+        "y": 95
+      },
+      "expectedCenter": {
+        "x": 95,
+        "y": 95
+      },
+      "scale": 9.25,
+      "src": "/assets/minimap/city-illustrated.webp",
+      "imageCount": 1,
+      "markers": 0
+    },
+    {
+      "position": [
+        98,
+        0,
+        -99
+      ],
+      "heading": 0,
+      "transform": "translate(50 50) rotate(180.00)",
+      "mapTransform": "translate(-82.2635%, -15.0338%)",
+      "center": {
+        "x": 95,
+        "y": 95
+      },
+      "expectedCenter": {
+        "x": 95,
+        "y": 95
+      },
+      "scale": 9.25,
+      "src": "/assets/minimap/city-illustrated.webp",
+      "imageCount": 1,
+      "markers": 0
+    },
+    {
+      "position": [
+        -93,
+        0,
+        108
+      ],
+      "heading": 0,
+      "transform": "translate(50 50) rotate(180.00)",
+      "mapTransform": "translate(-17.7365%, -84.9662%)",
+      "center": {
+        "x": 95,
+        "y": 95
+      },
+      "expectedCenter": {
+        "x": 95,
+        "y": 95
+      },
+      "scale": 9.25,
+      "src": "/assets/minimap/city-illustrated.webp",
+      "imageCount": 1,
+      "markers": 0
+    },
+    {
+      "position": [
+        98,
+        0,
+        108
+      ],
+      "heading": 0,
+      "transform": "translate(50 50) rotate(180.00)",
+      "mapTransform": "translate(-82.2635%, -84.9662%)",
+      "center": {
+        "x": 95,
+        "y": 95
+      },
+      "expectedCenter": {
+        "x": 95,
+        "y": 95
+      },
+      "scale": 9.25,
+      "src": "/assets/minimap/city-illustrated.webp",
+      "imageCount": 1,
+      "markers": 0
+    }
+  ],
+  "largeBuilding": {
+    "name": "Academy",
+    "position": [
+      -31.850000381469727,
+      0,
+      -30.27500057220459
+    ],
+    "heading": 0,
+    "transform": "translate(50 50) rotate(180.00)",
+    "mapTransform": "translate(-38.3953%, -38.2517%)",
+    "center": {
+      "x": 95,
+      "y": 95
+    },
+    "expectedCenter": {
+      "x": 95,
+      "y": 95
+    },
+    "scale": 9.25,
+    "src": "/assets/minimap/city-illustrated.webp",
+    "imageCount": 1,
+    "markers": 0
+  },
+  "render": {
+    "calls": 352,
+    "triangles": 638001,
+    "geometries": 581
+  },
+  "motion": [
+    {
+      "x": 0,
+      "z": 14,
+      "heading": 0,
+      "map": "translate(-49.1554%, -53.2095%)",
+      "arrow": "translate(50 50) rotate(180.00)"
+    },
+    {
+      "x": -3.0578710474977354e-17,
+      "z": 13.862285730899421,
+      "heading": -1.884955592153876,
+      "map": "translate(-49.1554%, -53.2095%)",
+      "arrow": "translate(50 50) rotate(180.00)"
+    },
+    {
+      "x": -4.37498893775167e-17,
+      "z": 13.802968014501914,
+      "heading": -2.145833446175384,
+      "map": "translate(-49.1554%, -53.1629%)",
+      "arrow": "translate(50 50) rotate(288.00)"
+    },
+    {
+      "x": -5.741357678373928e-17,
+      "z": 13.741432236990743,
+      "heading": -2.332239569732139,
+      "map": "translate(-49.1554%, -53.1429%)",
+      "arrow": "translate(50 50) rotate(302.95)"
+    },
+    {
+      "x": -7.443081130634615e-17,
+      "z": 13.664793425935855,
+      "heading": -2.500261269984405,
+      "map": "translate(-49.1554%, -53.1221%)",
+      "arrow": "translate(50 50) rotate(313.63)"
+    },
+    {
+      "x": -9.266958346655573e-17,
+      "z": 13.58265329843144,
+      "heading": -2.6310928722399045,
+      "map": "translate(-49.1554%, -53.0962%)",
+      "arrow": "translate(50 50) rotate(323.25)"
+    },
+    {
+      "x": -1.108535050386062e-16,
+      "z": 13.500760196015419,
+      "heading": -2.728496230512335,
+      "map": "translate(-49.1554%, -53.0685%)",
+      "arrow": "translate(50 50) rotate(330.75)"
+    },
+    {
+      "x": -1.308806794983693e-16,
+      "z": 13.410565820581146,
+      "heading": -2.810785037996751,
+      "map": "translate(-49.1554%, -53.0408%)",
+      "arrow": "translate(50 50) rotate(336.33)"
+    },
+    {
+      "x": -1.53233753877706e-16,
+      "z": 13.30989652313578,
+      "heading": -2.8810485755309676,
+      "map": "translate(-49.1554%, -53.0103%)",
+      "arrow": "translate(50 50) rotate(341.05)"
+    },
+    {
+      "x": -1.737258440265996e-16,
+      "z": 13.21760835357718,
+      "heading": -2.930135079846568,
+      "map": "translate(-49.1554%, -52.9763%)",
+      "arrow": "translate(50 50) rotate(345.07)"
+    },
+    {
+      "x": -1.965767203608506e-16,
+      "z": 13.114697155433158,
+      "heading": -2.973272424890186,
+      "map": "translate(-49.1554%, -52.9451%)",
+      "arrow": "translate(50 50) rotate(347.88)"
+    },
+    {
+      "x": -2.2026759053727888e-16,
+      "z": 13.008002961334512,
+      "heading": -3.0080137200998043,
+      "map": "translate(-49.1554%, -52.9104%)",
+      "arrow": "translate(50 50) rotate(350.36)"
+    },
+    {
+      "x": -2.4401020035580472e-16,
+      "z": 12.901075752602996,
+      "heading": -3.0351035278091856,
+      "map": "translate(-49.1554%, -52.8743%)",
+      "arrow": "translate(50 50) rotate(352.35)"
+    },
+    {
+      "x": -2.6713142096373673e-16,
+      "z": 12.796947032088761,
+      "heading": -3.055805013855223,
+      "map": "translate(-49.1554%, -52.8382%)",
+      "arrow": "translate(50 50) rotate(353.90)"
+    },
+    {
+      "x": -2.918787035537622e-16,
+      "z": 12.68549517943789,
+      "heading": -3.073408637530291,
+      "map": "translate(-49.1554%, -52.803%)",
+      "arrow": "translate(50 50) rotate(355.08)"
+    },
+    {
+      "x": -3.163221921066637e-16,
+      "z": 12.575411493499407,
+      "heading": -3.0870727143510535,
+      "map": "translate(-49.1554%, -52.7654%)",
+      "arrow": "translate(50 50) rotate(356.09)"
+    },
+    {
+      "x": -3.4099846149978635e-16,
+      "z": 12.464279455855646,
+      "heading": -3.097998510171572,
+      "map": "translate(-49.1554%, -52.7282%)",
+      "arrow": "translate(50 50) rotate(356.88)"
+    },
+    {
+      "x": -3.6512173217969594e-16,
+      "z": 12.355637903010647,
+      "heading": -3.1064732116536335,
+      "map": "translate(-49.1554%, -52.6906%)",
+      "arrow": "translate(50 50) rotate(357.50)"
+    },
+    {
+      "x": -3.9091136282388773e-16,
+      "z": 12.239491732051443,
+      "heading": -3.113721864470513,
+      "map": "translate(-49.1554%, -52.6539%)",
+      "arrow": "translate(50 50) rotate(357.99)"
+    },
+    {
+      "x": -4.148801334444228e-16,
+      "z": 12.131545985616272,
+      "heading": -3.119039611033973,
+      "map": "translate(-49.1554%, -52.6147%)",
+      "arrow": "translate(50 50) rotate(358.40)"
+    },
+    {
+      "x": -4.41392459605876e-16,
+      "z": 12.012145083394827,
+      "heading": -3.1237757499706955,
+      "map": "translate(-49.1554%, -52.5782%)",
+      "arrow": "translate(50 50) rotate(358.71)"
+    },
+    {
+      "x": -4.672517971863116e-16,
+      "z": 11.89568498030353,
+      "heading": -3.1274103983089914,
+      "map": "translate(-49.1554%, -52.5379%)",
+      "arrow": "translate(50 50) rotate(358.98)"
+    },
+    {
+      "x": -4.913623759614741e-16,
+      "z": 11.78710058671602,
+      "heading": -3.130099353909724,
+      "map": "translate(-49.1554%, -52.4985%)",
+      "arrow": "translate(50 50) rotate(359.19)"
+    },
+    {
+      "x": -5.179932462433176e-16,
+      "z": 11.667165809238158,
+      "heading": -3.132499154882717,
+      "map": "translate(-49.1554%, -52.4619%)",
+      "arrow": "translate(50 50) rotate(359.34)"
+    },
+    {
+      "x": -5.428451746086869e-16,
+      "z": 11.555242673912442,
+      "heading": -3.1342669310316977,
+      "map": "translate(-49.1554%, -52.4213%)",
+      "arrow": "translate(50 50) rotate(359.48)"
+    },
+    {
+      "x": -5.683621274078314e-16,
+      "z": 11.440324534794584,
+      "heading": -3.1357262149654015,
+      "map": "translate(-49.1554%, -52.3835%)",
+      "arrow": "translate(50 50) rotate(359.58)"
+    },
+    {
+      "x": -5.953107023095237e-16,
+      "z": 11.318958942909157,
+      "heading": -3.1369581670765236,
+      "map": "translate(-49.1554%, -52.3447%)",
+      "arrow": "translate(50 50) rotate(359.66)"
+    },
+    {
+      "x": -6.195202578495337e-16,
+      "z": 11.209928797600362,
+      "heading": -3.137831304335375,
+      "map": "translate(-49.1554%, -52.3037%)",
+      "arrow": "translate(50 50) rotate(359.73)"
+    },
+    {
+      "x": -6.448397378727083e-16,
+      "z": 11.095899996802778,
+      "heading": -3.1385715378689136,
+      "map": "translate(-49.1554%, -52.2669%)",
+      "arrow": "translate(50 50) rotate(359.78)"
+    },
+    {
+      "x": -6.720415199997271e-16,
+      "z": 10.973394060951723,
+      "heading": -3.1392095975089473,
+      "map": "translate(-49.1554%, -52.2283%)",
+      "arrow": "translate(50 50) rotate(359.83)"
+    },
+    {
+      "x": -6.981844232289767e-16,
+      "z": 10.855656891710092,
+      "heading": -3.1396928812823135,
+      "map": "translate(-49.1554%, -52.187%)",
+      "arrow": "translate(50 50) rotate(359.86)"
+    },
+    {
+      "x": -7.22797693587296e-16,
+      "z": 10.744808576495997,
+      "heading": -3.1400553578385466,
+      "map": "translate(-49.1554%, -52.1472%)",
+      "arrow": "translate(50 50) rotate(359.89)"
+    },
+    {
+      "x": -7.494405140558374e-16,
+      "z": 10.624819980161774,
+      "heading": -3.1403726556815212,
+      "map": "translate(-49.1554%, -52.1097%)",
+      "arrow": "translate(50 50) rotate(359.91)"
+    },
+    {
+      "x": -7.751674187328491e-16,
+      "z": 10.508956301844988,
+      "heading": -3.140615679264871,
+      "map": "translate(-49.1554%, -52.0692%)",
+      "arrow": "translate(50 50) rotate(359.93)"
+    },
+    {
+      "x": -8.005955203119203e-16,
+      "z": 10.394438313048743,
+      "heading": -3.1408079478119983,
+      "map": "translate(-49.1554%, -52.0301%)",
+      "arrow": "translate(50 50) rotate(359.94)"
+    },
+    {
+      "x": -8.263434153197422e-16,
+      "z": 10.278480102685942,
+      "heading": -3.140964261202949,
+      "map": "translate(-49.1554%, -51.9914%)",
+      "arrow": "translate(50 50) rotate(359.96)"
+    },
+    {
+      "x": -8.524099286234193e-16,
+      "z": 10.161086963084653,
+      "heading": -3.1410909451081706,
+      "map": "translate(-49.1554%, -51.9522%)",
+      "arrow": "translate(50 50) rotate(359.96)"
+    },
+    {
+      "x": -8.769311771665918e-16,
+      "z": 10.050653077282961,
+      "heading": -3.141186069036268,
+      "map": "translate(-49.1554%, -51.9125%)",
+      "arrow": "translate(50 50) rotate(359.97)"
+    },
+    {
+      "x": -9.04563156869957e-16,
+      "z": 9.926209703787377,
+      "heading": -3.1412729154968866,
+      "map": "translate(-49.1554%, -51.8752%)",
+      "arrow": "translate(50 50) rotate(359.98)"
+    },
+    {
+      "x": -9.300266815282778e-16,
+      "z": 9.811532183624623,
+      "heading": -3.1413358399535936,
+      "map": "translate(-49.1554%, -51.8332%)",
+      "arrow": "translate(50 50) rotate(359.98)"
+    },
+    {
+      "x": -9.558049474149586e-16,
+      "z": 9.69543719498311,
+      "heading": -3.141386997229906,
+      "map": "translate(-49.1554%, -51.7944%)",
+      "arrow": "translate(50 50) rotate(359.99)"
+    },
+    {
+      "x": -9.812761162223955e-16,
+      "z": 9.580725248633247,
+      "heading": -3.1414274704015464,
+      "map": "translate(-49.1554%, -51.7552%)",
+      "arrow": "translate(50 50) rotate(359.99)"
+    },
+    {
+      "x": -1.0083037179533581e-15,
+      "z": 9.459003751548966,
+      "heading": -3.1414619606512493,
+      "map": "translate(-49.1554%, -51.7165%)",
+      "arrow": "translate(50 50) rotate(359.99)"
+    },
+    {
+      "x": -1.0331590549984765e-15,
+      "z": 9.347065264894404,
+      "heading": -3.1414870536954496,
+      "map": "translate(-49.1554%, -51.6753%)",
+      "arrow": "translate(50 50) rotate(359.99)"
+    },
+    {
+      "x": -1.0580164115681833e-15,
+      "z": 9.235117683109657,
+      "heading": -3.1415073288751634,
+      "map": "translate(-49.1554%, -51.6375%)",
+      "arrow": "translate(50 50) rotate(359.99)"
+    },
+    {
+      "x": -1.0856723321130333e-15,
+      "z": 9.110566489649282,
+      "heading": -3.1415255542342053,
+      "map": "translate(-49.1554%, -51.5997%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.1103776392572462e-15,
+      "z": 8.999303677600532,
+      "heading": -3.1415383567912505,
+      "map": "translate(-49.1554%, -51.5576%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.1380366602477107e-15,
+      "z": 8.874738520974443,
+      "heading": -3.141549954587422,
+      "map": "translate(-49.1554%, -51.52%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.1633659304699522e-15,
+      "z": 8.76066562903999,
+      "heading": -3.1415583065122843,
+      "map": "translate(-49.1554%, -51.478%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.1886961060437496e-15,
+      "z": 8.646588659764605,
+      "heading": -3.141565024800647,
+      "map": "translate(-49.1554%, -51.4394%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.2148040959534029e-15,
+      "z": 8.529008726136098,
+      "heading": -3.141570594764538,
+      "map": "translate(-49.1554%, -51.4009%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.2407573623682608e-15,
+      "z": 8.412125605181096,
+      "heading": -3.1415750153531197,
+      "map": "translate(-49.1554%, -51.3612%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.265001637872017e-15,
+      "z": 8.302939095056512,
+      "heading": -3.1415783172310237,
+      "map": "translate(-49.1554%, -51.3217%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.29282095321072e-15,
+      "z": 8.177652036863428,
+      "heading": -3.1415813966808885,
+      "map": "translate(-49.1554%, -51.2848%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.3189311187637918e-15,
+      "z": 8.060062305008033,
+      "heading": -3.141583666073723,
+      "map": "translate(-49.1554%, -51.2424%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.3445753719717964e-15,
+      "z": 7.944570855816269,
+      "heading": -3.141585445601905,
+      "map": "translate(-49.1554%, -51.2027%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.371152452761059e-15,
+      "z": 7.82487832467715,
+      "heading": -3.1415869246810195,
+      "map": "translate(-49.1554%, -51.1637%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.3963309747928132e-15,
+      "z": 7.711484342237203,
+      "heading": -3.1415880383808847,
+      "map": "translate(-49.1554%, -51.1233%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.4216651220247748e-15,
+      "z": 7.597389486203591,
+      "heading": -3.1415889411157476,
+      "map": "translate(-49.1554%, -51.085%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.4466885885895409e-15,
+      "z": 7.484693811506992,
+      "heading": -3.1415896583657332,
+      "map": "translate(-49.1554%, -51.0464%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.4740436034486988e-15,
+      "z": 7.361497776780574,
+      "heading": -3.1415902909570543,
+      "map": "translate(-49.1554%, -51.0083%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.4992227724356672e-15,
+      "z": 7.2481008807133644,
+      "heading": -3.141590750252859,
+      "map": "translate(-49.1554%, -50.9667%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.5262671832672983e-15,
+      "z": 7.126303682169576,
+      "heading": -3.141591147669611,
+      "map": "translate(-49.1554%, -50.9284%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.5514465489406346e-15,
+      "z": 7.0129059003057135,
+      "heading": -3.1415914404204943,
+      "map": "translate(-49.1554%, -50.8873%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.5781802790680761e-15,
+      "z": 6.892507883265544,
+      "heading": -3.1415916908186374,
+      "map": "translate(-49.1554%, -50.849%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.6016500614444078e-15,
+      "z": 6.7868093801010305,
+      "heading": -3.141591865272771,
+      "map": "translate(-49.1554%, -50.8083%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.6291610616042357e-15,
+      "z": 6.66291085003264,
+      "heading": -3.1415920327113063,
+      "map": "translate(-49.1554%, -50.7726%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.6551178153219444e-15,
+      "z": 6.546012023661819,
+      "heading": -3.141592157135355,
+      "map": "translate(-49.1554%, -50.7307%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.6815408995070696e-15,
+      "z": 6.42701303157171,
+      "heading": -3.1415922584120604,
+      "map": "translate(-49.1554%, -50.6912%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.7073422974923842e-15,
+      "z": 6.3108138652194095,
+      "heading": -3.1415923371314647,
+      "map": "translate(-49.1554%, -50.651%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.7317448499424648e-15,
+      "z": 6.200914539098338,
+      "heading": -3.141592396752214,
+      "map": "translate(-49.1554%, -50.6118%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.7591006045979022e-15,
+      "z": 6.077715172625671,
+      "heading": -3.1415924509963107,
+      "map": "translate(-49.1554%, -50.5746%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.7845912139859594e-15,
+      "z": 5.96291567368417,
+      "heading": -3.141592490866708,
+      "map": "translate(-49.1554%, -50.533%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.8103927016931725e-15,
+      "z": 5.846716103260362,
+      "heading": -3.1415925232811466,
+      "map": "translate(-49.1554%, -50.4942%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.835572480718086e-15,
+      "z": 5.733316459826489,
+      "heading": -3.1415925486131475,
+      "map": "translate(-49.1554%, -50.455%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.861529425980061e-15,
+      "z": 5.616416770816984,
+      "heading": -3.1415925696504674,
+      "map": "translate(-49.1554%, -50.4167%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.8876418127862608e-15,
+      "z": 5.498817035326827,
+      "heading": -3.1415925865726355,
+      "map": "translate(-49.1554%, -50.3772%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.91499765651942e-15,
+      "z": 5.375617267683766,
+      "heading": -3.1415926007266592,
+      "map": "translate(-49.1554%, -50.3374%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.940332905339139e-15,
+      "z": 5.26151745053994,
+      "heading": -3.141592611066688,
+      "map": "translate(-49.1554%, -50.2958%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.9659790223631743e-15,
+      "z": 5.146017607466996,
+      "heading": -3.141592619486263,
+      "map": "translate(-49.1554%, -50.2573%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -1.99100342039654e-15,
+      "z": 5.03331773780876,
+      "heading": -3.141592626075065,
+      "map": "translate(-49.1554%, -50.2182%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -2.0180484269886856e-15,
+      "z": 4.91151785619814,
+      "heading": -3.14159263182014,
+      "map": "translate(-49.1554%, -50.1802%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -2.0438499888420116e-15,
+      "z": 4.91151785619814,
+      "heading": -3.1415926361566546,
+      "map": "translate(-49.1554%, -50.139%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -2.069651553944271e-15,
+      "z": 4.91151785619814,
+      "heading": -3.141592639629336,
+      "map": "translate(-49.1554%, -50.139%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -2.0946759660662448e-15,
+      "z": 4.91151785619814,
+      "heading": -3.141592642326496,
+      "map": "translate(-49.1554%, -50.139%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -2.120477536186862e-15,
+      "z": 4.91151785619814,
+      "heading": -3.141592644570145,
+      "map": "translate(-49.1554%, -50.139%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -2.147056264123007e-15,
+      "z": 4.91151785619814,
+      "heading": -3.141592646420977,
+      "map": "translate(-49.1554%, -50.139%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -2.1730132691346476e-15,
+      "z": 4.91151785619814,
+      "heading": -3.1415926478576077,
+      "map": "translate(-49.1554%, -50.139%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -2.199592000312975e-15,
+      "z": 4.91151785619814,
+      "heading": -3.141592649033852,
+      "map": "translate(-49.1554%, -50.139%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -2.2236838337110616e-15,
+      "z": 4.91151785619814,
+      "heading": -3.141592649881257,
+      "map": "translate(-49.1554%, -50.139%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    },
+    {
+      "x": -2.2496408423341596e-15,
+      "z": 4.91151785619814,
+      "heading": -3.141592650624448,
+      "map": "translate(-49.1554%, -50.139%)",
+      "arrow": "translate(50 50) rotate(360.00)"
+    }
+  ],
+  "maxSampleError": 0.137834270029226,
+  "marker": {
+    "cx": "12.5",
+    "cy": "43.75",
+    "transform": "translate(50.00000 6.25000)",
+    "matrix": {
+      "a": 1.9,
+      "d": 1.9,
+      "e": 95,
+      "f": 11.875
+    }
+  },
+  "lifecycle": {
+    "hiddenStable": true,
+    "disposedStable": true,
+    "connected": false,
+    "visible": false
+  },
+  "updateCost": {
+    "millisecondsPerUpdate": 0.001630000000447035,
+    "imageReused": true,
+    "imageCount": 1,
+    "drawCallsUnchanged": true
+  },
+  "passed": true
+}

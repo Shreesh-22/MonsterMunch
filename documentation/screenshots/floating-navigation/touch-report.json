@@ -1,0 +1,50 @@
+{
+  "errors": [],
+  "textLayouts": [
+    {
+      "width": 390,
+      "scale": 1,
+      "hintOverlapsClose": false,
+      "overflow": false,
+      "panelOverflow": false
+    },
+    {
+      "width": 390,
+      "scale": 1.25,
+      "hintOverlapsClose": false,
+      "overflow": false,
+      "panelOverflow": false
+    },
+    {
+      "width": 390,
+      "scale": 1.5,
+      "hintOverlapsClose": false,
+      "overflow": false,
+      "panelOverflow": false
+    },
+    {
+      "width": 320,
+      "scale": 1,
+      "hintOverlapsClose": false,
+      "overflow": false,
+      "panelOverflow": false
+    },
+    {
+      "width": 320,
+      "scale": 1.25,
+      "hintOverlapsClose": false,
+      "overflow": false,
+      "panelOverflow": false
+    },
+    {
+      "width": 320,
+      "scale": 1.5,
+      "hintOverlapsClose": false,
+      "overflow": false,
+      "panelOverflow": false
+    }
+  ],
+  "transparentTouchPan": true,
+  "keyboardPan": true,
+  "passed": true
+}

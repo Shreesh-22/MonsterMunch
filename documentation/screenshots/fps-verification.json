@@ -1,0 +1,26 @@
+{
+  "note": "Renderer replaced with a lightweight call counter to isolate cap/timing behavior. These rates are not GPU benchmarks.",
+  "measurements": [
+    {
+      "cap": 30,
+      "renderRate": 28.95945676057834,
+      "reportedFps": 28.126757922134374,
+      "simulationDelta": 0.9998999999985101,
+      "seconds": 1.00139999999851
+    },
+    {
+      "cap": 60,
+      "renderRate": 55.90496156517259,
+      "reportedFps": 54.1900522543807,
+      "simulationDelta": 1.0007999999970216,
+      "seconds": 1.0017000000029803
+    },
+    {
+      "cap": 0,
+      "renderRate": 59.940059940059946,
+      "reportedFps": 60.04261088549087,
+      "simulationDelta": 0.9998999999985134,
+      "seconds": 1.001
+    }
+  ]
+}

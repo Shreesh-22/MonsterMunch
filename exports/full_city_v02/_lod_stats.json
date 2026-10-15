@@ -1,0 +1,84 @@
+{
+ "file": "mmc_city_vegetation_lod_low.glb",
+ "bytes": 327292,
+ "prototypes": {
+  "LOD_Tree_Blossom_A": {
+   "mesh": "Tree_Blossom_A",
+   "prefix": "Plaza_Tree",
+   "tris_full": 4788,
+   "tris_low": 1436
+  },
+  "LOD_Tree_Blossom_B": {
+   "mesh": "Tree_Blossom_B",
+   "prefix": "Plaza_Tree",
+   "tris_full": 3004,
+   "tris_low": 900
+  },
+  "LOD_Tree_Oak_A": {
+   "mesh": "Tree_Oak_A",
+   "prefix": "Veg_Tree_Oak_A",
+   "tris_full": 4260,
+   "tris_low": 1278
+  },
+  "LOD_Tree_Oak_C": {
+   "mesh": "Tree_Oak_C",
+   "prefix": "Veg_Tree_Oak_C",
+   "tris_full": 2660,
+   "tris_low": 798
+  },
+  "LOD_Tree_Maple_D": {
+   "mesh": "Tree_Maple_D",
+   "prefix": "Veg_Tree_Maple_D",
+   "tris_full": 3460,
+   "tris_low": 1038
+  },
+  "LOD_Tree_Oak_B": {
+   "mesh": "Tree_Oak_B",
+   "prefix": "Veg_Tree_Oak_B",
+   "tris_full": 4924,
+   "tris_low": 1476
+  },
+  "LOD_Tree_Lime_E": {
+   "mesh": "Tree_Lime_E",
+   "prefix": "Veg_Tree_Lime_E",
+   "tris_full": 3620,
+   "tris_low": 1086
+  },
+  "LOD_Tree_Pine_B": {
+   "mesh": "Tree_Pine_B",
+   "prefix": "Veg_Tree_Pine_B",
+   "tris_full": 3632,
+   "tris_low": 1088
+  },
+  "LOD_Tree_Pine_A": {
+   "mesh": "Tree_Pine_A",
+   "prefix": "Veg_Tree_Pine_A",
+   "tris_full": 4512,
+   "tris_low": 1352
+  },
+  "LOD_Bush_B": {
+   "mesh": "Bush_B",
+   "prefix": "Veg_Bush_B",
+   "tris_full": 1760,
+   "tris_low": 528
+  },
+  "LOD_Bush_Yellow": {
+   "mesh": "Bush_Yellow",
+   "prefix": "Veg_Bush_Yellow",
+   "tris_full": 2200,
+   "tris_low": 660
+  },
+  "LOD_Bush_A": {
+   "mesh": "Bush_A",
+   "prefix": "Veg_Bush_A",
+   "tris_full": 1760,
+   "tris_low": 528
+  },
+  "LOD_Bush_Pink": {
+   "mesh": "Bush_Pink",
+   "prefix": "Veg_Bush_Pink",
+   "tris_full": 2200,
+   "tris_low": 660
+  }
+ }
+}

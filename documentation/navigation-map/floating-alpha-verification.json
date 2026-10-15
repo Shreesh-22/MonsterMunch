@@ -1,0 +1,237 @@
+{
+  "passed": true,
+  "dimensions": [
+    2048,
+    2048
+  ],
+  "cameraUnchanged": true,
+  "alphaLossless": true,
+  "antialiasedAlphaPixels": 6668,
+  "landmarks": [
+    {
+      "name": "Apartments_A",
+      "pixel": [
+        747,
+        1290
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Road surface: maple_hill",
+      "pixel": [
+        565,
+        1406
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Bridge_South_St",
+      "pixel": [
+        1108,
+        1228
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Road surface: residential_south",
+      "pixel": [
+        1080,
+        1331
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Bridge_Harbor",
+      "pixel": [
+        1250,
+        1443
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Community_Center",
+      "pixel": [
+        1332,
+        1540
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Shopping_Plaza",
+      "pixel": [
+        1421,
+        1536
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Road surface: harbor",
+      "pixel": [
+        1243,
+        1480
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Waterfront edge: harbor",
+      "pixel": [
+        1551,
+        1664
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Road surface: wharf_food_street",
+      "pixel": [
+        601,
+        974
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Academy",
+      "pixel": [
+        878,
+        783
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Bridge_Food_Rd",
+      "pixel": [
+        854,
+        1117
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Central_Plaza_Fountain",
+      "pixel": [
+        1007,
+        993
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Road surface: central_plaza",
+      "pixel": [
+        1099,
+        884
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Road surface: lake_park",
+      "pixel": [
+        1264,
+        797
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Bridge_Learning",
+      "pixel": [
+        772,
+        572
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Library",
+      "pixel": [
+        717,
+        450
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Road surface: learning_isle",
+      "pixel": [
+        708,
+        739
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Waterfront edge: learning_isle",
+      "pixel": [
+        785,
+        543
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Footbridge_Academy",
+      "pixel": [
+        920,
+        569
+      ],
+      "alpha": 191
+    },
+    {
+      "name": "Greenhouse",
+      "pixel": [
+        879,
+        448
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Road surface: academy_labs",
+      "pixel": [
+        1002,
+        770
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Observatory",
+      "pixel": [
+        1546,
+        588
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Road surface: observatory_heights",
+      "pixel": [
+        1270,
+        763
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Waterfront edge: observatory_heights",
+      "pixel": [
+        1659,
+        595
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Main road intersection 1",
+      "pixel": [
+        841,
+        979
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Main road intersection 2",
+      "pixel": [
+        1283,
+        1097
+      ],
+      "alpha": 255
+    },
+    {
+      "name": "Main road intersection 3",
+      "pixel": [
+        993,
+        1214
+      ],
+      "alpha": 255
+    }
+  ],
+  "runtimeBytes": 276204
+}

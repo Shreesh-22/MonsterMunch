@@ -1,0 +1,65 @@
+{
+ "maple_hill": {
+  "file": "mmc_city_maple_hill.glb",
+  "bytes": 6031048,
+  "objects": 88,
+  "triangles": 326940,
+  "meshes_unique": 48
+ },
+ "residential_south": {
+  "file": "mmc_city_residential_south.glb",
+  "bytes": 4050184,
+  "objects": 117,
+  "triangles": 369883,
+  "meshes_unique": 49
+ },
+ "harbor": {
+  "file": "mmc_city_harbor.glb",
+  "bytes": 3762100,
+  "objects": 137,
+  "triangles": 423888,
+  "meshes_unique": 50
+ },
+ "wharf_food_street": {
+  "file": "mmc_city_wharf_food_street.glb",
+  "bytes": 6890276,
+  "objects": 163,
+  "triangles": 490110,
+  "meshes_unique": 73
+ },
+ "central_plaza": {
+  "file": "mmc_city_central_plaza.glb",
+  "bytes": 8610484,
+  "objects": 157,
+  "triangles": 468780,
+  "meshes_unique": 75
+ },
+ "lake_park": {
+  "file": "mmc_city_lake_park.glb",
+  "bytes": 3189200,
+  "objects": 88,
+  "triangles": 240194,
+  "meshes_unique": 50
+ },
+ "learning_isle": {
+  "file": "mmc_city_learning_isle.glb",
+  "bytes": 2898800,
+  "objects": 65,
+  "triangles": 184966,
+  "meshes_unique": 37
+ },
+ "academy_labs": {
+  "file": "mmc_city_academy_labs.glb",
+  "bytes": 3353956,
+  "objects": 127,
+  "triangles": 377150,
+  "meshes_unique": 48
+ },
+ "observatory_heights": {
+  "file": "mmc_city_observatory_heights.glb",
+  "bytes": 2613508,
+  "objects": 99,
+  "triangles": 263938,
+  "meshes_unique": 47
+ }
+}

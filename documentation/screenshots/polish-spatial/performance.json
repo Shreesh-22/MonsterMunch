@@ -1,0 +1,32 @@
+{
+  "baseline": {
+    "quality": "medium",
+    "calls": 353,
+    "triangles": 645617,
+    "geometries": 488,
+    "stepMilliseconds": [
+      0.0009000000022351742,
+      0.0003999999985098839,
+      0.00019999999925494194,
+      0.00030000000074505807,
+      0.00019999999925494194
+    ],
+    "medianStepMilliseconds": 0.00030000000074505807
+  },
+  "current": {
+    "quality": "medium",
+    "calls": 353,
+    "triangles": 645617,
+    "geometries": 488,
+    "stepMilliseconds": [
+      0.001300000000745058,
+      0.000800000000745058,
+      0.0013999999985098838,
+      0.0007000000029802323,
+      0.0006999999992549419
+    ],
+    "medianStepMilliseconds": 0.000800000000745058,
+    "audioSources": 3
+  },
+  "note": "Same viewport, quality, time and city. Step timings omit renderer and include existing environment effects; these are not real GPU FPS measurements."
+}

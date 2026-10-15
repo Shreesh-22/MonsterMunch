@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "sizes": {
+    "desktop": {
+      "small": 200,
+      "default": 280,
+      "large": 320
+    },
+    "mobileNominal": {
+      "small": 140,
+      "default": 196,
+      "large": 224
+    }
+  },
+  "defaultMatchesPreviousLarge": true,
+  "labels": [
+    {
+      "label": "Small",
+      "checked": "false"
+    },
+    {
+      "label": "Default",
+      "checked": "true"
+    },
+    {
+      "label": "Large",
+      "checked": "false"
+    }
+  ],
+  "preferenceMigrationTests": "passed",
+  "build": "passed",
+  "navigationLandmarks": 28,
+  "responsiveConfigurations": 21,
+  "artworkUnchanged": true
+}

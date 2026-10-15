@@ -1,0 +1,451 @@
+[
+  {
+    "name": "Apartments_A",
+    "district": "maple_hill",
+    "kind": "landmark",
+    "world": {
+      "x": -37.5,
+      "z": 42.99999928474426
+    },
+    "bounds": {
+      "min": [
+        -44.09999990463257,
+        0.3499999940395355,
+        38.94999933242798
+      ],
+      "max": [
+        -30.90000009536743,
+        14.350000381469727,
+        47.04999923706055
+      ]
+    },
+    "source": "mmc_city_maple_hill.glb",
+    "sourceSha256": "8f27d0ea65c91e660d5a851fa99f80b36737f3214bae5487dd85633ffc2103e8"
+  },
+  {
+    "name": "Road surface: maple_hill",
+    "district": "maple_hill",
+    "kind": "road",
+    "world": {
+      "x": -63.87289301554362,
+      "z": 59.645731608072914
+    },
+    "source": "mmc_city_maple_hill.glb"
+  },
+  {
+    "name": "Bridge_South_St",
+    "district": "residential_south",
+    "kind": "bridge",
+    "world": {
+      "x": 14.649999618530273,
+      "z": 34
+    },
+    "bounds": {
+      "min": [
+        9.686621189117432,
+        -3.5799999237060547,
+        29.789999961853027
+      ],
+      "max": [
+        19.613378047943115,
+        2.829357385635376,
+        38.21000003814697
+      ]
+    },
+    "source": "mmc_city_residential_south.glb",
+    "sourceSha256": "5a52558aca8d3fc724eb675ab5c2a39eaff22997bd678886dfbadcd00f540970"
+  },
+  {
+    "name": "Road surface: residential_south",
+    "district": "residential_south",
+    "kind": "road",
+    "world": {
+      "x": 10.601358731587727,
+      "z": 48.906044006347656
+    },
+    "source": "mmc_city_residential_south.glb"
+  },
+  {
+    "name": "Bridge_Harbor",
+    "district": "harbor",
+    "kind": "bridge",
+    "world": {
+      "x": 35.202999114990234,
+      "z": 65.0999526977539
+    },
+    "bounds": {
+      "min": [
+        30.780121714275868,
+        -3.5799999237060547,
+        57.814671563504355
+      ],
+      "max": [
+        39.625876515704604,
+        2.7885000705718994,
+        72.38523383200345
+      ]
+    },
+    "source": "mmc_city_harbor.glb",
+    "sourceSha256": "387976f58bb55d44d21404ef5707f8fa49cef63abe644ac4d7d50cefbda7b00e"
+  },
+  {
+    "name": "Community_Center",
+    "district": "harbor",
+    "kind": "landmark",
+    "world": {
+      "x": 47,
+      "z": 79.1350028514862
+    },
+    "bounds": {
+      "min": [
+        41.982500076293945,
+        0.3499999940395355,
+        73.50000238418579
+      ],
+      "max": [
+        52.017499923706055,
+        8.700000762939453,
+        84.77000331878662
+      ]
+    },
+    "source": "mmc_city_harbor.glb",
+    "sourceSha256": "387976f58bb55d44d21404ef5707f8fa49cef63abe644ac4d7d50cefbda7b00e"
+  },
+  {
+    "name": "Shopping_Plaza",
+    "district": "harbor",
+    "kind": "landmark",
+    "world": {
+      "x": 59.950000047683716,
+      "z": 78.47499990463257
+    },
+    "bounds": {
+      "min": [
+        52.90000009536743,
+        0.2999999523162842,
+        74
+      ],
+      "max": [
+        67,
+        12.09999942779541,
+        82.94999980926514
+      ]
+    },
+    "source": "mmc_city_harbor.glb",
+    "sourceSha256": "387976f58bb55d44d21404ef5707f8fa49cef63abe644ac4d7d50cefbda7b00e"
+  },
+  {
+    "name": "Road surface: harbor",
+    "district": "harbor",
+    "kind": "road",
+    "world": {
+      "x": 34.153099060058594,
+      "z": 70.41495768229166
+    },
+    "source": "mmc_city_harbor.glb"
+  },
+  {
+    "name": "Waterfront edge: harbor",
+    "district": "harbor",
+    "kind": "waterfront",
+    "world": {
+      "x": 78.64730834960938,
+      "z": 96.99655151367188
+    },
+    "source": "mmc_city_harbor.glb"
+  },
+  {
+    "name": "Road surface: wharf_food_street",
+    "district": "wharf_food_street",
+    "kind": "road",
+    "world": {
+      "x": -58.707237243652344,
+      "z": -2.680187384287516
+    },
+    "source": "mmc_city_wharf_food_street.glb"
+  },
+  {
+    "name": "Academy",
+    "district": "central_plaza",
+    "kind": "landmark",
+    "world": {
+      "x": -18.600000381469727,
+      "z": -30.27500057220459
+    },
+    "bounds": {
+      "min": [
+        -29.850000381469727,
+        0.3999999463558197,
+        -40.400001525878906
+      ],
+      "max": [
+        -7.350000381469727,
+        14.4399995803833,
+        -20.149999618530273
+      ]
+    },
+    "source": "mmc_city_central_plaza.glb",
+    "sourceSha256": "64c584ffe9752c9150a585032095ba819ed2b75d65133af862050789b36299fc"
+  },
+  {
+    "name": "Bridge_Food_Rd",
+    "district": "central_plaza",
+    "kind": "bridge",
+    "world": {
+      "x": -22,
+      "z": 17.950000762939453
+    },
+    "bounds": {
+      "min": [
+        -26.21000125741769,
+        -3.5799999237060547,
+        13.085266801359165
+      ],
+      "max": [
+        -17.78999874258231,
+        2.8314106464385986,
+        22.81473472451974
+      ]
+    },
+    "source": "mmc_city_central_plaza.glb",
+    "sourceSha256": "64c584ffe9752c9150a585032095ba819ed2b75d65133af862050789b36299fc"
+  },
+  {
+    "name": "Central_Plaza_Fountain",
+    "district": "central_plaza",
+    "kind": "landmark",
+    "world": {
+      "x": 0,
+      "z": 0
+    },
+    "bounds": {
+      "min": [
+        -3.859999895095825,
+        0.30000001192092896,
+        -3.859999895095825
+      ],
+      "max": [
+        3.859999895095825,
+        2.9800000190734863,
+        3.859999895095825
+      ]
+    },
+    "source": "mmc_city_central_plaza.glb",
+    "sourceSha256": "64c584ffe9752c9150a585032095ba819ed2b75d65133af862050789b36299fc"
+  },
+  {
+    "name": "Road surface: central_plaza",
+    "district": "central_plaza",
+    "kind": "road",
+    "world": {
+      "x": 13.311365763346354,
+      "z": -15.709318161010742
+    },
+    "source": "mmc_city_central_plaza.glb"
+  },
+  {
+    "name": "Road surface: lake_park",
+    "district": "lake_park",
+    "kind": "road",
+    "world": {
+      "x": 37.17500813802083,
+      "z": -28.29154396057129
+    },
+    "source": "mmc_city_lake_park.glb"
+  },
+  {
+    "name": "Bridge_Learning",
+    "district": "learning_isle",
+    "kind": "bridge",
+    "world": {
+      "x": -33.96656055025398,
+      "z": -60.7622842807659
+    },
+    "bounds": {
+      "min": [
+        -39.79061931977054,
+        -3.5799999237060547,
+        -68.21878523272431
+      ],
+      "max": [
+        -28.142501780737415,
+        3.9610180854797363,
+        -53.30578332880748
+      ]
+    },
+    "source": "mmc_city_learning_isle.glb",
+    "sourceSha256": "e8eb5c4cad9a1b4f65273717f808d4e88687253971b425755a5ffa55b9bea260"
+  },
+  {
+    "name": "Library",
+    "district": "learning_isle",
+    "kind": "landmark",
+    "world": {
+      "x": -41.87000012397766,
+      "z": -78.5
+    },
+    "bounds": {
+      "min": [
+        -47,
+        1.7000000476837158,
+        -83.5
+      ],
+      "max": [
+        -36.74000024795532,
+        11.09999966621399,
+        -73.5
+      ]
+    },
+    "source": "mmc_city_learning_isle.glb",
+    "sourceSha256": "e8eb5c4cad9a1b4f65273717f808d4e88687253971b425755a5ffa55b9bea260"
+  },
+  {
+    "name": "Road surface: learning_isle",
+    "district": "learning_isle",
+    "kind": "road",
+    "world": {
+      "x": -43.212399800618485,
+      "z": -36.67310333251953
+    },
+    "source": "mmc_city_learning_isle.glb"
+  },
+  {
+    "name": "Waterfront edge: learning_isle",
+    "district": "learning_isle",
+    "kind": "waterfront",
+    "world": {
+      "x": -31.991668701171875,
+      "z": -65.07876586914062
+    },
+    "source": "mmc_city_learning_isle.glb"
+  },
+  {
+    "name": "Footbridge_Academy",
+    "district": "academy_labs",
+    "kind": "bridge",
+    "world": {
+      "x": -12.55544928865204,
+      "z": -61.26207631593761
+    },
+    "bounds": {
+      "min": [
+        -14.375571007386265,
+        -3.299999952316284,
+        -67.45944538125957
+      ],
+      "max": [
+        -10.735327569917816,
+        2.3403403759002686,
+        -55.064707250615655
+      ]
+    },
+    "source": "mmc_city_academy_labs.glb",
+    "sourceSha256": "a5596ec6034716334f90082550d072bc1de1c8049af437825e7571c1db6d1a3e"
+  },
+  {
+    "name": "Greenhouse",
+    "district": "academy_labs",
+    "kind": "landmark",
+    "world": {
+      "x": -18.5,
+      "z": -78.77999997138977
+    },
+    "bounds": {
+      "min": [
+        -24.5,
+        1.5000000596046448,
+        -83.25
+      ],
+      "max": [
+        -12.5,
+        7.6600000858306885,
+        -74.30999994277954
+      ]
+    },
+    "source": "mmc_city_academy_labs.glb",
+    "sourceSha256": "a5596ec6034716334f90082550d072bc1de1c8049af437825e7571c1db6d1a3e"
+  },
+  {
+    "name": "Road surface: academy_labs",
+    "district": "academy_labs",
+    "kind": "road",
+    "world": {
+      "x": -0.6801873644193013,
+      "z": -32.207237243652344
+    },
+    "source": "mmc_city_academy_labs.glb"
+  },
+  {
+    "name": "Observatory",
+    "district": "observatory_heights",
+    "kind": "landmark",
+    "world": {
+      "x": 78,
+      "z": -58.47499990463257
+    },
+    "bounds": {
+      "min": [
+        73.05000019073486,
+        2.4499999284744263,
+        -63.94999980926514
+      ],
+      "max": [
+        82.94999980926514,
+        12.06143832206726,
+        -53
+      ]
+    },
+    "source": "mmc_city_observatory_heights.glb",
+    "sourceSha256": "179a18f4c79280f0530e80fdae62c85bc7bba1472c91faea7c1efec4b3028289"
+  },
+  {
+    "name": "Road surface: observatory_heights",
+    "district": "observatory_heights",
+    "kind": "road",
+    "world": {
+      "x": 38.07360967000325,
+      "z": -33.20939636230469
+    },
+    "source": "mmc_city_observatory_heights.glb"
+  },
+  {
+    "name": "Waterfront edge: observatory_heights",
+    "district": "observatory_heights",
+    "kind": "waterfront",
+    "world": {
+      "x": 94.2652359008789,
+      "z": -57.49555969238281
+    },
+    "source": "mmc_city_observatory_heights.glb"
+  },
+  {
+    "name": "Main road intersection 1",
+    "kind": "intersection",
+    "world": {
+      "x": -24,
+      "z": -2
+    },
+    "source": "Approved source-derived asphalt raster: city-map.svg",
+    "rasterPrecisionWorldUnits": 0.5
+  },
+  {
+    "name": "Main road intersection 2",
+    "kind": "intersection",
+    "world": {
+      "x": 40,
+      "z": 15
+    },
+    "source": "Approved source-derived asphalt raster: city-map.svg",
+    "rasterPrecisionWorldUnits": 0.5
+  },
+  {
+    "name": "Main road intersection 3",
+    "kind": "intersection",
+    "world": {
+      "x": -2,
+      "z": 32
+    },
+    "source": "Approved source-derived asphalt raster: city-map.svg",
+    "rasterPrecisionWorldUnits": 0.5
+  }
+]
