@@ -1,0 +1,11 @@
+# Upload only the current game and its deployment configuration.
+/*
+!/vercel.json
+!/web3d/
+!/web3d/**
+/web3d/node_modules/
+/web3d/dist/
+/web3d/.vite/
+**/.DS_Store
+**/.env
+**/.env.*
