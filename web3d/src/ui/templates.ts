@@ -37,7 +37,7 @@ export function createTemplates(root: HTMLElement): Record<string, HTMLElement> 
   const tutorial = component('tutorial/tutorial-card');
   tutorial.removeAttribute('data-mmc');
   tutorial.querySelector('.mmc-icon-btn--close')!.remove();
-  const texts = ['Use WASD or the arrow keys to explore this local city preview. Hold Shift to run.','Students will teach Munch to tell food from things we cannot eat. The training items are coming in a later milestone.','Munch learns from the examples you label as Food or Non-Food. Training examples help it notice patterns.','Later, Munch will use what it learned to make predictions. Finish this tutorial to enter the Training Lab. Real training and predictions are coming later.'];
+  const texts = ['Use WASD or the arrow keys to explore this local city preview. Hold Shift to run.','You will teach Munch to tell food from things we cannot eat. Some objects only look like food — look closely!','Munch learns from the examples you label as Food or Non-Food. Training examples help it notice patterns.','In the city, Munch will use your labels and the three nearest examples to decide about new items. Finish this tutorial to enter the Training Lab.'];
   tutorial.querySelectorAll('[data-tutorial-pane] p').forEach((p,i)=>p.textContent=texts[i]);
   tutorial.querySelector('.mmc-tutorial__media')!.innerHTML = '<div class="mmc-portrait mmc-portrait--lg" aria-label="Character portrait placeholder"><span class="mmc-portrait__label">Character portrait</span></div>';
   mount('TUTORIAL',tutorial);
@@ -51,14 +51,19 @@ export function createTemplates(root: HTMLElement): Record<string, HTMLElement> 
   settings.querySelector('[data-setting="reduceMotion"]')!.closest('.mmc-setting')!.querySelector('.mmc-setting__hint')!.textContent='Reduces interface animations. City effects remain unchanged.';
   settings.querySelector('#sp-pane-gameplay')!.insertAdjacentHTML('beforeend', `<div class="mmc-setting mmc-setting--stack"><span class="mmc-setting__label">Minimap Size</span><span class="mmc-setting__hint">Change the map's display size. Nearby map coverage stays the same.</span><div class="mmc-seg" data-setting="minimapSize" role="radiogroup" aria-label="Minimap Size">${['small','default','large'].map(size=>`<button type="button" class="mmc-seg__opt" role="radio" data-value="${size}" aria-checked="${size==='default'}">${size[0].toUpperCase()+size.slice(1)}</button>`).join('')}</div></div>`);
   settings.querySelector('[data-setting="hints"]')!.closest('.mmc-setting')!.querySelector('.mmc-setting__hint')!.textContent='Show preview controls and gameplay hints.';
-  settings.querySelector('#sp-pane-controls .mmc-keylist')!.innerHTML = [['Move','W A S D / Arrow keys'],['Run','Shift'],['Zoom in / out','Q / E'],['City map','M'],['Day / night','N'],['Collision debug','G'],['Pause / back','Escape']].map(([label,keys])=>`<div class="mmc-keylist__row"><span class="mmc-setting__label">${label}</span><span class="mmc-keylist__keys"><kbd class="mmc-kbd">${keys}</kbd></span></div>`).join('');
+  settings.querySelector('#sp-pane-controls .mmc-keylist')!.innerHTML = [['Move','W A S D / Arrow keys'],['Run','Shift'],['Zoom in / out','Q / E'],['City map','M'],['Inspect nearby item','Space'],['Label training item: Food / Not Food','1 / 2'],['Next encounter','Space'],['Day / night','N'],['Collision debug','G'],['Pause / back','Escape']].map(([label,keys])=>`<div class="mmc-keylist__row"><span class="mmc-setting__label">${label}</span><span class="mmc-keylist__keys"><kbd class="mmc-kbd">${keys}</kbd></span></div>`).join('');
   settings.querySelector('.mmc-settings__actions')!.insertAdjacentHTML('afterbegin',button('Cancel','close'));
   mount('SETTINGS',settings,true);
-  const training = panel('Training Lab', '<p class="mmc-body mmc-muted">Your tutorial is complete! Training scenarios are coming soon. You can skip training and explore the city now.</p>');
+  const training = panel('Training Lab', '<p class="mmc-body mmc-muted mmc-training-intro">Teach Munch! Look at each item, read its clues, then choose Food or Not Food. Munch learns from your choices.</p>');
   const trainingBody=component('training/training-panel'); trainingBody.querySelector('.mmc-counter__value')!.textContent='No examples yet'; trainingBody.querySelector('.mmc-progress')!.setAttribute('data-value','0');
   trainingBody.querySelectorAll<HTMLButtonElement>('.mmc-classify').forEach(b=>b.disabled=true); trainingBody.querySelector('.mmc-prompt__text')!.textContent='Waiting for a training item.';
-  trainingBody.querySelector('.mmc-hint')!.textContent='Training examples are coming soon. No learning has started yet.';
-  training.insertAdjacentHTML('beforeend',button('Skip Training — Explore City','skip-training',true));
+  trainingBody.querySelector('.mmc-hint')!.textContent='Drag the item to turn it around. There are no trick questions — Munch learns from what you choose.';
+  // 3D item stage: the real model renders into this figure (src/items/ItemPreview.ts); the <img> stays as the no-WebGL fallback.
+  const figure=trainingBody.querySelector<HTMLElement>('.mmc-item')!; figure.classList.add('mmc-item--stage');
+  figure.insertAdjacentHTML('beforeend','<div class="mmc-item-stage" data-item-stage></div><div class="mmc-item-loading" hidden><span class="mmc-item-loading__dot"></span>Loading item…</div>');
+  figure.insertAdjacentHTML('afterend','<div class="mmc-item-card__caption mmc-item-name" aria-live="polite"></div>');
+  trainingBody.querySelector('.mmc-classify--nonfood')!.childNodes.forEach(n=>{if(n.nodeType===Node.TEXT_NODE&&n.textContent?.trim()==='Non-Food')n.textContent='Not Food';});
+  trainingBody.querySelector('.mmc-training')!.insertAdjacentHTML('afterend','<section class="mmc-item-features" aria-label="Item clues"><h3 class="mmc-item-features__title">Clues</h3><ul class="mmc-item-features__list"></ul></section>');
   training.append(trainingBody);
   const progress=component('training/training-progress'); progress.querySelector('.mmc-counter__value')!.textContent='No progress yet'; progress.querySelector('.mmc-pips')?.remove(); progress.querySelectorAll('.mmc-num').forEach(p=>p.textContent='—'); progress.querySelectorAll('.mmc-progress').forEach(p=>p.setAttribute('data-value','0')); training.append(progress);
   // Developer-only shortcut: needs a dev build AND ?devSkip in the URL (see documentation/GAME_FLOW.md).
@@ -72,10 +77,12 @@ export function createTemplates(root: HTMLElement): Record<string, HTMLElement> 
   const dialogue=component('dialogue/dialogue-box'); dialogue.querySelector('.mmc-dialogue__choices')?.remove(); dialogue.querySelector('button')!.setAttribute('data-action','dialogue-continue'); mount('DIALOGUE',dialogue,true);
   const hud=document.createElement('div'); hud.className='mmc-hud'; hud.hidden=true; hud.dataset.screen='HUD';
   hud.innerHTML='<div class="mmc-hud__tl"></div><div class="mmc-hud__tr"></div><div class="mmc-hud__bl"></div><div class="mmc-hud__br"></div>';
-  const objective=component('gameplay-hud/objective-card'); objective.querySelector('.mmc-chip')?.remove(); objective.querySelector('.mmc-objective__title')!.textContent='Explore the city'; objective.querySelector('.mmc-objective__text')!.textContent='Local preview · training and predictions are coming later.'; hud.querySelector('.mmc-hud__tl')!.append(objective);
+  const objective=component('gameplay-hud/objective-card'); objective.querySelector('.mmc-chip')?.remove(); objective.querySelector('.mmc-objective__title')!.textContent='Explore the city'; objective.querySelector('.mmc-objective__text')!.textContent='Teach Munch, then discover how your examples guide its decisions.'; hud.querySelector('.mmc-hud__tl')!.append(objective);
   hud.querySelector('.mmc-hud__tr')!.innerHTML='<span id="mmc-timer" class="mmc-chip mmc-chip--timer" hidden></span><span id="mmc-score" class="mmc-chip mmc-chip--score" hidden></span>';
   const actions=component('gameplay-hud/hud-actions'); actions.style.gap='10px'; actions.querySelectorAll('.mmc-keyhint').forEach(el=>el.remove()); actions.querySelectorAll('button').forEach((el,i)=>el.dataset.action=['how-to-play','pause','settings'][i]); hud.querySelector('.mmc-hud__tr')!.append(actions);
-  hud.querySelector('.mmc-hud__bl')!.innerHTML='<span class="mmc-keyhint">WASD / Arrows · Shift run · Q/E zoom · M map · N day/night</span>';
+  hud.querySelector('.mmc-hud__bl')!.innerHTML='<span class="mmc-keyhint">WASD / Arrows · Shift run · Space inspect item · Q/E zoom · M map · N day/night</span>';
+  // Main-game item encounter prompt (driven by src/items/ItemEncounterSystem.ts through Application.setEncounterPrompt).
+  hud.insertAdjacentHTML('beforeend','<div class="mmc-encounter" hidden role="group" aria-label="Nearby item"><div class="mmc-encounter__name"></div><div class="mmc-encounter__text" aria-live="polite"></div><div class="mmc-encounter__actions"></div></div>');
    root.append(hud); layers.HUD=hud;
   const feedback=component('gameplay-hud/feedback-pill'); feedback.querySelectorAll('.mmc-feedback')[1].remove(); feedback.hidden=true; feedback.id='mmc-feedback'; hud.querySelector('.mmc-hud__bl')!.append(feedback);
   const notifications=document.createElement('div'); notifications.className='mmc-toast-stack'; notifications.setAttribute('aria-live','polite'); root.append(notifications);

@@ -36,7 +36,7 @@ try {
   check('no skip on Main Menu', (await visibleSkips(page)).length === 0);
   await toTraining(page, 'Skip Check');
   check('Training opens', (await page.locator('[data-screen="TRAINING"]').isVisible()));
-  check('Training instructions display', /Waiting for a training item|Food or Non-Food/.test(await page.locator('[data-screen="TRAINING"] .mmc-prompt__text').innerText()));
+  check('Training instructions display', /Waiting for a training item|Food or Non-Food|Food or Not Food/.test(await page.locator('[data-screen="TRAINING"] .mmc-prompt__text').innerText()));
   check('DEV skip absent from Training without ?devSkip', (await page.locator('[data-action="dev-skip-city"]').count()) === 0);
   check('no visible skip control anywhere in Training', (await visibleSkips(page)).length === 0, JSON.stringify(await visibleSkips(page)));
   check('skip callback not registered without the flag', await page.evaluate(() => typeof window.__mmcUI.state.developmentSkip === 'undefined'));

@@ -1,0 +1,700 @@
+{
+ "version": 1,
+ "source": "characters/items/metadata/items.json",
+ "units": "metres",
+ "items": [
+  {
+   "id": "apple",
+   "displayName": "Apple",
+   "modelUrl": "assets/items/models/apple.glb",
+   "bytes": 67756,
+   "triangles": 3488,
+   "materialCount": 4,
+   "dimensionsM": {
+    "width": 0.092,
+    "height": 0.1122,
+    "depth": 0.0918
+   },
+   "description": "A shiny red apple with a curved brown stem and one green leaf; slightly uneven, natural shape with a soft blush near the base.",
+   "features": {
+    "smell": "Sweet, fresh, fruity",
+    "texture": "Smooth, waxy skin; crisp inside",
+    "softness": "Firm",
+    "color": "Red with green leaf",
+    "shape": "Round with a dimpled top"
+   }
+  },
+  {
+   "id": "banana",
+   "displayName": "Banana",
+   "modelUrl": "assets/items/models/banana.glb",
+   "bytes": 20828,
+   "triangles": 922,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.159,
+    "height": 0.0383,
+    "depth": 0.0814
+   },
+   "description": "A curved yellow banana with a brown tip and stem.",
+   "features": {
+    "smell": "Sweet, fruity",
+    "texture": "Smooth peel; soft inside",
+    "softness": "Medium-soft",
+    "color": "Yellow",
+    "shape": "Long curved crescent"
+   }
+  },
+  {
+   "id": "blue_cheese",
+   "displayName": "Blue Cheese Wedge",
+   "modelUrl": "assets/items/models/blue_cheese.glb",
+   "bytes": 40540,
+   "triangles": 1842,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.0901,
+    "height": 0.0459,
+    "depth": 0.0646
+   },
+   "description": "A pale wedge of cheese with blue-green veins and a slightly darker rind.",
+   "features": {
+    "smell": "Strong, tangy, pungent",
+    "texture": "Crumbly, creamy",
+    "softness": "Medium-soft",
+    "color": "Cream with blue veins",
+    "shape": "Triangular wedge"
+   }
+  },
+  {
+   "id": "butter",
+   "displayName": "Butter Stick",
+   "modelUrl": "assets/items/models/butter.glb",
+   "bytes": 20916,
+   "triangles": 916,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.1406,
+    "height": 0.0326,
+    "depth": 0.05
+   },
+   "description": "A pale yellow stick of butter, partly unwrapped from printed paper.",
+   "features": {
+    "smell": "Creamy, mild",
+    "texture": "Smooth, waxy, spreadable",
+    "softness": "Soft when warm",
+    "color": "Pale yellow, white paper with blue print",
+    "shape": "Rectangular block"
+   }
+  },
+  {
+   "id": "butter_candle",
+   "displayName": "Butter Candle",
+   "modelUrl": "assets/items/models/butter_candle.glb",
+   "bytes": 23684,
+   "triangles": 918,
+   "materialCount": 5,
+   "dimensionsM": {
+    "width": 0.1406,
+    "height": 0.044,
+    "depth": 0.05
+   },
+   "description": "A candle shaped like a stick of butter in its wrapper, with a wick on top.",
+   "features": {
+    "smell": "Creamy/vanilla fragrance",
+    "texture": "Smooth wax",
+    "softness": "Hard",
+    "color": "Pale yellow, white paper with red print",
+    "shape": "Rectangular block"
+   }
+  },
+  {
+   "id": "candy_eraser",
+   "displayName": "Candy Eraser",
+   "modelUrl": "assets/items/models/candy_eraser.glb",
+   "bytes": 62104,
+   "triangles": 3488,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.0859,
+    "height": 0.0289,
+    "depth": 0.0322
+   },
+   "description": "An eraser shaped like a wrapped candy, matte and rubbery in pastel colours.",
+   "features": {
+    "smell": "Rubber",
+    "texture": "Matte, rubbery",
+    "softness": "Slightly squishy",
+    "color": "Pastel mint and lilac",
+    "shape": "Oval with flat twisted ends"
+   }
+  },
+  {
+   "id": "carrot",
+   "displayName": "Carrot",
+   "modelUrl": "assets/items/models/carrot.glb",
+   "bytes": 69316,
+   "triangles": 3490,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.2346,
+    "height": 0.065,
+    "depth": 0.0906
+   },
+   "description": "An orange tapered carrot with growth rings and a bunch of green leafy tops.",
+   "features": {
+    "smell": "Earthy, fresh",
+    "texture": "Crunchy, slightly ridged",
+    "softness": "Firm",
+    "color": "Orange with green tops",
+    "shape": "Long tapered cone"
+   }
+  },
+  {
+   "id": "cheeseburger",
+   "displayName": "Cheeseburger",
+   "modelUrl": "assets/items/models/cheeseburger.glb",
+   "bytes": 71228,
+   "triangles": 3486,
+   "materialCount": 7,
+   "dimensionsM": {
+    "width": 0.1403,
+    "height": 0.093,
+    "depth": 0.1403
+   },
+   "description": "A stacked burger: seeded bun, beef patty, melted cheese, tomato and ruffled lettuce.",
+   "features": {
+    "smell": "Savory, grilled, toasted bread",
+    "texture": "Soft bun, juicy patty, melty cheese",
+    "softness": "Soft",
+    "color": "Golden bun, brown patty, orange cheese, green lettuce",
+    "shape": "Stacked round layers"
+   }
+  },
+  {
+   "id": "chocolate_bar",
+   "displayName": "Chocolate Bar",
+   "modelUrl": "assets/items/models/chocolate_bar.glb",
+   "bytes": 37768,
+   "triangles": 1838,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.1138,
+    "height": 0.0228,
+    "depth": 0.0575
+   },
+   "description": "A segmented milk chocolate bar half-unwrapped from foil and a pink paper sleeve.",
+   "features": {
+    "smell": "Sweet, cocoa",
+    "texture": "Smooth, snaps when broken",
+    "softness": "Firm",
+    "color": "Brown chocolate, gold foil, pink wrapper",
+    "shape": "Flat rectangle of squares"
+   }
+  },
+  {
+   "id": "chocolate_chip_cookie",
+   "displayName": "Chocolate Chip Cookie",
+   "modelUrl": "assets/items/models/chocolate_chip_cookie.glb",
+   "bytes": 20840,
+   "triangles": 918,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.0838,
+    "height": 0.0181,
+    "depth": 0.0822
+   },
+   "description": "A round golden cookie with dark chocolate chips and a slightly cracked, uneven edge.",
+   "features": {
+    "smell": "Buttery, sweet, baked",
+    "texture": "Crunchy edge, chewy middle",
+    "softness": "Firm",
+    "color": "Golden brown with dark chips",
+    "shape": "Flat irregular disc"
+   }
+  },
+  {
+   "id": "chocolate_soap",
+   "displayName": "Chocolate Soap",
+   "modelUrl": "assets/items/models/chocolate_soap.glb",
+   "bytes": 19908,
+   "triangles": 918,
+   "materialCount": 1,
+   "dimensionsM": {
+    "width": 0.1071,
+    "height": 0.0114,
+    "depth": 0.0511
+   },
+   "description": "A brown soap bar moulded into chocolate squares, resting on a soap dish.",
+   "features": {
+    "smell": "Cocoa-scented soap",
+    "texture": "Smooth, slippery when wet",
+    "softness": "Hard",
+    "color": "Brown",
+    "shape": "Flat rectangle of squares"
+   }
+  },
+  {
+   "id": "coconut",
+   "displayName": "Coconut (opened)",
+   "modelUrl": "assets/items/models/coconut.glb",
+   "bytes": 85440,
+   "triangles": 3488,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.1739,
+    "height": 0.0778,
+    "depth": 0.1044
+   },
+   "description": "A brown hairy coconut split open, showing white flesh inside, with the second half beside it.",
+   "features": {
+    "smell": "Sweet, nutty, tropical",
+    "texture": "Hairy husk; smooth white flesh",
+    "softness": "Very hard shell",
+    "color": "Brown husk, white flesh",
+    "shape": "Hemisphere shells"
+   }
+  },
+  {
+   "id": "cookies_cream_candle",
+   "displayName": "Cookies & Cream Candle",
+   "modelUrl": "assets/items/models/cookies_cream_candle.glb",
+   "bytes": 85060,
+   "triangles": 3830,
+   "materialCount": 9,
+   "dimensionsM": {
+    "width": 0.0788,
+    "height": 0.0806,
+    "depth": 0.0788
+   },
+   "description": "A glass jar candle with creamy wax full of cookie crumbs, a dark cookie band and a gold lid, with a wick.",
+   "features": {
+    "smell": "Sweet cookie fragrance",
+    "texture": "Smooth wax, cool glass",
+    "softness": "Hard",
+    "color": "Cream with dark crumbs, gold lid",
+    "shape": "Cylindrical jar"
+   }
+  },
+  {
+   "id": "cupcake_bath_bomb",
+   "displayName": "Cupcake Bath Bomb",
+   "modelUrl": "assets/items/models/cupcake_bath_bomb.glb",
+   "bytes": 67640,
+   "triangles": 3490,
+   "materialCount": 4,
+   "dimensionsM": {
+    "width": 0.0668,
+    "height": 0.0748,
+    "depth": 0.0681
+   },
+   "description": "A bath bomb shaped like a cupcake: a pink powdery dome with pressed decorations on a white base.",
+   "features": {
+    "smell": "Strong floral/fruity fragrance",
+    "texture": "Dry, chalky, powdery",
+    "softness": "Hard, crumbly",
+    "color": "Pink and white",
+    "shape": "Domed cylinder"
+   }
+  },
+  {
+   "id": "edible_mushroom",
+   "displayName": "Mushroom",
+   "modelUrl": "assets/items/models/edible_mushroom.glb",
+   "bytes": 47300,
+   "triangles": 1840,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.0653,
+    "height": 0.0574,
+    "depth": 0.0654
+   },
+   "description": "A white button mushroom with a rounded cap and short stem.",
+   "features": {
+    "smell": "Earthy, woody",
+    "texture": "Smooth, slightly spongy",
+    "softness": "Medium",
+    "color": "Cream white",
+    "shape": "Domed cap on a stem"
+   }
+  },
+  {
+   "id": "gray_rock",
+   "displayName": "Gray Rock",
+   "modelUrl": "assets/items/models/gray_rock.glb",
+   "bytes": 21244,
+   "triangles": 920,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.0923,
+    "height": 0.05,
+    "depth": 0.0668
+   },
+   "description": "A smooth, lumpy grey stone with darker speckles and a flat underside.",
+   "features": {
+    "smell": "No smell (mineral)",
+    "texture": "Hard, cool, slightly gritty",
+    "softness": "Very hard",
+    "color": "Grey",
+    "shape": "Lumpy oval"
+   }
+  },
+  {
+   "id": "kitchen_sponge",
+   "displayName": "Kitchen Sponge",
+   "modelUrl": "assets/items/models/kitchen_sponge.glb",
+   "bytes": 18644,
+   "triangles": 920,
+   "materialCount": 2,
+   "dimensionsM": {
+    "width": 0.0921,
+    "height": 0.03,
+    "depth": 0.0621
+   },
+   "description": "A yellow foam sponge with a green scrubbing layer.",
+   "features": {
+    "smell": "Soapy or neutral",
+    "texture": "Porous foam; rough scrubber",
+    "softness": "Squishy",
+    "color": "Yellow and green",
+    "shape": "Rectangular block"
+   }
+  },
+  {
+   "id": "lemon",
+   "displayName": "Lemon",
+   "modelUrl": "assets/items/models/lemon.glb",
+   "bytes": 68688,
+   "triangles": 3492,
+   "materialCount": 4,
+   "dimensionsM": {
+    "width": 0.1163,
+    "height": 0.0572,
+    "depth": 0.0583
+   },
+   "description": "A bright yellow lemon with pointed ends, pitted skin, a small stem and leaf.",
+   "features": {
+    "smell": "Sour, citrus",
+    "texture": "Pitted, slightly waxy peel",
+    "softness": "Firm",
+    "color": "Bright yellow",
+    "shape": "Oval with pointed ends"
+   }
+  },
+  {
+   "id": "lemon_soap",
+   "displayName": "Lemon Soap",
+   "modelUrl": "assets/items/models/lemon_soap.glb",
+   "bytes": 67264,
+   "triangles": 3488,
+   "materialCount": 4,
+   "dimensionsM": {
+    "width": 0.1082,
+    "height": 0.0614,
+    "depth": 0.0633
+   },
+   "description": "A lemon-shaped soap, perfectly smooth and glossy, with a moulded band around the middle.",
+   "features": {
+    "smell": "Lemon-scented soap",
+    "texture": "Smooth, slippery",
+    "softness": "Hard",
+    "color": "Pale yellow",
+    "shape": "Oval with pointed ends"
+   }
+  },
+  {
+   "id": "pencil",
+   "displayName": "Pencil",
+   "modelUrl": "assets/items/models/pencil.glb",
+   "bytes": 28552,
+   "triangles": 918,
+   "materialCount": 5,
+   "dimensionsM": {
+    "width": 0.1545,
+    "height": 0.0095,
+    "depth": 0.0912
+   },
+   "description": "A yellow hexagonal wooden pencil with a sharpened graphite tip, metal ferrule and pink eraser.",
+   "features": {
+    "smell": "Wood shavings",
+    "texture": "Smooth painted wood",
+    "softness": "Hard",
+    "color": "Yellow with pink eraser",
+    "shape": "Long hexagonal rod"
+   }
+  },
+  {
+   "id": "pepperoni_pizza",
+   "displayName": "Pepperoni Pizza Slice",
+   "modelUrl": "assets/items/models/pepperoni_pizza.glb",
+   "bytes": 70096,
+   "triangles": 3488,
+   "materialCount": 5,
+   "dimensionsM": {
+    "width": 0.1555,
+    "height": 0.0202,
+    "depth": 0.1013
+   },
+   "description": "A triangular pizza slice with a puffy crust, melted cheese and round pepperoni.",
+   "features": {
+    "smell": "Savory, tomato, baked dough",
+    "texture": "Crispy crust, stretchy cheese",
+    "softness": "Medium",
+    "color": "Golden crust, yellow cheese, red pepperoni",
+    "shape": "Triangular wedge"
+   }
+  },
+  {
+   "id": "plastic_apple",
+   "displayName": "Plastic Apple",
+   "modelUrl": "assets/items/models/plastic_apple.glb",
+   "bytes": 67736,
+   "triangles": 3488,
+   "materialCount": 4,
+   "dimensionsM": {
+    "width": 0.0914,
+    "height": 0.1096,
+    "depth": 0.0915
+   },
+   "description": "A toy apple with the same silhouette as a real apple but perfectly symmetric, very glossy, with a moulding seam and a straight plastic stem.",
+   "features": {
+    "smell": "Plastic",
+    "texture": "Hard, glossy, hollow-feeling",
+    "softness": "Hard",
+    "color": "Bright red",
+    "shape": "Round, perfectly symmetric"
+   }
+  },
+  {
+   "id": "potato",
+   "displayName": "Potato",
+   "modelUrl": "assets/items/models/potato.glb",
+   "bytes": 42100,
+   "triangles": 1842,
+   "materialCount": 2,
+   "dimensionsM": {
+    "width": 0.1036,
+    "height": 0.0552,
+    "depth": 0.0699
+   },
+   "description": "A lumpy tan potato with small dark eyes and spots.",
+   "features": {
+    "smell": "Earthy",
+    "texture": "Dry, slightly rough skin",
+    "softness": "Firm",
+    "color": "Tan / light brown",
+    "shape": "Lumpy oval"
+   }
+  },
+  {
+   "id": "strawberry",
+   "displayName": "Strawberry",
+   "modelUrl": "assets/items/models/strawberry.glb",
+   "bytes": 39300,
+   "triangles": 1838,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.0461,
+    "height": 0.0472,
+    "depth": 0.0527
+   },
+   "description": "A red heart-shaped strawberry with golden seeds and a green leafy hull.",
+   "features": {
+    "smell": "Sweet, fruity",
+    "texture": "Juicy, soft, seedy surface",
+    "softness": "Soft",
+    "color": "Red with green leaves",
+    "shape": "Rounded cone"
+   }
+  },
+  {
+   "id": "strawberry_cupcake",
+   "displayName": "Strawberry Cupcake",
+   "modelUrl": "assets/items/models/strawberry_cupcake.glb",
+   "bytes": 80668,
+   "triangles": 3488,
+   "materialCount": 9,
+   "dimensionsM": {
+    "width": 0.0769,
+    "height": 0.0961,
+    "depth": 0.0736
+   },
+   "description": "A cupcake in a fluted paper liner topped with pink frosting, sprinkles and a strawberry.",
+   "features": {
+    "smell": "Sweet, strawberry, vanilla cake",
+    "texture": "Fluffy cake, creamy frosting",
+    "softness": "Soft",
+    "color": "Pink frosting, golden cake, white liner",
+    "shape": "Domed cylinder"
+   }
+  },
+  {
+   "id": "strawberry_slime",
+   "displayName": "Strawberry Slime",
+   "modelUrl": "assets/items/models/strawberry_slime.glb",
+   "bytes": 67276,
+   "triangles": 3488,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.11,
+    "height": 0.0468,
+    "depth": 0.064
+   },
+   "description": "Glossy pink slime spilling over the rim of a plastic tub, with its lid beside it (static model).",
+   "features": {
+    "smell": "Sweet artificial scent",
+    "texture": "Sticky, stretchy, glossy",
+    "softness": "Squishy",
+    "color": "Bright pink",
+    "shape": "Tub with oozing blob"
+   }
+  },
+  {
+   "id": "teddy_bear",
+   "displayName": "Teddy Bear",
+   "modelUrl": "assets/items/models/teddy_bear.glb",
+   "bytes": 78992,
+   "triangles": 3480,
+   "materialCount": 4,
+   "dimensionsM": {
+    "width": 0.0705,
+    "height": 0.1154,
+    "depth": 0.0659
+   },
+   "description": "A sitting plush teddy bear with button eyes, a bow and light paw pads.",
+   "features": {
+    "smell": "Fabric",
+    "texture": "Fuzzy, soft plush",
+    "softness": "Very soft",
+    "color": "Warm brown and cream",
+    "shape": "Sitting bear"
+   }
+  },
+  {
+   "id": "toy_cheeseburger",
+   "displayName": "Toy Cheeseburger",
+   "modelUrl": "assets/items/models/toy_cheeseburger.glb",
+   "bytes": 71816,
+   "triangles": 3482,
+   "materialCount": 7,
+   "dimensionsM": {
+    "width": 0.1403,
+    "height": 0.0884,
+    "depth": 0.1403
+   },
+   "description": "A play-food burger: the same stack as a real burger but with flat, uniform layers, glossy plastic colours, moulded seeds and a stiff square cheese.",
+   "features": {
+    "smell": "Plastic",
+    "texture": "Hard, smooth, glossy",
+    "softness": "Hard",
+    "color": "Bright tan, brown, yellow and green",
+    "shape": "Stacked round layers"
+   }
+  },
+  {
+   "id": "vanilla_ice_cream",
+   "displayName": "Vanilla Ice Cream Cone",
+   "modelUrl": "assets/items/models/vanilla_ice_cream.glb",
+   "bytes": 73588,
+   "triangles": 3490,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.0837,
+    "height": 0.1049,
+    "depth": 0.0779
+   },
+   "description": "A swirl of soft-serve vanilla ice cream on a waffle cone.",
+   "features": {
+    "smell": "Sweet, vanilla, creamy",
+    "texture": "Cold, smooth, creamy; crunchy cone",
+    "softness": "Very soft",
+    "color": "Cream white on a tan waffle cone",
+    "shape": "Spiral swirl on a cone"
+   }
+  },
+  {
+   "id": "vanilla_ice_cream_candle",
+   "displayName": "Vanilla Ice Cream Candle",
+   "modelUrl": "assets/items/models/vanilla_ice_cream_candle.glb",
+   "bytes": 70220,
+   "triangles": 3492,
+   "materialCount": 5,
+   "dimensionsM": {
+    "width": 0.0823,
+    "height": 0.1141,
+    "depth": 0.0766
+   },
+   "description": "A wax candle shaped like a soft-serve swirl in a glass dish, with a wick at the top.",
+   "features": {
+    "smell": "Vanilla fragrance",
+    "texture": "Smooth, waxy",
+    "softness": "Hard",
+    "color": "Cream white wax in a pale glass dish",
+    "shape": "Spiral swirl in a dish"
+   }
+  },
+  {
+   "id": "watermelon_slice",
+   "displayName": "Watermelon Slice",
+   "modelUrl": "assets/items/models/watermelon_slice.glb",
+   "bytes": 68548,
+   "triangles": 3490,
+   "materialCount": 4,
+   "dimensionsM": {
+    "width": 0.1197,
+    "height": 0.0277,
+    "depth": 0.1196
+   },
+   "description": "A triangular slice of watermelon with red flesh, black seeds and a green rind.",
+   "features": {
+    "smell": "Sweet, fresh, watery",
+    "texture": "Juicy, crisp",
+    "softness": "Medium-soft",
+    "color": "Red flesh, green rind",
+    "shape": "Wedge"
+   }
+  },
+  {
+   "id": "watermelon_sponge",
+   "displayName": "Watermelon Sponge",
+   "modelUrl": "assets/items/models/watermelon_sponge.glb",
+   "bytes": 70600,
+   "triangles": 3488,
+   "materialCount": 4,
+   "dimensionsM": {
+    "width": 0.1198,
+    "height": 0.0306,
+    "depth": 0.1197
+   },
+   "description": "A wedge-shaped sponge printed like watermelon, with a flat green scrubber layer and porous foam.",
+   "features": {
+    "smell": "Neutral/soapy",
+    "texture": "Porous foam; rough scrubber",
+    "softness": "Squishy",
+    "color": "Pink with green layer",
+    "shape": "Wedge"
+   }
+  },
+  {
+   "id": "wrapped_candy",
+   "displayName": "Wrapped Candy",
+   "modelUrl": "assets/items/models/wrapped_candy.glb",
+   "bytes": 70932,
+   "triangles": 3488,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.0867,
+    "height": 0.0397,
+    "depth": 0.0414
+   },
+   "description": "A round sweet in a shiny twisted pink wrapper.",
+   "features": {
+    "smell": "Sweet, fruity",
+    "texture": "Hard and smooth; crinkly wrapper",
+    "softness": "Hard",
+    "color": "Pink with white stripes",
+    "shape": "Oval with twisted ends"
+   }
+  }
+ ]
+}

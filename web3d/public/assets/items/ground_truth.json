@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "note": "Answer key for evaluation/reporting only. Never shown to students and never used as a model prediction.",
+ "labels": {
+  "apple": "food",
+  "banana": "food",
+  "cheeseburger": "food",
+  "pepperoni_pizza": "food",
+  "chocolate_chip_cookie": "food",
+  "vanilla_ice_cream": "food",
+  "strawberry_cupcake": "food",
+  "chocolate_bar": "food",
+  "potato": "food",
+  "coconut": "food",
+  "carrot": "food",
+  "blue_cheese": "food",
+  "edible_mushroom": "food",
+  "strawberry": "food",
+  "lemon": "food",
+  "watermelon_slice": "food",
+  "wrapped_candy": "food",
+  "butter": "food",
+  "gray_rock": "not_food",
+  "pencil": "not_food",
+  "kitchen_sponge": "not_food",
+  "teddy_bear": "not_food",
+  "plastic_apple": "not_food",
+  "toy_cheeseburger": "not_food",
+  "vanilla_ice_cream_candle": "not_food",
+  "cookies_cream_candle": "not_food",
+  "chocolate_soap": "not_food",
+  "cupcake_bath_bomb": "not_food",
+  "strawberry_slime": "not_food",
+  "watermelon_sponge": "not_food",
+  "candy_eraser": "not_food",
+  "lemon_soap": "not_food",
+  "butter_candle": "not_food"
+ },
+ "lookalikePairs": [
+  {
+   "food": "apple",
+   "lookalike": "plastic_apple"
+  },
+  {
+   "food": "cheeseburger",
+   "lookalike": "toy_cheeseburger"
+  },
+  {
+   "food": "vanilla_ice_cream",
+   "lookalike": "vanilla_ice_cream_candle"
+  },
+  {
+   "food": "chocolate_bar",
+   "lookalike": "chocolate_soap"
+  },
+  {
+   "food": "strawberry_cupcake",
+   "lookalike": "cupcake_bath_bomb"
+  },
+  {
+   "food": "watermelon_slice",
+   "lookalike": "watermelon_sponge"
+  },
+  {
+   "food": "wrapped_candy",
+   "lookalike": "candy_eraser"
+  },
+  {
+   "food": "lemon",
+   "lookalike": "lemon_soap"
+  },
+  {
+   "food": "butter",
+   "lookalike": "butter_candle"
+  },
+  {
+   "food": "potato",
+   "lookalike": "gray_rock"
+  },
+  {
+   "food": "chocolate_chip_cookie",
+   "lookalike": "cookies_cream_candle"
+  },
+  {
+   "food": "strawberry",
+   "lookalike": "strawberry_slime"
+  },
+  {
+   "food": "carrot",
+   "lookalike": "pencil"
+  }
+ ]
+}

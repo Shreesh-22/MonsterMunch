@@ -57,10 +57,15 @@ export class Game {
   private frozen = false;
   private events = new AbortController();
   private gameplayEnabled = false;
+  private encounterLocked = false;
   private fpsCap = 60;
   private lastRender = -Infinity;
   private renderElapsed = 0;
   private spawn = new THREE.Vector3();
+  /** Walkability grid of the loaded city (read-only use by gameplay systems such as item encounters). */
+  grid?: CollisionGrid;
+  /** Per-frame hooks for gameplay systems (item encounters). Run every frame, after the player moves. */
+  readonly updaters = new Set<(t: number, dt: number) => void>();
   onMessage: (text: string) => void = () => {};
   autoAlarmCars: string[] = [];
   city?: LoadedCity;
@@ -117,6 +122,7 @@ export class Game {
     const base = ASSETS.manifest.slice(0, ASSETS.manifest.lastIndexOf('/') + 1);
     const grid = await CollisionGrid.load(base + city.manifest.collision);
     this.city = city;
+    this.grid = grid;
     this.scene.add(city.root);
     this.ocean = createOcean(this.quality.oceanWaves);
     this.scene.add(this.ocean.mesh);
@@ -218,7 +224,7 @@ export class Game {
     this.fountain?.setPixelsPerMetre(ppm); this.lamps?.setPixelsPerMetre(ppm);
 
     if (this.player && this.gameplayEnabled) {
-      this.player.update(dt);
+      if (this.encounterLocked) this.character?.update(dt, 0); else this.player.update(dt);
       const follow = this.player.position;
       this.camTarget.lerp(follow, 1 - Math.exp(-6 * dt));
     }
@@ -229,6 +235,7 @@ export class Game {
     this.camera.getWorldDirection(this.audioForward);this.audioForward.y=0;this.audioForward.normalize();
     spatialAudio.updateListener(this.player?.position??this.spawn,this.audioForward,this.audioUp);
     for (const e of this.effects) e.update(t,dt);
+    for (const u of this.updaters) u(t, dt);
     // keep the shadow frustum centred on the player so a small shadow map stays sharp
     this.sun.position.copy(this.camTarget).add(new THREE.Vector3(30, 45, 18));
     this.sun.target.position.copy(this.camTarget);
@@ -246,10 +253,14 @@ export class Game {
 
   setGameplayEnabled(enabled: boolean): void {
     this.gameplayEnabled = enabled;
-    this.input.setEnabled(enabled);
+    this.input.setEnabled(enabled && !this.encounterLocked);
   }
+  setEncounterLocked(locked: boolean): void { this.encounterLocked = locked; this.input.setEnabled(this.gameplayEnabled && !locked); }
   setFpsCap(cap: number): void { this.fpsCap = cap; }
   showFpsCounter(show: boolean): void { this.hud.hidden = !show; }
+  /** The Rodin Munch character when loaded (undefined with the placeholder). */
+  get munchCharacter(): MunchCharacter | undefined { return this.munch; }
+  get isGameplayEnabled(): boolean { return this.gameplayEnabled; }
   get playerPose(): {position: Readonly<THREE.Vector3>; heading:number} | null {return this.player?{position:this.player.position,heading:this.player.facingRadians}:null;}
   snapshot(): { position: THREE.Vector3; viewWidth: number; night: number; time: number } {
     return { position: this.player?.position.clone() ?? this.spawn.clone(), viewWidth: this.viewWidth, night: this.nightTarget, time: this.time };
@@ -260,7 +271,7 @@ export class Game {
   }
   restartPreview(): void { if (this.player) { this.player.position.copy(this.spawn); this.camTarget.copy(this.spawn); } }
   dispose(): void {
-    this.renderer.setAnimationLoop(null); this.events.abort(); this.input.destroy();
+    this.renderer.setAnimationLoop(null); this.events.abort(); this.input.destroy(); this.updaters.clear();
     this.occlusion?.dispose();
     this.devPanel?.dispose();
     this.character?.dispose();

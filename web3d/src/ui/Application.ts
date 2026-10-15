@@ -4,7 +4,7 @@ import { createTemplates } from './templates';
 import { createSettings, initUI, toast, setProgress, setRing, setStars, setItemImage, type SettingsState, type SettingsController } from './mmc-ui';
 import { defaults, loadPreferences, savePreferences } from './preferences';
 import { setAudioVolume } from '../world/effects/CarAlarm';
-import type { SessionContext, TrainingView, ClassificationEvent, FeedbackEvent, TrainingCompletion, ResultsData, HudData, DialogueData } from './contracts';
+import type { SessionContext, TrainingView, ClassificationEvent, FeedbackEvent, TrainingCompletion, ResultsData, HudData, DialogueData, EncounterPromptView } from './contracts';
 import { LocalSessionRepository, type SessionRepository, type Checkpoint } from './SessionRepository';
 import { TutorialController } from './TutorialController';
 import { FullMap } from './FullMap';
@@ -34,6 +34,11 @@ export class Application {
   private ready = false;
   private busy = false;
   onClassification: ((event: ClassificationEvent) => void) | null = null;
+  private classificationListeners = new Set<(event: ClassificationEvent) => void>();
+  /** Main-game encounter prompt button/shortcut handler (set by the item system). */
+  onEncounterAction: ((actionId: string) => void) | null = null;
+  private encounterPrompt: EncounterPromptView | null = null;
+  private ackTimer = 0;
   constructor(private root: HTMLElement, private getGame: () => Game, private changeQuality: (quality: SettingsState['quality']) => Promise<void>, private repository:SessionRepository=new LocalSessionRepository()) {
     this.layers = createTemplates(root);
     const settingsEl = this.layers.SETTINGS.querySelector<HTMLElement>('[data-mmc="settings"]')!;
@@ -46,7 +51,13 @@ export class Application {
     if(import.meta.env.DEV&&devFlag('devSkip'))root.addEventListener('mmc:action',e=>{if((e as CustomEvent<{action:string}>).detail.action==='dev-skip-city'&&this.session?.tutorialComplete)this.state.developmentSkip?.();});
     root.addEventListener('mmc:choose', e => {
       const { group, value } = (e as CustomEvent).detail;
-      if (group === 'classify' && this.state.snapshot.current === 'TRAINING' && this.training?.item && (value === 'food' || value === 'non-food')) this.onClassification?.({ itemId: this.training.item.id, choice: value });
+      if (group === 'classify' && this.state.snapshot.current === 'TRAINING' && this.training?.item && (value === 'food' || value === 'non-food')) {
+        const event: ClassificationEvent = { itemId: this.training.item.id, choice: value };
+        this.onClassification?.(event); for (const listener of this.classificationListeners) listener(event);
+      }
+    });
+    this.layers.HUD.querySelector('.mmc-encounter__actions')!.addEventListener('click', e => {
+      const id=(e.target as Element).closest<HTMLElement>('[data-encounter]')?.dataset.encounter; if(id&&this.state.snapshot.gameplayEnabled)this.onEncounterAction?.(id);
     });
     root.querySelector('#mmc-session')!.addEventListener('submit', e => { e.preventDefault(); void this.continueSession(); });
     root.querySelector('#mmc-name')!.addEventListener('input',e=>{
@@ -98,7 +109,7 @@ export class Application {
       case 'leaderboard': this.state.navigate('LEADERBOARD'); break;
       case 'continue-adventure': if(this.matches.length===1)void this.begin(this.matches[0]); break;
       case 'new-adventure': if(!this.sessionBusy&&this.state.snapshot.current==='MAIN_MENU'&&this.matches.length){this.sessionBusy=true;void this.newSession().finally(()=>this.sessionBusy=false);} break;
-      case 'skip-training': void this.skipTraining(); break;
+      case 'return-training': void this.returnToTraining(); break;
       case 'begin-main-game': if(this.session?.trainingComplete)void this.advance('MAIN_GAME').catch(()=>this.notify('Progress could not be saved. Please try again.','warning')); break;
       case 'back-menu': case 'exit': this.session=null; this.state.navigate('MAIN_MENU'); break;
       case 'dashboard': this.state.navigate('STUDENT_DASHBOARD'); break;
@@ -154,19 +165,15 @@ export class Application {
   private async begin(session:SessionContext):Promise<void>{
     this.session={...session};this.state.setProgress(session.tutorialComplete,session.trainingComplete);this.tutorial.reset();
     this.layers.TRAINING_COMPLETE.querySelector<HTMLButtonElement>('button')!.disabled=!session.trainingComplete;
-    this.state.resume(session.checkpoint);
+    // Saves from the short-lived build that let any player skip training sit at EXPLORATION without finished
+    // training. Training now exists, so those adventures resume in the Training Lab (nothing else changes).
+    const checkpoint=session.checkpoint==='EXPLORATION'&&!session.trainingComplete?'TRAINING':session.checkpoint;
+    this.state.resume(checkpoint);
   }
   private async advance(checkpoint:Checkpoint):Promise<void>{
     if(!this.session)return;
     const next={...this.session,checkpoint,lastSavedAt:new Date().toISOString()};
     await this.repository.save(next);this.session=next;this.state.setProgress(next.tutorialComplete,next.trainingComplete);this.state.navigate(checkpoint);
-  }
-  private async skipTraining():Promise<void>{
-    if(this.state.snapshot.current!=='TRAINING'||!this.session?.tutorialComplete||this.sessionBusy)return;
-    this.sessionBusy=true;
-    try{await this.advance('EXPLORATION');}
-    catch{this.notify('Progress could not be saved. Please try Skip Training again.','warning');}
-    finally{this.sessionBusy=false;}
   }
   private async finishTutorial():Promise<void>{
     if(this.state.snapshot.current!=='TUTORIAL')return;
@@ -193,7 +200,11 @@ export class Application {
       else if(s.screen!=='MAIN_MENU') this.state.navigate('MAIN_MENU');
       return;
     }
-    if (s.current==='TRAINING' && this.training?.item && ['Digit1','Digit2'].includes(e.code) && !(e.target instanceof Element && e.target.closest('input,textarea,button'))) {
+    if (s.gameplayEnabled && this.encounterPrompt && !e.repeat && !(e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable]'))) {
+      const action=this.encounterPrompt.actions.find(a=>a.key&&(a.key===e.code||(a.key==='Space'&&e.code==='Enter')));
+      if(action){e.preventDefault();e.stopImmediatePropagation();this.onEncounterAction?.(action.id);return;}
+    }
+    if (s.current==='TRAINING' && this.training?.item && ['Digit1','Digit2'].includes(e.code) && !e.repeat && !(e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable]'))) {
       e.preventDefault(); this.layers.TRAINING.querySelector<HTMLButtonElement>(`[data-value="${e.code==='Digit1'?'food':'non-food'}"]`)?.click();
     }
     if(e.key==='Tab' && !s.gameplayEnabled) {
@@ -239,20 +250,80 @@ export class Application {
   setTraining(data: TrainingView): void {
     this.training=data; const el=this.layers.TRAINING;
     el.querySelector('.mmc-prompt__text')!.textContent=data.instruction ?? (data.item ? 'Is this Food or Non-Food?' : 'Waiting for a training item.');
-    setItemImage(el.querySelector<HTMLElement>('.mmc-item')!,data.item?.imageUrl ?? null,data.item?.displayName ?? 'Item Image');
-    el.querySelectorAll<HTMLButtonElement>('.mmc-classify').forEach(b=>b.disabled=!data.item);
+    const figure=el.querySelector<HTMLElement>('.mmc-item')!;
+    setItemImage(figure,data.item?.imageUrl ?? null,data.item?.displayName ?? 'Item Image');
+    figure.classList.toggle('has-stage',!!data.item&&!data.item.imageUrl);
+    el.querySelector('.mmc-item-name')!.textContent=data.item?.displayName ?? '';
+    const list=el.querySelector('.mmc-item-features__list')!; list.replaceChildren();
+    for(const f of data.item?.features ?? []){
+      const li=document.createElement('li'); li.className='mmc-feature-card'; li.dataset.feature=f.key;
+      const icon=document.createElement('span'); icon.className='mmc-feature-card__icon'; icon.setAttribute('aria-hidden','true'); icon.textContent=f.icon ?? '•';
+      const label=document.createElement('span'); label.className='mmc-feature-card__label'; label.textContent=f.label;
+      const value=document.createElement('span'); value.className='mmc-feature-card__value'; value.textContent=f.value;
+      li.append(icon,label,value); list.append(li);
+    }
+    el.querySelector<HTMLElement>('.mmc-item-features')!.hidden=!data.item?.features?.length;
+    el.querySelectorAll<HTMLButtonElement>('.mmc-classify').forEach(b=>{b.disabled=!data.item;b.removeAttribute('aria-pressed');});
+    this.setTrainingLoading(!!data.loading);
     const p=data.progress; el.querySelector('.mmc-counter__value')!.textContent=p?`${p.completed} / ${p.total}`:'No examples yet';
     const bars=el.querySelectorAll<HTMLElement>('.mmc-progress'); bars.forEach((bar,i)=>setProgress(bar,p?(i===0?p.completed:i===1?p.food:p.nonFood):0,Math.max(1,p?.total ?? 1)));
     const counters=el.querySelectorAll('.mmc-num'); counters.forEach((counter,i)=>counter.textContent=p?String(i===0?p.food:p.nonFood):'—');
   }
+  /** Element the 3D item preview renders into (Training Lab item card). */
+  get trainingStage(): HTMLElement { return this.layers.TRAINING.querySelector<HTMLElement>('[data-item-stage]')!; }
+  addClassificationListener(listener:(event:ClassificationEvent)=>void):()=>void{this.classificationListeners.add(listener);return()=>this.classificationListeners.delete(listener);}
+  setTrainingLoading(loading:boolean,message?:string):void{
+    const box=this.layers.TRAINING.querySelector<HTMLElement>('.mmc-item-loading')!;
+    box.hidden=!loading&&!message; box.lastChild!.textContent=loading?'Loading item…':(message ?? '');
+    box.classList.toggle('is-message',!loading&&!!message);
+  }
+  /** Briefly confirm the student's own choice (it never says whether the choice was "right"). */
+  acknowledgeTrainingChoice(message:string):void{
+    const el=this.layers.TRAINING; el.querySelectorAll<HTMLButtonElement>('.mmc-classify').forEach(b=>b.disabled=true);
+    const hint=el.querySelector<HTMLElement>('.mmc-hint')!; hint.textContent=message; hint.classList.add('is-ack');
+    clearTimeout(this.ackTimer); this.ackTimer=window.setTimeout(()=>{hint.classList.remove('is-ack');hint.textContent='Drag the item to turn it around. There are no trick questions — Munch learns from what you choose.';},1600);
+  }
+  /** Show / hide the main-game encounter prompt (HUD). */
+  setEncounterPrompt(view:EncounterPromptView|null):void{
+    this.encounterPrompt=view; const box=this.layers.HUD.querySelector<HTMLElement>('.mmc-encounter')!;
+    box.hidden=!view; if(!view)return;
+    box.querySelector('.mmc-encounter__name')!.textContent=view.itemName;
+    box.querySelector('.mmc-encounter__text')!.textContent=view.text;
+    const actions=box.querySelector('.mmc-encounter__actions')!; actions.replaceChildren();
+    for(const a of view.actions){
+      const b=document.createElement('button'); b.type='button'; b.className=`mmc-btn mmc-btn--${a.tone ?? 'primary'} mmc-btn--sm`; b.dataset.encounter=a.id;
+      const label=document.createElement('span'); label.textContent=a.label; b.append(label);
+      if(a.key){const k=document.createElement('kbd'); k.className='mmc-kbd'; k.textContent=a.key==='Space'?'Space':a.key.replace('Digit',''); b.append(k);}
+      actions.append(b);
+    }
+  }
   setTrainingCompletion(data: TrainingCompletion): void {
     this.completion=data; this.layers.TRAINING_COMPLETE.querySelector('p')!.textContent=`Munch studied ${data.exampleCount} examples. ${data.completed?'Training is complete.':'Training is not complete yet.'}`;
     this.layers.TRAINING_COMPLETE.querySelector<HTMLButtonElement>('button')!.disabled=!data.completed;
+    let retry=this.layers.TRAINING_COMPLETE.querySelector<HTMLButtonElement>('[data-action="return-training"]');
+    if(!retry){retry=document.createElement('button');retry.type='button';retry.className='mmc-btn mmc-btn--primary';retry.dataset.action='return-training';retry.textContent='Return to Training Lab';this.layers.TRAINING_COMPLETE.querySelector('.mmc-panel')?.append(retry);}
+    retry.hidden=data.completed;
   }
   async showTrainingCompletion():Promise<void>{
     if(!this.completion?.completed||!Number.isInteger(this.completion.exampleCount)||this.completion.exampleCount<1||!this.session?.tutorialComplete||this.state.snapshot.screen!=='TRAINING')throw new Error('Real completion data in the training stage is required.');
     const prior=this.session;this.session={...prior,trainingComplete:true};
     try{await this.advance('TRAINING_COMPLETE');}catch(error){this.session=prior;throw error;}
+  }
+  get predictionStage(): HTMLElement {
+    let el=this.layers.HUD.querySelector<HTMLElement>('.mmc-knn-panel');
+    if(!el){el=document.createElement('section');el.className='mmc-knn-panel';el.hidden=true;el.setAttribute('aria-label','Munch prediction explanation');this.layers.HUD.append(el);}
+    return el;
+  }
+  get learningResultsStage(): HTMLElement {
+    let el=this.layers.RESULTS.querySelector<HTMLElement>('.mmc-learning-results');
+    if(!el){el=document.createElement('section');el.className='mmc-learning-results';this.layers.RESULTS.querySelector('.mmc-results__actions')!.before(el);}
+    return el;
+  }
+  async showGameResults(data:ResultsData):Promise<void>{this.setResults(data);if(this.state.snapshot.screen==='MAIN_GAME')await this.advance('RESULTS');}
+  async returnToTraining():Promise<void>{
+    if(!this.session)return;
+    const prior=this.session;this.session={...prior,trainingComplete:false};
+    try{await this.advance('TRAINING');}catch{this.session=prior;this.notify('Could not return to training. Please try again.','warning');}
   }
   setResults(data: ResultsData | null): void {
     const el=this.layers.RESULTS; const title=el.querySelector('.mmc-celebrate__text')!;

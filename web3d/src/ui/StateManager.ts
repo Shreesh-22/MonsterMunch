@@ -6,8 +6,8 @@ export type OverlayState = 'PAUSED' | 'SETTINGS' | 'TUTORIAL' | 'DIALOGUE' | 'MA
 export interface StateSnapshot { screen: ScreenState; overlays: readonly OverlayState[]; current: AppState | 'DIALOGUE'; gameplayEnabled: boolean }
 const transitions: Record<ScreenState, readonly ScreenState[]> = {
  MAIN_MENU:['TUTORIAL','LEADERBOARD','STUDENT_DASHBOARD'], LEADERBOARD:['MAIN_MENU'],
- TUTORIAL:['MAIN_MENU','TRAINING'], TRAINING:['MAIN_MENU','TRAINING_COMPLETE','EXPLORATION'],
- TRAINING_COMPLETE:['MAIN_MENU','MAIN_GAME'], MAIN_GAME:['MAIN_MENU','RESULTS','EXPLORATION'],
+ TUTORIAL:['MAIN_MENU','TRAINING'], TRAINING:['MAIN_MENU','TRAINING_COMPLETE'],
+ TRAINING_COMPLETE:['MAIN_MENU','MAIN_GAME','TRAINING'], MAIN_GAME:['MAIN_MENU','RESULTS','EXPLORATION','TRAINING'],
  EXPLORATION:['MAIN_MENU','MAIN_GAME'], RESULTS:['MAIN_MENU','MAIN_GAME','ASSESSMENT'],
  ASSESSMENT:['MAIN_MENU','RESULTS','STUDENT_DASHBOARD'], STUDENT_DASHBOARD:['MAIN_MENU','ASSESSMENT'],
 };
@@ -24,7 +24,7 @@ export class StateManager {
   private trainingComplete=false;
   setProgress(tutorial:boolean,training:boolean):void{if(training&&!tutorial)throw new Error('Tutorial required.');this.tutorialComplete=tutorial;this.trainingComplete=training;}
   resume(next:ScreenState):void{if(this.screen!=='MAIN_MENU')throw new Error('Resume starts at menu.');this.developmentAccess=false;this.guard(next);this.screen=next;this.overlays=[];this.emit();}
-  private guard(next:ScreenState):void{if(['TRAINING','EXPLORATION'].includes(next)&&!this.tutorialComplete)throw new Error('Tutorial required.');if(!(import.meta.env.DEV&&this.developmentAccess&&['MAIN_GAME','EXPLORATION'].includes(next))&&['TRAINING_COMPLETE','MAIN_GAME','RESULTS'].includes(next)&&(!this.tutorialComplete||!this.trainingComplete))throw new Error('Real training completion required.');}
+  private guard(next:ScreenState):void{if(['TRAINING','EXPLORATION'].includes(next)&&!this.tutorialComplete)throw new Error('Tutorial required.');if(!(import.meta.env.DEV&&this.developmentAccess&&['MAIN_GAME','EXPLORATION'].includes(next))&&['TRAINING_COMPLETE','MAIN_GAME','EXPLORATION','RESULTS'].includes(next)&&(!this.tutorialComplete||!this.trainingComplete))throw new Error('Real training completion required.');}
   private screen: ScreenState = 'MAIN_MENU';
   private overlays: OverlayState[] = [];
   private listeners = new Set<(state: StateSnapshot) => void>();

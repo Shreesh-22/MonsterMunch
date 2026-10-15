@@ -151,3 +151,72 @@ html[data-mmc-reduce-motion="true"] .mmc-city-map__pulse { animation:none; }
 .mmc-city-map__header > div { width:100%; min-width:0; }
 #ui .mmc-city-map__header p { font-size:calc(14px * var(--mmc-text-scale,1)); }
 @media(max-width:640px) { #ui .mmc-city-map__header p { font-size:calc(11px * var(--mmc-text-scale,1)); } }
+/* ---------- Training Lab: 3D item stage, name and clue cards (src/items/) ---------- */
+[data-screen="TRAINING"] > .mmc-app-panel { width:min(860px,100%); }
+.mmc-training-intro { margin:0; }
+.mmc-item--stage { width:280px; aspect-ratio:1/1; background:radial-gradient(circle at 50% 38%,#fffdf6 0%,var(--surface-sunken) 55%,var(--surface-well) 100%); touch-action:none; }
+.mmc-item--stage .mmc-item-stage { position:absolute; inset:0; }
+.mmc-item--stage.has-stage .mmc-item__placeholder,.mmc-item--stage.has-stage .mmc-item__img { display:none; }
+.mmc-item-preview__canvas { width:100%; height:100%; display:block; cursor:grab; outline:none; border-radius:inherit; }
+.mmc-item-preview__canvas:active { cursor:grabbing; }
+.mmc-item-preview__canvas:focus-visible { box-shadow:inset 0 0 0 3px var(--focus-ring); }
+.mmc-item-loading { position:absolute; left:50%; bottom:12px; transform:translateX(-50%); display:flex; align-items:center; gap:8px; padding:6px 12px; border-radius:var(--radius-pill); background:var(--surface-panel); border:2px solid var(--line); font-size:13px; font-weight:800; color:var(--ink-muted); white-space:nowrap; }
+.mmc-item-loading.is-message { white-space:normal; width:86%; text-align:center; justify-content:center; }
+.mmc-item-loading.is-message .mmc-item-loading__dot { display:none; }
+.mmc-item-loading__dot { width:10px; height:10px; border-radius:50%; background:var(--sun-500); animation:mmc-item-pulse .9s ease-in-out infinite alternate; }
+@keyframes mmc-item-pulse { from { transform:scale(.6); opacity:.5; } to { transform:scale(1); opacity:1; } }
+.mmc-item-name { min-height:1.3em; font-size:24px; }
+[data-screen="TRAINING"] .mmc-item-card { width:auto; }
+.mmc-item-features { display:grid; gap:10px; }
+.mmc-item-features[hidden] { display:none; }
+.mmc-item-features__title { margin:0; font-family:var(--font-display); font-size:20px; font-weight:600; color:var(--ink); }
+.mmc-item-features__list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
+.mmc-feature-card { display:grid; justify-items:center; align-content:start; gap:4px; padding:12px 10px; text-align:center; background:var(--surface-raised); border:2px solid var(--line); border-radius:var(--radius-md); box-shadow:var(--shadow-hud); animation:mmc-feature-in 260ms var(--mmc-ease-out,ease-out) both; }
+.mmc-feature-card:nth-child(2) { animation-delay:40ms; } .mmc-feature-card:nth-child(3) { animation-delay:80ms; } .mmc-feature-card:nth-child(4) { animation-delay:120ms; } .mmc-feature-card:nth-child(5) { animation-delay:160ms; }
+.mmc-feature-card__icon { width:38px; height:36px; display:grid; place-items:center; font-size:20px; border-radius:12px; background:var(--sun-100); }
+.mmc-feature-card[data-feature="texture"] .mmc-feature-card__icon { background:var(--teal-100); }
+.mmc-feature-card[data-feature="softness"] .mmc-feature-card__icon { background:var(--lavender-100); }
+.mmc-feature-card[data-feature="color"] .mmc-feature-card__icon { background:var(--berry-100); }
+.mmc-feature-card[data-feature="shape"] .mmc-feature-card__icon { background:var(--leaf-100); }
+.mmc-feature-card__label { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-muted); }
+.mmc-feature-card__value { font-size:15px; font-weight:700; color:var(--ink); line-height:1.25; }
+@keyframes mmc-feature-in { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+[data-screen="TRAINING"] .mmc-hint.is-ack { border-color:var(--sun-400); background:var(--sun-100); }
+@media(max-width:760px) { .mmc-item-features__list { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:640px) { .mmc-item--stage { width:min(260px,72vw); } .mmc-item-features__list { grid-template-columns:1fr 1fr; } }
+[data-mmc-reduce-motion="true"] .mmc-feature-card,[data-mmc-reduce-motion="true"] .mmc-item-loading__dot { animation:none; }
+@media(prefers-reduced-motion:reduce) { .mmc-feature-card,.mmc-item-loading__dot { animation:none; } }
+/* ---------- Main game: item encounter prompt ---------- */
+#ui .mmc-encounter { position:absolute; left:50%; bottom:28px; transform:translateX(-50%); display:grid; justify-items:center; gap:6px; min-width:240px; max-width:min(420px,calc(100vw - 24px)); padding:12px 18px 14px; background:var(--surface-panel); border:3px solid var(--line-strong); border-radius:var(--radius-lg); box-shadow:var(--shadow-panel); text-align:center; animation:mmc-encounter-in 200ms ease-out; }
+#ui .mmc-encounter[hidden] { display:none; }
+.mmc-encounter__name { font-family:var(--font-display); font-size:22px; font-weight:600; color:var(--ink); }
+.mmc-encounter__text { font-size:14px; font-weight:700; color:var(--ink-muted); }
+.mmc-encounter__actions { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+.mmc-encounter__actions:empty { display:none; }
+.mmc-encounter__actions .mmc-btn { gap:8px; }
+.mmc-encounter__actions .mmc-kbd { font-size:12px; }
+@keyframes mmc-encounter-in { from { opacity:0; transform:translate(-50%,8px); } to { opacity:1; transform:translate(-50%,0); } }
+@media(max-width:640px) { #ui .mmc-encounter { bottom:150px; } }
+[data-mmc-reduce-motion="true"] #ui .mmc-encounter { animation:none; }
+
+/* KNN explanations share the encounter area; maps and pause controls remain available. */
+#ui .mmc-knn-panel { position:absolute; right:20px; top:88px; width:min(390px,calc(100vw - 32px)); max-height:calc(100dvh - 255px); overflow:auto; overscroll-behavior:contain; padding:16px 18px; background:var(--surface-panel); color:var(--ink); border:3px solid var(--line-strong); border-radius:var(--radius-lg); box-shadow:var(--shadow-panel); font-size:14px; line-height:1.45; }
+#ui .mmc-knn-panel[hidden] { display:none; }
+.mmc-knn-panel h3 { margin:8px 0; font-family:var(--font-display); font-size:23px; line-height:1.2; }
+.mmc-knn-panel summary { cursor:pointer; font-weight:800; }
+.mmc-knn-panel h4 { margin:12px 0 6px; }
+.mmc-knn-panel p { margin:8px 0; }
+.mmc-knn-panel ol { padding-left:22px; margin:6px 0; }
+.mmc-knn-panel li { margin:6px 0; }
+.mmc-knn-clues { display:grid; grid-template-columns:75px 1fr; gap:5px 10px; padding:10px; background:var(--surface-sunken); border-radius:12px; }
+.mmc-knn-clues dt { font-weight:800; text-transform:capitalize; }
+.mmc-knn-clues dd { margin:0; }
+.mmc-knn-outcome { font-weight:800; border-top:2px solid var(--line); padding-top:10px; }
+.mmc-learning-results { grid-column:1/-1; padding:16px; border:2px solid var(--line); border-radius:var(--radius-md); line-height:1.6; }
+.mmc-learning-results h3,.mmc-learning-results h4 { font-family:var(--font-display); margin:6px 0; }
+@media(max-width:760px) {
+  #ui:has(.mmc-knn-panel:not([hidden])) .mmc-hud__tl,#ui:has(.mmc-knn-panel:not([hidden])) .mmc-hud__bl { display:none; }
+  #ui .mmc-knn-panel { top:auto; right:12px; bottom:220px; max-height:calc(100dvh - 450px); width:calc(100vw - 24px); font-size:13px; padding:12px; }
+  #ui:has(.mmc-knn-panel:not([hidden])) .mmc-encounter { bottom:16px; }
+  #ui .mmc-knn-panel h3 { font-size:20px; }
+}
