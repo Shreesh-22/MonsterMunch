@@ -90,17 +90,23 @@ export class RouteGuide {
     this.nav = nav ?? new NavGraph(grid);
     const n = grid.nx * grid.ny; this.dist = new Float32Array(n); this.prev = new Int32Array(n);
     const chevron = (w: number, len: number, th: number) => { const sh = new THREE.Shape(); sh.moveTo(-w, -len / 2); sh.lineTo(0, len / 2 - th); sh.lineTo(w, -len / 2); sh.lineTo(w, -len / 2 + th); sh.lineTo(0, len / 2); sh.lineTo(-w, -len / 2 + th); sh.closePath(); return new THREE.ShapeGeometry(sh).rotateX(-Math.PI / 2); };
-    const fill = new THREE.MeshBasicMaterial({ color: 0x3ff0ff, transparent: true, opacity: 0.95, depthWrite: false, toneMapped: false });
-    const dark = new THREE.MeshBasicMaterial({ color: 0x0b3a52, transparent: true, opacity: 0.75, depthWrite: false });
+    // unlit, not tone-mapped and not fogged, so the cyan is the same under any light or camera distance
+    const fill = new THREE.MeshBasicMaterial({ color: 0x3ff0ff, transparent: true, opacity: 0.95, depthWrite: false, toneMapped: false, fog: false });
+    const dark = new THREE.MeshBasicMaterial({ color: 0x0b3a52, transparent: true, opacity: 0.75, depthWrite: false, fog: false });
     this.outline = new THREE.InstancedMesh(chevron(0.36, 0.5, 0.2), dark, RouteGuide.CHEVRONS);
     this.mesh = new THREE.InstancedMesh(chevron(0.28, 0.38, 0.13), fill, RouteGuide.CHEVRONS);
-    for (const im of [this.outline, this.mesh]) { im.count = 0; im.frustumCulled = false; im.renderOrder = 4; }
+    // explicit draw order: the dark outline ALWAYS before the cyan fill. With equal renderOrder, three.js sorts these
+    // transparent meshes by depth (bounding-sphere centre), which flips with the camera and painted the dark outline
+    // over the cyan fill (the "dark green / nearly invisible" arrows).
+    for (const im of [this.outline, this.mesh]) { im.count = 0; im.frustumCulled = false; }
+    this.outline.renderOrder = 4; this.mesh.renderOrder = 5;
     this.mesh.name = 'RouteGuide'; this.outline.name = 'RouteGuideOutline';
     // arrow at Munch's feet: dark outline + cyan fill, flat on the ground
     const arrowShape = (sc: number) => { const sh = new THREE.Shape(); const pts = [[0, 0.62], [0.42, 0.12], [0.16, 0.12], [0.16, -0.4], [-0.16, -0.4], [-0.16, 0.12], [-0.42, 0.12]]; sh.moveTo(pts[0][0] * sc, pts[0][1] * sc); for (const [x, y] of pts.slice(1)) sh.lineTo(x * sc, y * sc); sh.closePath(); return new THREE.ShapeGeometry(sh).rotateX(-Math.PI / 2); };
     const aOut = new THREE.Mesh(arrowShape(1.22), dark.clone()); (aOut.material as THREE.MeshBasicMaterial).opacity = 0.85;
     const aFill = new THREE.Mesh(arrowShape(1), fill.clone()); aFill.position.y = 0.004;
-    for (const m of [aOut, aFill]) { m.renderOrder = 6; m.frustumCulled = false; }
+    for (const m of [aOut, aFill]) m.frustumCulled = false;
+    aOut.renderOrder = 6; aFill.renderOrder = 7;   // outline first, cyan fill on top (same reason as the chevrons)
     this.arrow.add(aOut, aFill); this.arrow.name = 'GuideArrow'; this.arrow.visible = false;
     this.group.add(this.outline, this.mesh, this.arrow); this.group.name = 'RouteGuidance';
   }
@@ -137,7 +143,9 @@ export class RouteGuide {
     if (Number.isNaN(this.arrowAngle)) this.arrowAngle = want;
     else { let d = want - this.arrowAngle; d = Math.atan2(Math.sin(d), Math.cos(d)); this.arrowAngle += d * Math.min(1, dt * (reduceMotion ? 20 : 8)); }
     const ring = RouteGuide.ARROW_RING, bob = reduceMotion ? 0 : Math.sin(this.t * 4) * 0.1;
-    this.arrow.position.set(from.x + Math.sin(this.arrowAngle) * (ring + bob), from.y + 0.07, from.z + Math.cos(this.arrowAngle) * (ring + bob));
+    const ax = from.x + Math.sin(this.arrowAngle) * (ring + bob), az = from.z + Math.cos(this.arrowAngle) * (ring + bob);
+    // sit on the ground under the arrow itself (not at Munch's feet): a kerb or lawn next to the road used to bury it
+    this.arrow.position.set(ax, Math.max(from.y, this.grid.heightAt(ax, az)) + 0.07, az);
     this.arrow.rotation.set(0, this.arrowAngle + Math.PI, 0); this.arrow.visible = true;
     const pulse = reduceMotion ? 1 : 1 + Math.sin(this.t * 4) * 0.06; this.arrow.scale.setScalar(pulse * RouteGuide.ARROW_SIZE);
     // ---- chevrons along the path, oriented along it, with a soft travelling glow

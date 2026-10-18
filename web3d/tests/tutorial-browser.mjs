@@ -41,7 +41,7 @@ try {
   let s = await info();
   check('tutorial starts right after training, on the MOVE step', (await card()) === 'move', String(await card()));
   check('practice uses the student\'s own first training example, not one of the 23 items', s.practice && s.items.length === 1 && s.items[0] === s.training[0] && s.remaining - s.items.length === 23, JSON.stringify(s));
-  check('the 80-second clock does not run during the tutorial (HUD says Practice)', s.left === 80 && s.note === 'Practice', JSON.stringify(s));
+  check('the 3-minute clock does not run during the tutorial (HUD says Practice)', s.left === 180 && s.note === 'Practice', JSON.stringify(s));
   await shot('tutorial-move');
   const p0 = await page.evaluate(() => window.__mmc.player.position.toArray());
   await setKeys(['KeyW']); await step(1.2); await setKeys([]);
@@ -52,7 +52,7 @@ try {
   const target = await page.evaluate(() => { const p = window.__mmcItems.encounters.activeItems[0].position; return [p.x, p.z]; });
   const r = await walkTo(target[0], target[1], true, 60); await step(0.3);
   check('walked to the practice item with real keys (arrows step done)', ['space', 'think'].includes(await waitStep('space', 3)) && r.off === 0, JSON.stringify(r));
-  check('still no clock time used', (await info()).left === 80);
+  check('still no clock time used', (await info()).left === 180);
   await shot('tutorial-space');
   await page.keyboard.press('Space'); await step(1.4);
   check('PRESS SPACE → WATCH MUNCH THINK with the real KNN thought bubble', (await waitStep('think', 4)) === 'think' && await page.evaluate(() => window.__mmcItems.encounters.interactionState === 'visualizing' && document.querySelectorAll('.mmc-kb .mmc-kb__neighbor[data-item-id]').length === 3));
@@ -63,7 +63,7 @@ try {
   await page.keyboard.press('Space'); await step(3.3); await page.keyboard.press('Space'); await step(0.4);
   check('after the clue explanation, the YOU\'RE READY card shows', (await waitStep('ready', 3)) === 'ready');
   s = await info();
-  check('practice saved nothing: no encounter, no prediction, no points, clock untouched', s.encounters === 0 && s.predictions === 0 && s.score === 0 && s.left === 80, JSON.stringify(s));
+  check('practice saved nothing: no encounter, no prediction, no points, clock untouched', s.encounters === 0 && s.predictions === 0 && s.score === 0 && s.left === 180, JSON.stringify(s));
   check('no points popup for practice', await page.evaluate(() => !document.querySelector('.mm-verdict')));
   await shot('tutorial-ready');
   await page.keyboard.press('Space'); await step(1.0);
@@ -71,7 +71,7 @@ try {
   check('Space ends the tutorial and starts the challenge with the normal item spawning', !s.practice && s.tutorial?.how === 'completed' && (await card()) === null, JSON.stringify(s));
   await step(2); s = await info();
   check('four normal items, full pool of 23, none of them the practice/training item', s.items.length === 4 && s.remaining === 23 && s.items.every((id) => !s.training.includes(id)), JSON.stringify(s));
-  check('the 80-second clock now counts down', s.left < 80 && s.left > 76 && s.note === '', JSON.stringify(s));
+  check('the 3-minute clock now counts down', s.left < 180 && s.left > 176 && s.note === '', JSON.stringify(s));
   const ev = await research();
   check('research: tutorial events only as ui_action, no prediction/encounter records for the practice', ev.filter((e) => e.type === 'prediction_generated' || e.type === 'item_encountered' || e.type === 'item_inspected' || e.type === 'monster_action_completed').length === 0
     && ['tutorial_started', 'tutorial_step', 'tutorial_completed'].every((a) => ev.some((e) => e.type === 'ui_action' && e.action === a)), JSON.stringify(ev.filter((e) => e.type !== 'ui_action').map((e) => e.type)));
@@ -86,7 +86,7 @@ try {
   await newPlayer('Sam', 'Lee');
   check('second player gets the tutorial', (await card()) === 'move');
   await page.locator('.mmc-gameplay-tutorial .mm-tut__skip').click(); await step(2.5); s = await info();
-  check('Skip Tutorial removes the practice item and starts the normal challenge cleanly', !s.practice && s.tutorial?.how === 'skipped' && s.items.length === 4 && s.remaining === 23 && s.left < 80 && (await card()) === null, JSON.stringify(s));
+  check('Skip Tutorial removes the practice item and starts the normal challenge cleanly', !s.practice && s.tutorial?.how === 'skipped' && s.items.length === 4 && s.remaining === 23 && s.left < 180 && (await card()) === null, JSON.stringify(s));
   check('skip saved no encounter or prediction for the practice', s.encounters === 4 && s.predictions === 0, JSON.stringify(s));
   // ======================================================== 4. privacy / network / errors
   check('no external requests or uploads', external.length === 0, JSON.stringify(external.slice(0, 3)));

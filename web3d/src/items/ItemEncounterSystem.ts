@@ -230,13 +230,15 @@ export class ItemEncounterSystem {
     for (const s of this.slots) s.item?.setHighlighted(s === nearest || this.interaction?.slot === s);
     if (this.interaction?.state === 'thinking') {
       this.interaction.elapsed += dt;
-      if (this.interaction.elapsed >= this.thinkSeconds) void this.predictDecision();
+      // the KNN bubble starts once the cinematic camera has arrived in front of Munch (its own timing is unchanged)
+      if (this.interaction.elapsed >= this.thinkSeconds && !this.game.cinematic?.moving) void this.predictDecision();
     } else if (this.interaction?.state === 'visualizing' || this.interaction?.replaying) this.interaction.bubble?.update(dt);
     else if (this.interaction?.state === 'explaining' && this.interaction.view === 'clues' && (this.interaction.lock ?? 0) > 0) {
       // the countdown runs on game time (it pauses with the game); only Continue waits — the challenge clock is unaffected
       const i = this.interaction; i.lock = Math.max(0, (i.lock ?? 0) - dt); i.panel?.setLock(i.lock);
     }
     this.focus = this.interaction ? this.interaction.slot : nearest;
+    this.game.setCinematic?.(!!this.interaction);   // idempotent: close-up while a decision is open, gameplay camera otherwise
     if (this.guide) {
       // arrow + chevrons only while exploring: hidden during thinking, visualization, reactions, explanations, replays
       if (this.interaction || nearest) this.guide.hide();
@@ -269,24 +271,24 @@ export class ItemEncounterSystem {
     if (i) {
       const name = this.catalog.get(i.slot.itemId!)!.displayName;
       const practice = !!i.slot.practice, label = practice ? `${name} · practice` : name, variant = practice ? 'practice' as const : undefined;
-      if (i.replaying) this.setPrompt({ itemName: label, variant, text: 'Replay: watch how Munch decided (same decision, nothing changes).', actions: [{ id: 'skip-visual', label: 'Skip', key: 'Space', tone: 'secondary' }] });
-      else if (i.state === 'visualizing') this.setPrompt({ itemName: label, variant, text: practice ? 'Watch Munch think, one step at a time…' : 'Watch Munch compare this item with the examples you taught…', actions: [{ id: 'skip-visual', label: 'Skip', key: 'Space', tone: 'secondary' }] });
+      if (i.replaying) this.setPrompt({ itemName: label, variant, hidden: true, text: 'Replay: watch how Munch decided (same decision, nothing changes).', actions: [{ id: 'skip-visual', label: 'Skip', key: 'Space', tone: 'secondary' }] });
+      else if (i.state === 'visualizing') this.setPrompt({ itemName: label, variant, hidden: true, text: practice ? 'Watch Munch think, one step at a time…' : 'Watch Munch compare this item with the examples you taught…', actions: [{ id: 'skip-visual', label: 'Skip', key: 'Space', tone: 'secondary' }] });
       else if (i.state === 'explaining' && practice && i.reviewed) this.setPrompt({ itemName: label, variant, text: 'You’re ready! That was practice — no points.', actions: [{ id: 'replay', label: 'Replay', key: 'KeyR', tone: 'secondary' }, { id: 'continue', label: 'Start challenge', key: 'Space', tone: 'primary' }] });
       else if (i.state === 'explaining' && i.view === 'clues') {
         const left = Math.ceil((i.lock ?? 0) - 1e-6);
-        this.setPrompt({ itemName: label, variant, text: left > 0 ? 'Look at the clues Munch compared…' : 'Ready when you are!', actions: [left > 0 ? { id: 'continue', label: `Continue in ${left}…`, key: 'Space', tone: 'primary', disabled: true } : { id: 'continue', label: 'Continue', key: 'Space', tone: 'primary' }] });
+        this.setPrompt({ itemName: label, variant, hidden: true, text: left > 0 ? 'Look at the clues Munch compared…' : 'Ready when you are!', actions: [left > 0 ? { id: 'continue', label: `Continue in ${left}…`, key: 'Space', tone: 'primary', disabled: true } : { id: 'continue', label: 'Continue', key: 'Space', tone: 'primary' }] });
       }
-      else if (i.state === 'explaining') this.setPrompt({ itemName: label, variant, text: 'See the clues.', actions: [{ id: 'replay', label: 'Replay', key: 'KeyR', tone: 'secondary' }, { id: 'see-clues', label: 'See the clues', key: 'Space', tone: 'primary' }] });
-      else this.setPrompt({ itemName: name, text: i.state === 'thinking' ? 'Munch is looking closely at this item…' : 'Watch Munch’s decision and reaction…', actions: [] });
+      else if (i.state === 'explaining') this.setPrompt({ itemName: label, variant, hidden: true, text: 'See the clues.', actions: [{ id: 'replay', label: 'Replay', key: 'KeyR', tone: 'secondary' }, { id: 'see-clues', label: 'See the clues', key: 'Space', tone: 'primary' }] });
+      else this.setPrompt({ itemName: name, hidden: true, text: i.state === 'thinking' ? 'Munch is looking closely at this item…' : 'Watch Munch’s decision and reaction…', actions: [] });
       return;
     }
     if (f?.itemId && f.practice) this.setPrompt({ itemName: `${this.catalog.get(f.itemId)!.displayName} · practice`, variant: 'practice', text: 'Practice item — press Space to show it to Munch.', actions: [{ id: 'inspect', label: 'Inspect', key: 'Space', tone: 'primary' }] });
     else if (f?.itemId && !this.acceptingNew) this.setPrompt(null);
-    else if (f?.itemId) this.setPrompt({ itemName: this.catalog.get(f.itemId)!.displayName, text: 'You found an item! Show it to Munch.', actions: [{ id: 'inspect', label: 'Inspect', key: 'Space', tone: 'primary' }] });
+    else if (f?.itemId) this.setPrompt({ itemName: this.catalog.get(f.itemId)!.displayName, text: '', actions: [{ id: 'inspect', label: 'Inspect', key: 'Space', tone: 'primary' }] });
     else this.setPrompt(null);
   }
   private setPrompt(view: EncounterPromptView | null): void {
-    const key = view ? `${view.itemName}|${view.variant ?? ''}|${view.text}|${view.actions.map((a) => `${a.id}:${a.label}:${a.disabled ? 1 : 0}`).join()}` : '';
+    const key = view ? `${view.itemName}|${view.variant ?? ''}|${view.hidden ? 'h' : ''}|${view.text}|${view.actions.map((a) => `${a.id}:${a.label}:${a.disabled ? 1 : 0}`).join()}` : '';
     if (key === this.lastPrompt) return; this.lastPrompt = key; this.prompt.setEncounterPrompt(view);
   }
 
@@ -360,6 +362,7 @@ export class ItemEncounterSystem {
     emitAudio({type:'inspect'});
     if (slot.practice) this.onPractice?.('inspect'); else this.store.updateEncounter(this.sessionId, slot.spawnedAt, slot.itemId, { interactedAt: new Date().toISOString() });
     void this.game.munchCharacter?.playThinking();
+    this.game.setCinematic?.(true, [this.group]);   // the camera starts moving (items count as obstacles for the view) the moment Inspect is chosen
     this.guide?.hide();
     this.refreshPrompt();
   }
@@ -472,13 +475,13 @@ export class ItemEncounterSystem {
       if (i.slot.practice) { i.reviewed = true; this.prompt.predictionStage.hidden = true; i.panel = undefined; this.refreshPrompt(); this.onPractice?.('reviewed'); return; }
     } else if (this.tooSoon()) return;
     if (i.slot.practice) {   // practice: nothing saved, nothing scored, the item is not one of the 23
-      this.removePracticeItem(); this.interaction = null; this.game.munchCharacter?.playIdle(); this.game.setEncounterLocked(false);
+      this.removePracticeItem(); this.interaction = null; this.game.munchCharacter?.playIdle(); this.game.setEncounterLocked(false); this.game.setCinematic?.(false);
       this.prompt.predictionStage.hidden = true; this.focus = null; this.refreshPrompt(); this.onPractice?.('done'); return;
     }
     try {
       this.store.savePrediction(this.sessionId, i.record); // also retries a previous storage failure
       this.clearSlot(i.slot, i.record.predictedLabel === 'food' ? 'fed' : 'left');
-      this.interaction = null; this.game.munchCharacter?.playIdle(); this.game.setEncounterLocked(false);
+      this.interaction = null; this.game.munchCharacter?.playIdle(); this.game.setEncounterLocked(false); this.game.setCinematic?.(false);
       this.prompt.predictionStage.hidden = true; this.focus = null; this.refreshPrompt();
     } catch { this.prompt.notify('Progress could not be saved. Please try Next item again.', 'warning'); }
   }
@@ -486,7 +489,7 @@ export class ItemEncounterSystem {
   private abortInteraction(): void {
     const i = this.interaction; this.interaction = null; ++this.token; i?.bubble?.dispose();
     if (i?.slot.itemId) { i.slot.state = 'in-range'; i.slot.item?.setGroundMarkers(true); if (i.slot.item) i.slot.item.animate = true; }
-    this.game.munchCharacter?.playIdle(); this.game.setEncounterLocked(false); this.prompt.predictionStage.hidden = true;
+    this.game.munchCharacter?.playIdle(); this.game.setEncounterLocked(false); this.game.setCinematic?.(false); this.prompt.predictionStage.hidden = true;
   }
 
   // ------------------------------------------------------------------------------------------ tutorial practice

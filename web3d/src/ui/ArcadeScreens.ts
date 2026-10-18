@@ -193,7 +193,7 @@ export class ArcadeScreens {
   }
 }
 
-const DEVICE_NOTE = 'Results from this device only · players appear under a nickname';
+const DEVICE_NOTE = 'Results from this device only · players appear under the name they entered';
 /** Top three first; "View more" reveals the rest (the player's own row always stays visible). */
 function addViewMore(board: Leaderboard): void {
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mm-btn mm-btn--ghost mm-btn--sm mm-lb__more';

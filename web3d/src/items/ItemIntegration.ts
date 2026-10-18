@@ -112,7 +112,9 @@ export class ItemIntegration {
   private renderResults(sessionId:string) {
     const {data,r,sc,ch,reason,round}=this.resultsFor(sessionId);
     // a finished challenge is added to this device's leaderboard exactly once (keyed by session + round)
-    if(data.gameplayCompletedAt)this.leaderboard.submit(sessionId,round,{score:sc.score,correct:sc.correct,completed:sc.completed,finishedAt:data.gameplayCompletedAt});
+    // this device's board shows the name the player entered (local only; the global board keeps its own "First L." rule)
+    const me=this.ui.session?.id===sessionId?this.ui.session:null;const localName=me?`${me.firstName??''} ${me.lastName??''}`:null;
+    if(data.gameplayCompletedAt)this.leaderboard.submit(sessionId,round,{score:sc.score,correct:sc.correct,completed:sc.completed,finishedAt:data.gameplayCompletedAt},localName);
     // ...and queued once for the global leaderboard (idempotent per round; uploaded in the background, retried later if offline)
     const localId=entryIdFor(sessionId,round);
     if(data.gameplayCompletedAt&&this.global.enabled&&this.ui.session?.id===sessionId)
@@ -120,7 +122,7 @@ export class ItemIntegration {
     const remaining=ch?Math.max(0,ch.limitSeconds-ch.activeSeconds):undefined;
     const view={score:sc.score,accuracy:r.accuracy,correctPredictions:sc.correct,incorrectPredictions:sc.incorrect,stars:(r.accuracy>=90?3:r.accuracy>=65?2:r.total?1:0) as 0|1|2|3,completed:!!data.gameplayCompletedAt,
       endReason:reason,completedEncounters:sc.completed,remainingTime:reason==='all-items'&&remaining!==undefined?formatClock(remaining):undefined,
-      leaderboard:this.leaderboardView(entryIdFor(sessionId,round)),pseudonym:this.leaderboard.pseudonym(sessionId),storageWarning:this.leaderboard.lastError??undefined,
+      leaderboard:this.leaderboardView(entryIdFor(sessionId,round)),pseudonym:this.leaderboard.pseudonym(sessionId,localName),storageWarning:this.leaderboard.lastError??undefined,
       learning:this.learningSummary(data.predictions??[]),global:this.globalView(data.gameplayCompletedAt?localId:undefined,this.global.enabled?'loading':'disabled',[])};
     this.ui.setResults(view);
     void this.refreshGlobal('results',data.gameplayCompletedAt?localId:undefined);

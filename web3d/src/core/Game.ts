@@ -12,6 +12,7 @@ import { PlaceholderCharacter, NO_ANIMATIONS, type CharacterAnimations, type Cha
 import { MunchCharacter } from '../player/MunchCharacter';
 import { MunchDevPanel, devAnimationPanelEnabled } from '../player/MunchDevPanel';
 import { PlayerController } from '../player/PlayerController';
+import { CinematicCamera } from './CinematicCamera';
 import { timeUniform, type Effect } from '../world/effects/shared';
 import { Fountain } from '../world/effects/Fountain';
 import { LampGlow } from '../world/effects/LampGlow';
@@ -44,6 +45,10 @@ export class Game {
   private input = new Input();
   private viewWidth = 44; // metres visible horizontally (Q/E to zoom); wider than before to frame the larger Munch and items
   private camTarget = new THREE.Vector3();
+  /** Frontal close-up of Munch while he makes a decision (see CinematicCamera). The gameplay camera is untouched. */
+  readonly cinematic = new CinematicCamera(ISO_OFFSET);
+  private cinematicWanted = false;
+  private cityRoot?: THREE.Object3D;
   quality: QualitySettings;
   private debugGrid?: THREE.Object3D;
   /** Soft outline along the designated routes (null when no route mask is loaded). */
@@ -156,6 +161,7 @@ export class Game {
     // instancing + merging (after lamps/cars have been read so their references stay valid)
     onProgress(0.96, 'Optimising…');
     this.occlusion = new CharacterOcclusion(city);
+    this.cityRoot = city.root;
     this.optimizeStats = optimizeCity(city, { bakeVegetation: !this.quality.vegetationSway, cell: 24 });
     this.debugGrid = grid.createDebugMesh();
     this.scene.add(this.debugGrid);
@@ -244,16 +250,20 @@ export class Game {
     }
     this.camera.position.copy(this.camTarget).addScaledVector(ISO_OFFSET, 120);
     this.camera.lookAt(this.camTarget);
+    // the decision camera moves while the game runs (and always finishes a return, e.g. behind the Results screen)
+    const aspect = this.renderer.domElement.width / Math.max(1, this.renderer.domElement.height);
+    this.cinematic.update(this.gameplayEnabled || this.cinematic.state === 'out' ? dt : 0, this.camera, this.camTarget, aspect);
+    const view = this.viewCamera;
     if(this.occlusion)this.occlusion.heightScale=this.munch ? this.munch.height / 1.45 : 1;
-    if(this.player)this.occlusion?.update(this.camera,this.player.position,dt,this.gameplayEnabled);
-    this.camera.getWorldDirection(this.audioForward);this.audioForward.y=0;this.audioForward.normalize();
+    if(this.player)this.occlusion?.update(view,this.player.position,dt,this.gameplayEnabled);
+    view.getWorldDirection(this.audioForward);this.audioForward.y=0;this.audioForward.normalize();
     spatialAudio.updateListener(this.player?.position??this.spawn,this.audioForward,this.audioUp);
     for (const e of this.effects) e.update(t,dt);
     for (const u of this.updaters) u(t, dt);
     // keep the shadow frustum centred on the player so a small shadow map stays sharp
     this.sun.position.copy(this.camTarget).add(new THREE.Vector3(30, 45, 18));
     this.sun.target.position.copy(this.camTarget);
-    if (render) this.renderer.render(this.scene, this.camera);
+    if (render) this.renderer.render(this.scene, view);
   }
 
   private onResize(): void {
@@ -270,6 +280,20 @@ export class Game {
     this.input.setEnabled(enabled && !this.encounterLocked);
   }
   setEncounterLocked(locked: boolean): void { this.encounterLocked = locked; this.input.setEnabled(this.gameplayEnabled && !locked); }
+  /** Ask for (true) or release (false) the cinematic decision camera. Repeated calls with the same value do nothing. */
+  setCinematic(on: boolean, extraOccluders: THREE.Object3D[] = []): void {
+    if (on === this.cinematicWanted) return; this.cinematicWanted = on;
+    if (!on) { this.cinematic.exit(this.camera, this.camTarget); return; }
+    if (!this.player) return;
+    const aspect = this.renderer.domElement.width / Math.max(1, this.renderer.domElement.height);
+    const munchRoot = this.character?.object;
+    this.cinematic.enter({ position: this.player.position, heading: this.player.facingRadians, height: this.munch?.height ?? 3 }, this.camera, this.camTarget, aspect,
+      [...(this.cityRoot ? [this.cityRoot] : []), ...extraOccluders], (o) => o === munchRoot);
+  }
+  /** Back to the gameplay camera at once (new round, Play Again, session restore). */
+  resetCinematic(): void { this.cinematicWanted = false; this.cinematic.reset(); }
+  /** The camera actually being rendered (the cinematic close-up while it is active). */
+  get viewCamera(): THREE.Camera { return this.cinematic.active ? this.cinematic.camera : this.camera; }
   setFpsCap(cap: number): void { this.fpsCap = cap; }
   showFpsCounter(show: boolean): void { this.hud.hidden = !show; }
   /** The Rodin Munch character when loaded (undefined with the placeholder). */
@@ -280,10 +304,10 @@ export class Game {
     return { position: this.player?.position.clone() ?? this.spawn.clone(), viewWidth: this.viewWidth, night: this.nightTarget, time: this.time };
   }
   restore(snapshot: ReturnType<Game['snapshot']>): void {
-    this.player?.position.copy(snapshot.position); this.camTarget.copy(snapshot.position);
+    this.player?.position.copy(snapshot.position); this.camTarget.copy(snapshot.position); this.resetCinematic();
     this.viewWidth = snapshot.viewWidth; this.nightTarget = snapshot.night; this.time = snapshot.time; this.onResize();
   }
-  restartPreview(): void { if (this.player) { this.player.position.copy(this.spawn); this.camTarget.copy(this.spawn); } }
+  restartPreview(): void { this.resetCinematic(); if (this.player) { this.player.position.copy(this.spawn); this.camTarget.copy(this.spawn); } }
   dispose(): void {
     this.renderer.setAnimationLoop(null); this.events.abort(); this.input.destroy(); this.updaters.clear();
     this.occlusion?.dispose();

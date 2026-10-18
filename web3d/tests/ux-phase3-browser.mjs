@@ -146,7 +146,8 @@ try {
   // repeated presses, a click and a held key cannot get past the lock
   for (let i = 0; i < 5; i++) { await page.keyboard.press('Space'); await frames(3); }
   await page.locator('.mmc-ps__cv-continue').click({ force: true }); await frames(2);
-  await page.locator('.mmc-encounter [data-encounter="continue"]').click({ force: true }); await frames(2);
+  // (Oct 2026: the bottom panel is hidden during the clue review — the panel's Continue above is the only one)
+  check('only one Continue is visible during the clue review (no duplicate bottom control)', await page.evaluate(() => document.querySelector('.mmc-encounter').hidden && [...document.querySelectorAll('#ui button')].filter((b) => b.getClientRects().length && /^Continue/.test(b.textContent.trim())).length === 1));
   E = await enc(); check('repeated Space presses and clicks during the countdown do nothing', E.view === 'clues' && E.st === 'explaining', JSON.stringify(E));
   await step(0.8); check('the countdown is visible: "Continue in 2…"', await page.evaluate(() => /Continue in 2/.test(document.querySelector('.mmc-ps__cv-continue').textContent)));
   await page.keyboard.down('Space'); await step(2.6);   // held through the unlock

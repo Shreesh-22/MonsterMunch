@@ -89,7 +89,7 @@ try {
   await step(10.5, false); await state('RESULTS'); await step(0.1); await page.waitForTimeout(2600);   // score count-up animation
   const res = await page.evaluate(() => { const el = document.querySelector('[data-screen="RESULTS"]'); return { text: el.innerText, rows: [...el.querySelectorAll('.mm-lb__row')].map((r) => ({ you: r.classList.contains('is-you'), text: r.textContent })), again: !!el.querySelector('[data-action="play-again"]:not([hidden])'), reason: el.querySelector('.mm-screen').dataset.reason, score: el.querySelector('.mm-results__points').textContent.replace(/,/g, ''), stars: !!el.querySelector('.mmc-stars:not([hidden]), .mm-stars') }; });
   check('time-out shows results: Time\'s Up, final score, correct/wrong/items, leaderboard, Play Again', res.reason === 'time' && /TIME'S UP!/i.test(res.text) && res.score === String(expected) && /Correct/i.test(res.text) && /Wrong/i.test(res.text) && /Items/i.test(res.text) && res.again && /THIS DEVICE'S LEADERBOARD/i.test(res.text) && !res.stars, JSON.stringify(res).slice(0, 400));
-  check('leaderboard has exactly this result, highlighted as You, under a pseudonym (no real name)', res.rows.length === 1 && res.rows[0].you && !/Maya|O'Neil/.test(res.text) && /YOU/.test(res.rows[0].text));
+  check('leaderboard has exactly this result, highlighted as You, under the name the player entered (this device only)', res.rows.length === 1 && res.rows[0].you && /Maya O'Neil/.test(res.rows[0].text) && /YOU/.test(res.rows[0].text), JSON.stringify(res.rows));
   check('movement stopped and HUD timer hidden after the challenge', await page.evaluate(() => document.querySelector('.mm-hud').hidden && !window.__mmc.game.isGameplayEnabled));
   const finalData = await page.evaluate(() => window.__mmcItems.store.get(window.__mmcUI.session.id));
   check('challenge saved as ended by time with 180 s used; unfinished encounters not counted', finalData.challenge.endReason === 'time' && finalData.challenge.activeSeconds === 180 && finalData.predictions.length === 1);
@@ -105,11 +105,11 @@ try {
   await page.keyboard.press('Escape'); await state('PAUSED'); await page.locator('[data-screen="PAUSED"] [data-action="back-menu"]').click().catch(() => {}); await state('MAIN_MENU').catch(() => {});
   if ((await page.evaluate(() => document.querySelector('#ui').dataset.state)) === 'MAIN_MENU') {
     await page.locator('[data-screen="MAIN_MENU"] [data-action="leaderboard"]').click(); await state('LEADERBOARD');
-    check('menu leaderboard: "This Device\'s Leaderboard", local only, pseudonyms', await page.evaluate(() => { const el = document.querySelector('[data-screen="LEADERBOARD"]'); return /THIS DEVICE'S LEADERBOARD/i.test(el.textContent) && /this device only/i.test(el.textContent) && el.querySelectorAll('.mm-lb__row').length === 1 && !/Maya/.test(el.textContent); }));
+    check('menu leaderboard: "This Device\'s Leaderboard", local only, shows the entered name', await page.evaluate(() => { const el = document.querySelector('[data-screen="LEADERBOARD"]'); return /THIS DEVICE'S LEADERBOARD/i.test(el.textContent) && /this device only/i.test(el.textContent) && el.querySelectorAll('.mm-lb__row').length === 1 && /Maya O'Neil/.test(el.textContent); }));
     await shot('menu-leaderboard');
   }
   const storage = await page.evaluate(() => Object.fromEntries(Object.entries(localStorage)));
-  check('leaderboard stored separately with no names; research journal and item store contain no names', !/Maya|O'Neil|O\\u0027Neil/.test(storage['mmc.leaderboard.v1']) && Object.entries(storage).filter(([k]) => k !== 'mmc.sessions.v1').every(([, v]) => !/Maya|O'Neil|O\\u0027Neil/.test(v)));
+  check('this device\'s leaderboard stores the entered name (Oct 2026); research journal, item store and the global queue contain no names', /Maya O'Neil|Maya O\\u0027Neil/.test(storage['mmc.leaderboard.v1']) && Object.entries(storage).filter(([k]) => k !== 'mmc.sessions.v1' && k !== 'mmc.leaderboard.v1').every(([, v]) => !/Maya|O'Neil|O\\u0027Neil/.test(v)));
   check('no external requests or uploads', external.length === 0, JSON.stringify(external.slice(0, 3)));
   check('no console errors', errors.length === 0, JSON.stringify(errors.slice(0, 3)));
   console.log(`${passed}/${passed} challenge checks passed`);

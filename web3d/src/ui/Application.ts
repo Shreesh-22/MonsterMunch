@@ -325,11 +325,12 @@ export class Application {
   /** Show / hide the main-game encounter prompt (HUD). */
   setEncounterPrompt(view:EncounterPromptView|null):void{
     this.encounterPrompt=view; const box=this.layers.HUD.querySelector<HTMLElement>('.mmc-encounter')!;
-    box.hidden=!view; box.classList.toggle('mmc-encounter--practice',view?.variant==='practice');
+    // hidden views keep their keyboard actions; the thought bubble / clue panel shows the visible controls
+    box.hidden=!view||!!view.hidden; box.classList.toggle('mmc-encounter--practice',view?.variant==='practice');
     const space=view?.actions.find(a=>a.key==='Space'); const sl=spaceLabelFor(space); this.keyGuide.setSpace(sl.label,sl.state); this.keyGuide.setReplay(!!view?.actions.some(a=>a.key==='KeyR'));
-    if(!view){if(box.contains(document.activeElement)&&this.state.snapshot.gameplayEnabled)this.getGame().renderer.domElement.focus();return;}
+    if(!view||view.hidden){if(box.contains(document.activeElement)&&this.state.snapshot.gameplayEnabled)this.getGame().renderer.domElement.focus();return;}
     box.querySelector('.mmc-encounter__name')!.textContent=view.itemName;
-    box.querySelector('.mmc-encounter__text')!.textContent=view.text;
+    {const tx=box.querySelector<HTMLElement>('.mmc-encounter__text')!; tx.textContent=view.text; tx.hidden=!view.text;}
     const actions=box.querySelector('.mmc-encounter__actions')!; actions.replaceChildren();
     for(const a of view.actions){
       const b=document.createElement('button'); b.type='button'; b.className=`mmc-btn mmc-btn--${a.tone ?? 'primary'} mmc-btn--sm`; b.dataset.encounter=a.id; if(a.disabled){b.disabled=true;b.setAttribute('aria-disabled','true');}

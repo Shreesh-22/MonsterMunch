@@ -33,7 +33,7 @@ export function createTemplates(root: HTMLElement): Record<string, HTMLElement> 
   menu.querySelector('.mmc-menu')!.insertAdjacentHTML('beforeend','<p id="mmc-local-note" class="mmc-body mmc-muted mmc-local-note">Enter your first and last name. Your adventure is saved on this browser only.</p>');
   menu.querySelectorAll('.mmc-btn').forEach(button=>button.classList.add('mmc-btn--lg'));
   mount('MAIN_MENU',menu);
-  mount('LEADERBOARD',panel('This Device’s Leaderboard',`<p class="mmc-body mmc-muted">Results from this device only. Players appear under a fun nickname, never their real name.</p><div class="mmc-lb-host"></div>${button('Back','back-menu')}`));
+  mount('LEADERBOARD',panel('This Device’s Leaderboard',`<p class="mmc-body mmc-muted">Results from this device only. Players appear under the name they entered; nothing here is shared online.</p><div class="mmc-lb-host"></div>${button('Back','back-menu')}`));
   const tutorial = component('tutorial/tutorial-card');
   tutorial.removeAttribute('data-mmc');
   tutorial.querySelector('.mmc-icon-btn--close')!.remove();

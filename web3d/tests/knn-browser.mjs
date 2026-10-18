@@ -115,22 +115,23 @@ try {
   await page.locator('[data-screen="PAUSED"] [data-action="resume"]').click();await state('MAIN_GAME');
   await advance(1.0);
   check('thought bubble opens with the item and its three actual nearest examples',await page.evaluate(()=>{const e=window.__mmcItems.encounters,b=document.querySelector('.mmc-kb');return e.interactionState==='visualizing'&&!!e.thoughtBubble&&!!b&&b.querySelectorAll('.mmc-kb__neighbor[data-item-id]').length===3&&document.querySelector('.mmc-knn-panel')?.hidden!==false;}));
-  check('Skip control offered during the visual sequence',await page.evaluate(()=>/Skip/.test(document.querySelector('.mmc-encounter').textContent)&&!!document.querySelector('.mmc-kb__skip')));
-  check('Learning / Fast controls visible, Fast by default in the timed challenge',await page.evaluate(()=>document.querySelector('.mmc-kb__mode[data-mode="fast"]').getAttribute('aria-pressed')==='true'&&!!document.querySelector('.mmc-kb__mode[data-mode="learning"]')));
-  await page.locator('.mmc-kb__mode[data-mode="learning"]').click();   // the student can still choose Learning (~11 s); the choice is saved
-  check('switching to Learning is applied at once and saved for the session',await page.evaluate(()=>window.__mmcItems.encounters.knnMode==='learning'&&document.querySelector('.mmc-kb').dataset.mode==='learning'));
-  const stages=[];let lines=0;let shownAll=[];for(let t=0;t<7.0;t+=.4){await advance(.4);const st=await page.evaluate(()=>document.querySelector('.mmc-kb')?.dataset.stage);const sh=await page.evaluate(()=>window.__mmcItems.encounters.thoughtBubble?.shown.filter(s=>['observe','remember','compare','vote','decide'].includes(s)));if(sh&&sh.length>=shownAll.length)shownAll=sh;if(st&&stages.at(-1)!==st)stages.push(st);
-    if(st==='compare')lines=Math.max(lines,await page.evaluate(()=>document.querySelectorAll('.mmc-kb__link').length));}
+  check('Skip control offered during the visual sequence (in the thought bubble only; bottom panel hidden)',await page.evaluate(()=>document.querySelector('.mmc-encounter').hidden&&!!document.querySelector('.mmc-kb__skip')));
+  // Oct 2026: every decision uses the tutorial's title-card presentation (fixed ~19.8 s pace); the Learning/Fast toggle is not offered there
+  check('every decision uses the title-card presentation (no Learning/Fast toggle)',await page.evaluate(()=>window.__mmcItems.encounters.thoughtBubble?.isTutorial===true&&document.querySelector('.mmc-kb').dataset.presentation==='tutorial'));
+
+
+  const stages=[];let lines=0;let shownAll=[];for(let t=0;t<23&&(await page.evaluate(()=>document.querySelector('.mmc-kb')?.dataset.stage))!=='decide';t+=.4){await advance(.4);const st=await page.evaluate(()=>document.querySelector('.mmc-kb')?.dataset.stage);const sh=await page.evaluate(()=>window.__mmcItems.encounters.thoughtBubble?.shown.filter(s=>['observe','remember','compare','vote','decide'].includes(s)));if(sh&&sh.length>=shownAll.length)shownAll=sh;if(st&&stages.at(-1)!==st)stages.push(st);
+    if(st==='compare')lines=Math.max(lines,await page.evaluate(()=>document.querySelectorAll('.kbt-link').length));}
   check('the bubble shows Observe → Remember → Compare → Vote → Decide',JSON.stringify(shownAll)===JSON.stringify(['observe','remember','compare','vote','decide'])&&stages.filter(s=>s!=='out').at(-1)==='decide',JSON.stringify({stages,shownAll}));
   check('Compare stage draws one line to each of the 3 neighbors',lines===3,String(lines));
   check('arrow hidden during the visualization',await page.evaluate(()=>!window.__mmcItems.encounters.guide.arrowVisible));
   const bubbleView=await page.evaluate(()=>{const b=document.querySelector('.mmc-kb');const n=[...b.querySelectorAll('.mmc-kb__neighbor[data-item-id]')];const t=l=>Number(b.querySelector(`.mmc-kb__tally[data-label="${l}"] .mmc-kb__tally-count`).textContent);
     return {stage:b.dataset.stage,ids:n.map(x=>x.dataset.itemId),labels:n.map(x=>x.dataset.label),distances:n.map(x=>Number(x.dataset.distance)),sims:n.map(x=>Number(x.dataset.similarity)),food:t('food'),non:t('non-food'),result:b.querySelector('.mmc-kb__result').className,live:b.querySelector('.mmc-kb__sr').textContent,
       thumbs:[...b.querySelectorAll('.mmc-kb-thumb img')].map(i=>i.getAttribute('src'))};});
-  check('bubble reaches the decision after ~9 s in Learning mode',bubbleView.stage==='decide',bubbleView.stage);
+  check('bubble reaches the decision after the full title-card sequence',bubbleView.stage==='decide',bubbleView.stage);
   check('thumbnails use neutral item URLs only',bubbleView.thumbs.length===4&&bubbleView.thumbs.every(u=>/^assets\/items\/thumbs\/[a-z_]+\.webp$/.test(u)));
   await page.evaluate(()=>window.__mmc.game.step(window.__mmc.game.time,.001,true));await shot('knn-thought-bubble');
-  await advance(2.2);
+  await advance(5);
   check('bubble closes and Munch acts on the decision',await page.evaluate(()=>!document.querySelector('.mmc-kb')&&['eating','leaving','explaining'].includes(window.__mmcItems.encounters.interactionState)));
   await advance(15);
   check('detailed neighbor explanation kept for students and researchers',await page.evaluate(()=>{const el=document.querySelector('.mmc-knn-panel');return !el.hidden&&el.querySelectorAll('.mmc-ps__neighbor').length===3&&el.querySelectorAll('.mmc-ps__details .mmc-ps__list li').length===3&&/Votes: Food/.test(el.textContent)}));
@@ -139,13 +140,13 @@ try {
   const first=await page.evaluate(()=>window.__mmcItems.store.get(window.__mmcUI.session.id).predictions[0]);
   check('prediction contains actual votes, vectors, evaluation and animation result',first.neighbors.length===3&&first.vector.length>5&&typeof first.correct==='boolean'&&first.animationCompleted&&first.trainedItem===false);
   check('prediction follows the actual majority votes',first.predictedLabel=== (first.votes.food>first.votes['non-food']?'food':'non-food'));
-  check('bubble showed exactly the recorded neighbors, student labels, distances and votes',JSON.stringify(bubbleView.ids)===JSON.stringify(first.neighbors.map(n=>n.itemId))&&JSON.stringify(bubbleView.labels)===JSON.stringify(first.neighbors.map(n=>n.studentLabel))&&bubbleView.distances.every((d,i)=>d===first.neighbors[i].distance)&&bubbleView.food===first.votes.food&&bubbleView.non===first.votes['non-food']&&bubbleView.result.includes(first.predictedLabel==='food'?'--food':'--nonfood'));
+  check('bubble showed exactly the recorded neighbors, student labels and distances',JSON.stringify(bubbleView.ids)===JSON.stringify(first.neighbors.map(n=>n.itemId))&&JSON.stringify(bubbleView.labels)===JSON.stringify(first.neighbors.map(n=>n.studentLabel))&&bubbleView.distances.every((d,i)=>d===first.neighbors[i].distance));   // on-screen votes of the title-card presentation are checked in ux-phase3-browser (VOTE stage counts)
   check('similarity indicator derived from actual distances',bubbleView.sims.every((s,i)=>s===(first.neighbors[i].distance<=1.85?3:first.neighbors[i].distance<=2.05?2:1)));
   check('neighbors come only from training, evaluated item was unseen',first.neighbors.every(n=>order.includes(n.itemId))&&!order.includes(first.itemId));
   check('reaction corresponds to prediction and truth',first.animationOutcome===(first.predictedLabel==='food'?(first.correct?'correct-eat':'incorrect-eat'):(first.correct?'correct-reject':'incorrect-reject')));
   check('neighbor explanation reveals the actual outcome',await page.evaluate(()=>/Munch got it right!|Munch guessed (Food|Not Food), but this is (Food|Not Food)\./.test(document.querySelector('.mmc-knn-panel').textContent)));
   await page.setViewportSize({width:390,height:844});await page.evaluate(()=>window.__mmc.game.step(window.__mmc.game.time,.001,true));
-  check('mobile explanation and Next button stay inside viewport without overlap',await page.evaluate(()=>{const a=document.querySelector('.mmc-knn-panel').getBoundingClientRect(),b=document.querySelector('.mmc-encounter').getBoundingClientRect();return a.left>=0&&a.right<=innerWidth&&a.top>=0&&a.bottom<=b.top&&b.bottom<=innerHeight}),await page.evaluate(()=>{const a=document.querySelector('.mmc-knn-panel').getBoundingClientRect(),b=document.querySelector('.mmc-encounter').getBoundingClientRect();return JSON.stringify({a,b,h:innerHeight,w:innerWidth})}));
+  check('mobile explanation and its own buttons stay inside the viewport (bottom panel hidden: one set of controls)',await page.evaluate(()=>{const a=document.querySelector('.mmc-knn-panel').getBoundingClientRect(),bs=[...document.querySelectorAll('.mmc-knn-panel button')].filter(x=>x.getClientRects().length).map(x=>x.getBoundingClientRect());return document.querySelector('.mmc-encounter').hidden&&a.left>=0&&a.right<=innerWidth&&a.top>=0&&a.bottom<=innerHeight&&bs.length>0&&bs.every(r=>r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight)}),await page.evaluate(()=>{const a=document.querySelector('.mmc-knn-panel').getBoundingClientRect(),b=document.querySelector('.mmc-encounter').getBoundingClientRect();return JSON.stringify({a,b,h:innerHeight,w:innerWidth})}));
   await shot('mobile-prediction');await page.setViewportSize({width:1280,height:800});
   const beforeReplay=await page.evaluate(()=>JSON.stringify(window.__mmcItems.store.get(window.__mmcUI.session.id),(k,v)=>k==='activeSeconds'?undefined:v));
   await page.locator('.mmc-knn-replay').click();await advance(.2);
@@ -153,7 +154,7 @@ try {
   await page.keyboard.press('Space');await advance(2);
   check('Skip works during replay',await page.evaluate(()=>!window.__mmcItems.encounters.isReplaying&&window.__mmcItems.encounters.interactionState==='explaining'));
   await page.keyboard.press('KeyR');await advance(.2);check('R replays again after Skip',await page.evaluate(()=>window.__mmcItems.encounters.isReplaying));
-  await advance(12.5);
+  await advance(23);   // the full title-card replay (~20 s)
   check('replay changes nothing: same predictions, encounters, score; Munch not re-reacting',await page.evaluate(b=>JSON.stringify(window.__mmcItems.store.get(window.__mmcUI.session.id),(k,v)=>k==='activeSeconds'?undefined:v)===b&&!window.__mmcItems.encounters.isReplaying&&window.__mmc.munch.currentClip==='Idle',beforeReplay));
   // Phase 3: the clue review is required — Space opens it, Continue unlocks after 3 s, then the next item
   await page.keyboard.press('Space');await advance(.4);check('Space on the summary opens the required clue review (it does not skip it)',await page.evaluate(()=>window.__mmcItems.encounters.interactionState==='explaining'&&document.querySelector('.mmc-knn-panel').dataset.view==='clues'));
@@ -176,7 +177,7 @@ try {
     // clock between encounters (test-only; the real-time rules are covered by challenge-browser and ux-polish-browser)
     await page.evaluate(()=>{window.__mmcItems.challenge.clock.active=0;});
     await advance(2);await page.waitForFunction(()=>window.__mmcItems.encounters.slots.some(s=>s.item));
-    const index=await page.evaluate(()=>window.__mmcItems.encounters.slots.findIndex(s=>s.item));await goTo(index);await page.keyboard.press('Space');await advance(24);
+    const index=await page.evaluate(()=>window.__mmcItems.encounters.slots.findIndex(s=>s.item));await goTo(index);await page.keyboard.press('Space');for(let w=0;w<40&&(await page.evaluate(()=>window.__mmcItems.encounters.interactionState))!=='explaining';w++)await advance(1);   // camera move + full title-card sequence + reaction
     check(`automatic prediction ${round+2} completes`,await page.evaluate(()=>window.__mmcItems.encounters.interactionState==='explaining'),await page.evaluate(()=>JSON.stringify({st:window.__mmcItems.encounters.interactionState,slots:window.__mmcItems.encounters.slots.map(s=>[s.itemId,s.state,!!s.item]),p:window.__mmc.player.position})));
     await page.keyboard.press('Space');await advance(.4);await advance(3.2);await page.keyboard.press('Space');await advance(.1);
   }

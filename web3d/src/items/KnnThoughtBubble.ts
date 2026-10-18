@@ -200,7 +200,7 @@ export class KnnThoughtBubble {
     result.innerHTML = iconSVG(labelIcon(prediction.predictedLabel), { size: 30 });
     result.append(el('span', 'mmc-kb__result-text', labelText(prediction.predictedLabel)));
     if (prediction.tied) { const tie = el('span', 'mmc-kb__tie', 'Tie → closest'); tie.title = 'The vote tied, so Munch followed the closest example.'; result.append(tie); }
-    const skip = el('button', 'mmc-kb__skip'); skip.type = 'button'; skip.innerHTML = iconSVG('play', { size: 14 }); skip.append(el('span', '', 'Skip'));
+    const skip = el('button', 'mmc-kb__skip'); skip.type = 'button'; skip.innerHTML = iconSVG('play', { size: 14 }); skip.append(el('span', '', 'Skip')); { const k = el('kbd', 'mmc-kbd mmc-kb__skip-key', 'Space'); k.setAttribute('aria-hidden', 'true'); skip.append(k); }
     skip.setAttribute('aria-label', 'Skip to Munch’s decision'); skip.addEventListener('click', () => this.skip());
     const live = this.live = el('p', 'mmc-kb__sr'); live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite');
     this.links = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); this.links.setAttribute('class', 'mmc-kb__links'); this.links.setAttribute('aria-hidden', 'true');
