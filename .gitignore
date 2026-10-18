@@ -5,3 +5,26 @@ node_modules/
 .env.*
 !.env.example
 .vercel
+
+# Local/generated checkpoint exclusions; keep source assets and .env.example.
+dist/
+_backups/
+_sync/
+*.local
+*.db
+*.sqlite
+*.sqlite3
+*.blend[0-9]
+playwright-report/
+test-results/
+coverage/
+.cache/
+.idea/
+.vscode/
+documentation/**/*.log
+supabase/.temp/
+supabase/.branches/
+# Blender render intermediates; final art and documentation renders remain included.
+/characters/items/renders/_raw/
+/characters/items/_to_delete/
+/characters/items/renders/_wip*.png

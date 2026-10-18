@@ -1,0 +1,22 @@
+{
+  "backup": "/Users/shreesh22/Documents/Monster_Munch_City_audio_backups/before_audio_20261017_204803",
+  "modifiedSourceFiles": [
+    "web3d/src/main.ts",
+    "web3d/src/ui/templates.ts",
+    "web3d/src/ui/Application.ts",
+    "web3d/src/ui/mmc-ui.ts",
+    "web3d/src/items/TrainingController.ts",
+    "web3d/src/items/PredictionPanel.ts",
+    "web3d/src/items/ItemEncounterSystem.ts",
+    "web3d/src/items/KnnThoughtBubble.ts",
+    "web3d/src/items/ChallengeController.ts"
+  ],
+  "createdSourceFiles": [
+    "web3d/src/audio/EnvironmentAudio.ts",
+    "web3d/src/audio/assets.ts",
+    "web3d/src/audio/events.ts",
+    "web3d/src/audio/AudioIntegration.ts",
+    "web3d/src/audio/AudioManager.ts"
+  ],
+  "all38CopiedPackFilesByteIdentical": true
+}

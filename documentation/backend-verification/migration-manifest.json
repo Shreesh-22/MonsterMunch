@@ -1,0 +1,37 @@
+{
+  "target_project": "rkuwptrqfxgatnhyrnih",
+  "status": "LOCAL REVIEW ONLY \u2014 no hosted application",
+  "remote_history_freshly_verified": false,
+  "migrations": [
+    {
+      "file": "202610150001_research_foundation.sql",
+      "sha256": "290379f48a40c642d04620ba9a9d7a480047caf7c8005c3e68fb7238dd7a7464",
+      "historical_hosted_version": "20261016025536",
+      "pending_status": "preserve original; do not rerun"
+    },
+    {
+      "file": "202610150002_research_access_design.sql",
+      "sha256": "ee9e83c894013a2ae4b532a7cff3a41bf89af8aa29cf4b177022f50c70be8114",
+      "historical_hosted_version": "20261016025537",
+      "pending_status": "preserve original; do not rerun"
+    },
+    {
+      "file": "202610180001_global_leaderboard.sql",
+      "sha256": "0f17658acf9be0cf4c32ea66b580e57e69c710eff2a234efa0b9ed88afd5304e",
+      "historical_hosted_version": null,
+      "pending_status": "verify remote inventory before deployment"
+    },
+    {
+      "file": "202610180002_research_delivery_receipts.sql",
+      "sha256": "9d09b995d15de958c7a302b526b109d1283b46bbfe494ae5998191377d88a2ac",
+      "historical_hosted_version": null,
+      "pending_status": "verify remote inventory before deployment"
+    },
+    {
+      "file": "202610180003_global_leaderboard_hardening.sql",
+      "sha256": "fd3a3200d9a2ef9dec8fab75142991fb17caa4ae1472e6aab4fcd846cc9e4abb",
+      "historical_hosted_version": null,
+      "pending_status": "verify remote inventory before deployment"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+<!doctype html><html><body style="margin:0;background:#f4efe6">
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const items=await (await fetch('items.json')).json();
+const loader=new GLTFLoader(); const out=[];
+const W=1320,H=720; const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(W,H); document.body.appendChild(r.domElement);
+r.outputColorSpace=THREE.SRGBColorSpace;
+const sc=new THREE.Scene(); sc.background=new THREE.Color('#f4efe6');
+sc.add(new THREE.HemisphereLight(0xffffff,0xd8cfc0,1.6)); const d=new THREE.DirectionalLight(0xffffff,2.2); d.position.set(1,2,1.5); sc.add(d);
+let k=0;
+for(const it of items.items){
+  const rec={id:it.id};
+  try{
+    const g=await loader.loadAsync('glb/'+it.category+'/'+it.id+'.glb');
+    const o=g.scene; let tris=0,meshes=0; const mats=new Set();
+    o.traverse(n=>{if(n.isMesh){meshes++;const geo=n.geometry;tris+=(geo.index?geo.index.count:geo.attributes.position.count)/3;(Array.isArray(n.material)?n.material:[n.material]).forEach(m=>mats.add(m.uuid));}});
+    const b=new THREE.Box3().setFromObject(o,true); const s=b.getSize(new THREE.Vector3());
+    Object.assign(rec,{ok:true,rootName:o.children.map(c=>c.name),meshes,materials:mats.size,triangles:tris,animations:g.animations.length,cameras:g.cameras.length,
+      size:[s.x,s.y,s.z].map(v=>+v.toFixed(4)),minY:+b.min.y.toFixed(4),centerX:+((b.min.x+b.max.x)/2).toFixed(4),centerZ:+((b.min.z+b.max.z)/2).toFixed(4)});
+    const col=k%11,row=Math.floor(k/11); const sm=0.09/Math.max(s.x,s.y,s.z); o.scale.setScalar(sm); o.position.set((col-5)*0.12,0,(row-1)*0.16); sc.add(o); k++;
+  }catch(e){rec.ok=false;rec.error=String(e);}
+  out.push(rec);
+}
+const cam=new THREE.PerspectiveCamera(30,W/H,0.01,10); cam.position.set(0,0.95,1.25); cam.lookAt(0,0.02,0.02); r.render(sc,cam);
+window.__result={items:out,png:r.domElement.toDataURL('image/png')};
+</script></body></html>

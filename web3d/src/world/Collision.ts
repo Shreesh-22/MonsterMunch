@@ -21,8 +21,14 @@ function b64ToBytes(b64: string): Uint8Array {
   return out;
 }
 
+/** Designated-route mask (see scripts/build-route-mask.mjs); same grid as the collision file. */
+export interface RouteMaskFile { version: 1; origin: [number, number]; cell: number; nx: number; ny: number; route_b64: string }
+
 export class CollisionGrid {
   private walk: Uint8Array;
+  /** Walkability before route restriction (water/buildings/props only). */
+  private baseWalk: Uint8Array | null = null;
+  private route: Uint8Array | null = null;
   private heights: Int16Array;
   readonly ox: number; readonly oy: number; readonly cell: number; readonly nx: number; readonly ny: number;
   readonly spawn: THREE.Vector3;
@@ -58,6 +64,67 @@ export class CollisionGrid {
       if (k < 0 || this.walk[k] === 0) return false;
     }
     return true;
+  }
+
+  /** True once a route mask restricts movement to roads, paths, plazas, bridges and gameplay zones. */
+  get routesApplied(): boolean { return !!this.route; }
+
+  /** Restrict walkability to designated routes. Cells blocked by the collision grid stay blocked. */
+  applyRouteMask(mask: RouteMaskFile): void {
+    if (mask.nx !== this.nx || mask.ny !== this.ny || mask.cell !== this.cell || mask.origin[0] !== this.ox || mask.origin[1] !== this.oy) throw new Error('Route mask does not match the collision grid.');
+    const route = b64ToBytes(mask.route_b64); if (route.length !== this.walk.length) throw new Error('Route mask has the wrong size.');
+    this.baseWalk ??= this.walk.slice(); this.route = route;
+    for (let k = 0; k < this.walk.length; k++) this.walk[k] = this.baseWalk[k] && route[k] ? 1 : 0;
+    // the spawn pad must always be standable
+    if (!this.isWalkable(this.spawn.x, this.spawn.z)) console.warn('[routes] spawn is not on a route');
+  }
+
+  static async loadRouteMask(url: string): Promise<RouteMaskFile> {
+    const res = await fetch(url); if (!res.ok) throw new Error(`Route mask failed to load (${res.status})`);
+    const data = await res.json(); if (data?.version !== 1 || typeof data.route_b64 !== 'string') throw new Error('Unsupported route mask.');
+    return data as RouteMaskFile;
+  }
+
+  /** Nearest position (cell centre) where a disc of `radius` fits, searching outward up to `maxDistance` metres.
+   *  Used to recover a player restored or pushed off the routes, so Munch can never be trapped. */
+  nearestWalkable(x: number, z: number, radius = 0.35, maxDistance = 40): THREE.Vector3 | null {
+    if (this.isWalkable(x, z, radius)) return new THREE.Vector3(x, this.heightAt(x, z), z);
+    const steps = Math.ceil(maxDistance / this.cell);
+    for (let ring = 1; ring <= steps; ring++) {
+      let best: THREE.Vector3 | null = null, bestD = Infinity;
+      for (let dj = -ring; dj <= ring; dj++) for (let di = -ring; di <= ring; di++) {
+        if (Math.max(Math.abs(di), Math.abs(dj)) !== ring) continue;
+        const px = x + di * this.cell, pz = z + dj * this.cell;
+        if (!this.isWalkable(px, pz, radius)) continue;
+        const d = di * di + dj * dj; if (d < bestD) { bestD = d; best = new THREE.Vector3(px, this.heightAt(px, pz), pz); }
+      }
+      if (best) return best;
+    }
+    return null;
+  }
+
+  /** Cell size, origin and raw walkability for route tools (read-only use). */
+  cellCentre(i: number, j: number, out: THREE.Vector3): THREE.Vector3 { const bx = this.ox + (i + 0.5) * this.cell, by = this.oy + (j + 0.5) * this.cell; return out.set(bx, this.heights[j * this.nx + i] / 100, -by); }
+  cellWalkable(i: number, j: number): boolean { return i >= 0 && j >= 0 && i < this.nx && j < this.ny && this.walk[j * this.nx + i] === 1; }
+  /** True where the route mask (not the collision grid) blocks an otherwise walkable land cell. */
+  cellOffRoute(i: number, j: number): boolean { if (!this.baseWalk || i < 0 || j < 0 || i >= this.nx || j >= this.ny) return false; const k = j * this.nx + i; return this.baseWalk[k] === 1 && this.walk[k] === 0 && this.heights[k] > -80; }
+  cellOf(x: number, z: number): [number, number] { return [Math.floor((x - this.ox) / this.cell), Math.floor((-z - this.oy) / this.cell)]; }
+
+  /** Developer view of the route restriction: off-route land in amber, designated routes in teal. */
+  createRouteDebugMesh(): THREE.Group {
+    const group = new THREE.Group(); group.name = 'RouteDebug'; group.visible = false;
+    const geo = new THREE.PlaneGeometry(this.cell * 0.92, this.cell * 0.92).rotateX(-Math.PI / 2);
+    const make = (test: (k: number) => boolean, color: number, opacity: number) => {
+      let n = 0; for (let k = 0; k < this.walk.length; k++) if (test(k)) n++;
+      const mesh = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false }), n);
+      const m = new THREE.Matrix4(); let c = 0;
+      for (let j = 0; j < this.ny; j++) for (let i = 0; i < this.nx; i++) { const k = j * this.nx + i; if (!test(k)) continue;
+        m.makeTranslation(this.ox + (i + 0.5) * this.cell, this.heights[k] / 100 + 0.06, -(this.oy + (j + 0.5) * this.cell)); mesh.setMatrixAt(c++, m); }
+      mesh.renderOrder = 5; return mesh;
+    };
+    if (this.baseWalk) group.add(make((k) => this.baseWalk![k] === 1 && this.walk[k] === 0 && this.heights[k] > -80, 0xff9f1c, 0.45));
+    group.add(make((k) => this.walk[k] === 1, 0x45c4ba, 0.22));
+    return group;
   }
 
   heightAt(x: number, z: number): number {

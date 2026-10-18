@@ -7,13 +7,26 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test tests/knn.test.mjs",
-    "test:knn-browser": "node tests/knn-browser.mjs"
+    "test": "node --test tests/knn.test.mjs tests/research.test.mjs tests/learning-improvements.test.mjs tests/navigation-spawning.test.mjs tests/challenge.test.mjs tests/clue-similarity.test.mjs tests/leaderboard.test.mjs tests/audio.test.mjs tests/backend.test.mjs tests/phase3.test.mjs",
+    "test:audio-browser": "node tests/audio-browser.mjs",
+    "test:knn-browser": "node tests/knn-browser.mjs",
+    "test:warm-arcade-browser": "node tests/warm-arcade-browser.mjs",
+    "test:tutorial-browser": "node tests/tutorial-browser.mjs",
+    "test:ux-polish-browser": "node tests/ux-polish-browser.mjs",
+    "test:ux-phase2-browser": "node tests/ux-phase2-browser.mjs",
+    "test:ux-phase3-browser": "node tests/ux-phase3-browser.mjs",
+    "test:leaderboard-browser": "node tests/leaderboard-browser.mjs",
+    "test:challenge-browser": "node tests/challenge-browser.mjs",
+    "test:research-browser": "node tests/research-browser.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "three": "0.170.0"
+    "fflate": "^0.8.3",
+    "three": "0.170.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.5.10",
     "@types/three": "0.170.0",
     "linkedom": "^0.18.12",
     "playwright": "^1.58.2",

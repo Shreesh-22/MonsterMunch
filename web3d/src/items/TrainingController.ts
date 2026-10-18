@@ -1,3 +1,4 @@
+import { emitAudio } from '../audio/events';
 import type { Application } from '../ui/Application';
 import type { ClassificationEvent } from '../ui/contracts';
 import type { ItemCatalog } from './ItemCatalog';
@@ -5,7 +6,7 @@ import type { ItemAssetLibrary } from './ItemAssetLibrary';
 import type { GroundTruth } from './GroundTruth';
 import type { ItemSessionStore } from './ItemSessionStore';
 import { ItemPreview } from './ItemPreview';
-import { DEFAULT_SELECTION, SELECTION_STRATEGY, selectTrainingItems, type SelectionConfig } from './TrainingSelection';
+import { DEFAULT_SELECTION, SELECTION_STRATEGY, selectSimpleTrainingItems, type SelectionConfig } from './TrainingSelection';
 import { FEATURE_KEYS, type ItemFeatures, type ItemId, type TrainingRecord } from './types';
 
 /** Student-friendly labels for the feature cards (middle-school wording). */
@@ -29,6 +30,7 @@ export class TrainingController {
   private record: TrainingRecord | null = null;
   private index = -1;
   private shownAt = 0;
+  private shownTimestamp='';
   private busy = false;
   private starting: Promise<void> | null = null;
   private renderToken = 0;
@@ -63,7 +65,7 @@ export class TrainingController {
     let record = this.store.get(sessionId).training;
     const available = new Set(this.catalog.ids);
     if (!record || record.order.some((id) => !available.has(id))) {
-      record = this.store.startTraining(sessionId, selectTrainingItems(this.truth, available, sessionId, this.config), SELECTION_STRATEGY);
+      record = this.store.startTraining(sessionId, selectSimpleTrainingItems(this.truth, available, sessionId), SELECTION_STRATEGY);
     }
     this.record = record;
     void this.assets.preload(record.order);  // background; the current item loads first anyway
@@ -76,16 +78,19 @@ export class TrainingController {
     const id = record.order[index]; const item = this.catalog.get(id)!;
     const token = ++this.renderToken;
     this.ui.setTraining({
-      item: { id, displayName: item.displayName, features: FEATURE_KEYS.map((k) => ({ key: k, label: FEATURE_LABELS[k].label, icon: FEATURE_LABELS[k].icon, value: item.features[k] })) },
+      item: { id, displayName: item.displayName, features: FEATURE_KEYS.map((k) => ({ key: k, label: FEATURE_LABELS[k].label, icon: FEATURE_LABELS[k].icon, value: item.features[k] })),
+        size: `${[item.dimensionsM.width, item.dimensionsM.height, item.dimensionsM.depth].map((x) => Math.max(1, Math.round(x * 100))).join(' × ')} cm` },
       progress: this.progress(),
       instruction: 'Look closely, then decide: is this Food or Not Food?',
       loading: !this.assets.isLoaded(id),
     });
-    this.shownAt = performance.now();
+    this.shownAt = this.ui.research.activeTime(this.sessionId!,'TRAINING');this.shownTimestamp=new Date().toISOString();
+    this.ui.research.record(this.sessionId!,'training_item_presented',{itemId:id,at:this.shownTimestamp,metadata:{order:index},dedupeKey:'presentation:'+index+':'+this.shownTimestamp});
     void this.assets.createInstance(id).then((model) => {
       if (token !== this.renderToken) return;
       this.ui.setTrainingLoading(false, model ? undefined : 'The 3D model could not load — use the name and clues instead.');
       this.preview.setModel(model);
+      emitAudio({type:'training-item'});
     });
   }
 
@@ -103,8 +108,8 @@ export class TrainingController {
       const now = new Date();
       this.record = this.store.recordResponse(sessionId, {
         itemId: e.itemId, order: this.index, studentLabel: e.choice, featuresShown: { ...item.features },
-        shownAt: new Date(now.getTime() - (performance.now() - this.shownAt)).toISOString(), answeredAt: now.toISOString(),
-        responseSeconds: Math.round((performance.now() - this.shownAt) / 100) / 10,
+        shownAt:this.shownTimestamp, answeredAt:now.toISOString(), responseTimeBasis:'foreground-active',
+        responseSeconds: Math.max(0,this.ui.research.activeTime(sessionId,'TRAINING')-this.shownAt)/1000,
       });
       // echo the student's own choice (never whether it was "right")
       this.ui.acknowledgeTrainingChoice(`${item.displayName}: you taught Munch “${e.choice === 'food' ? 'Food' : 'Not Food'}”.`);

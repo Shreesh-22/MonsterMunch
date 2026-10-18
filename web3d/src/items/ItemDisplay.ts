@@ -10,9 +10,10 @@ import type { GripOptions } from '../player/HandAttachment';
 export const DISPLAY = {
   /** Main game: largest dimension maps to 0.75–1.25 m (Munch is ~2.2 m tall at 1.5×). Small things grow more than
    *  large ones, but the size order is kept (a candy still reads smaller than a burger). */
-  world: { base: 0.6, perMetre: 3.0, min: 0.75, max: 1.25 },
-  /** Floating presentation in the city. */
-  float: { height: 0.5, bob: 0.06, bobHz: 0.35, spinRadPerSec: 0.45 },
+  /** ×3 (October 2026, items were hard to see): largest dimension now 2.25–3.75 m, same size order as before. */
+  world: { base: 1.8, perMetre: 9.0, min: 2.25, max: 3.75 },
+  /** Floating presentation in the city (height/bob scaled with the larger items; never below the road). */
+  float: { height: 0.9, bob: 0.15, bobHz: 0.35, spinRadPerSec: 0.45 },
   /** Grip in Munch's robotic hand: held size is real size × factor, clamped (metres, world units). */
   grip: { factor: 1.7, min: 0.17, max: 0.3 },
 } as const;

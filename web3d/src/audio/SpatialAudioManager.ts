@@ -67,13 +67,13 @@ export class SpatialAudioManager {
   private listener:AudioPosition={x:0,y:0,z:0};
   private volume=0.56;
   private createdContexts=0;
-  unlock():void {
+  unlock(resume=true):void {
     try{
       if(!this.context){this.context=new AudioContext();this.createdContexts++;this.output=this.context.createGain();this.output.gain.value=this.volume;this.output.connect(this.context.destination);}
-      if(this.context.state==='suspended')void this.context.resume().catch(()=>{});
+      if(resume&&this.context.state==='suspended')void this.context.resume().catch(()=>{});
     }catch{/* visuals remain available without audio */}
   }
-  setVolume(value:number):void{this.volume=Math.max(0,Math.min(1,value));if(this.output&&this.context)ramp(this.output.gain,this.volume,this.context);}
+  setVolume(value:number):void{const next=Math.max(0,Math.min(1,value));if(next===this.volume)return;this.volume=next;if(this.output&&this.context)ramp(this.output.gain,this.volume,this.context);}
   register(id:string,getPosition:()=>AudioPosition,options:SpatialSourceOptions={}):SpatialSoundSource{
     const source=new SpatialSoundSource(id,this,getPosition,options);this.sources.add(source);source.update(this.listener);return source;
   }

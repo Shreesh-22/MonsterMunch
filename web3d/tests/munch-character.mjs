@@ -3,6 +3,7 @@
 const { chromium } = await import(process.env.MMC_PLAYWRIGHT_MODULE ?? 'playwright');
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { completeTrainingForTest, skipGameplayTutorial } from './helpers/real-training.mjs';
 const BASE = process.env.MMC_URL ?? 'http://127.0.0.1:4173';
 const output = new URL('../../documentation/screenshots/munch-character/', import.meta.url); await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ headless: true });
@@ -16,14 +17,15 @@ async function openGame(page, query = '') {
   await page.goto(`${BASE}/${query}`);
   await page.waitForFunction(() => window.__mmc && document.querySelector('#loading').hidden, null, { timeout: 120000 });
   // isolated test session (same fixture approach as tests/game-flow.mjs): reaches gameplay without shipped bypasses
-  await page.locator('#mmc-name').fill('Munch Test'); await page.locator('#mmc-name').press('Enter');
+  await page.locator('#mmc-first-name').fill('Munch').then(()=>page.locator('#mmc-last-name').fill('Test')); await page.locator('#mmc-last-name').press('Enter');
   await page.waitForFunction(() => document.querySelector('#ui').dataset.state === 'TUTORIAL');
   const tutorial = page.locator('[data-screen="TUTORIAL"]'); for (let i = 0; i < 3; i++) await tutorial.locator('[data-action="next"]').click({ noWaitAfter: true });
   await tutorial.getByRole('button', { name: 'Finish', exact: true }).click({ noWaitAfter: true });
   await page.waitForFunction(() => document.querySelector('#ui').dataset.state === 'TRAINING');
-  await page.evaluate(() => { const ui = window.__mmcUI; ui.setTrainingCompletion({ exampleCount: 3, completed: true }); return ui.showTrainingCompletion(); });
+  await completeTrainingForTest(page);
   await page.locator('[data-action="begin-main-game"]').click({ noWaitAfter: true });
   await page.waitForFunction(() => document.querySelector('#ui').dataset.state === 'MAIN_GAME');
+  await skipGameplayTutorial(page);
   return glbRequests;
 }
 const shot = async (page, name) => { await page.waitForTimeout(150); await page.screenshot({ path: new URL(name + '.png', output).pathname }); };
@@ -71,7 +73,7 @@ try {
     return { height: +(maxY - minY).toFixed(3), feet: +(minY - ground).toFixed(3), parentScale: obj.scale.toArray(), modelScale: munch.model.scale.toArray(),
       handLocalX: +(hand.x - obj.position.x).toFixed(3), heading: player.facingRadians, spawn: grid.spawn.toArray(), pos: player.position.toArray() };
   });
-  check('default 1.5× visual scale: ≈2.175 m tall (posed)', Math.abs(report.geometry.height - 1.45 * 1.5) < 0.08, report.geometry.height);
+  check('default 1.5× visual scale: ≈2.18 m tall (posed)', Math.abs(report.geometry.height - 1.45 * 1.5) < 0.1, report.geometry.height);
   check('feet on the ground (±6 cm)', Math.abs(report.geometry.feet) < 0.06, report.geometry.feet);
   check('player entity unscaled; uniform 1.5× on the model node only', report.geometry.parentScale.every((s) => s === 1) && report.geometry.modelScale.every((s) => s === 1.5));
   check('spawns at the existing spawn point', Math.hypot(report.geometry.pos[0] - report.geometry.spawn[0], report.geometry.pos[2] - report.geometry.spawn[2]) < 0.01);

@@ -2,20 +2,22 @@
 // Munch is turned to face the isometric camera for clarity; "close" shots narrow the view below the in-game zoom limit.
 const { chromium } = await import(process.env.MMC_PLAYWRIGHT_MODULE ?? 'playwright');
 import { mkdir } from 'node:fs/promises';
+import { completeTrainingForTest, skipGameplayTutorial } from './helpers/real-training.mjs';
 const BASE = process.env.MMC_URL ?? 'http://127.0.0.1:4173';
 const output = new URL('../../documentation/screenshots/munch-character/', import.meta.url); await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 } }); page.setDefaultTimeout(240000);
 await page.goto(`${BASE}/?devAnim=1`);
 await page.waitForFunction(() => window.__mmc && document.querySelector('#loading').hidden);
-await page.locator('#mmc-name').fill('Munch Screens'); await page.locator('#mmc-name').press('Enter');
+await page.locator('#mmc-first-name').fill('Munch').then(()=>page.locator('#mmc-last-name').fill('Screens')); await page.locator('#mmc-last-name').press('Enter');
 await page.waitForFunction(() => document.querySelector('#ui').dataset.state === 'TUTORIAL');
 const tutorial = page.locator('[data-screen="TUTORIAL"]'); for (let i = 0; i < 3; i++) await tutorial.locator('[data-action="next"]').click({ noWaitAfter: true });
 await tutorial.getByRole('button', { name: 'Finish', exact: true }).click({ noWaitAfter: true });
 await page.waitForFunction(() => document.querySelector('#ui').dataset.state === 'TRAINING');
-await page.evaluate(() => { const ui = window.__mmcUI; ui.setTrainingCompletion({ exampleCount: 3, completed: true }); return ui.showTrainingCompletion(); });
+await completeTrainingForTest(page);
 await page.locator('[data-action="begin-main-game"]').click({ noWaitAfter: true });
 await page.waitForFunction(() => document.querySelector('#ui').dataset.state === 'MAIN_GAME');
+await skipGameplayTutorial(page);
 const view = (w) => page.evaluate((w) => { const g = window.__mmc.game; g.viewWidth = w; g.onResize(); }, w);
 const face = () => page.evaluate(() => { window.__mmc.player.heading = Math.PI / 4; window.__mmc.munch.object.rotation.y = Math.PI / 4; });
 const shot = async (name) => { await page.waitForTimeout(200); await page.screenshot({ path: new URL(name + '.png', output).pathname }); };

@@ -5,6 +5,8 @@ import { PerfOverlay } from './PerfOverlay';
 import { CharacterOcclusion } from '../world/Occlusion';
 import { loadFullCity, optimizeCity, windUniforms, type LoadedCity, type OptimizeStats } from '../world/CityLoader';
 import { CollisionGrid } from '../world/Collision';
+import { createRouteOutline } from '../world/RouteVisuals';
+import { devFlag } from './devFlags';
 import { createOcean } from '../world/Ocean';
 import { PlaceholderCharacter, NO_ANIMATIONS, type CharacterAnimations, type CharacterView } from '../player/Character';
 import { MunchCharacter } from '../player/MunchCharacter';
@@ -40,10 +42,12 @@ export class Game {
   private ocean?: { mesh: THREE.Mesh; update: (t: number) => void };
   private perf: PerfOverlay;
   private input = new Input();
-  private viewWidth = 36; // metres visible horizontally (Q/E to zoom)
+  private viewWidth = 44; // metres visible horizontally (Q/E to zoom); wider than before to frame the larger Munch and items
   private camTarget = new THREE.Vector3();
   quality: QualitySettings;
   private debugGrid?: THREE.Object3D;
+  /** Soft outline along the designated routes (null when no route mask is loaded). */
+  routeOutline?: THREE.Mesh;
   private effects: Effect[] = [];
   private audioForward=new THREE.Vector3();
   private audioUp=new THREE.Vector3(0,1,0);
@@ -121,6 +125,10 @@ export class Game {
     onProgress(0.92, 'Loading collision map…');
     const base = ASSETS.manifest.slice(0, ASSETS.manifest.lastIndexOf('/') + 1);
     const grid = await CollisionGrid.load(base + city.manifest.collision);
+    // Designated routes (roads, sidewalks/paths, plazas, bridges, gameplay zones). If the mask cannot load the game
+    // keeps the original collision grid rather than failing.
+    try { grid.applyRouteMask(await CollisionGrid.loadRouteMask(base + 'mmc_city_route_mask.json')); }
+    catch (err) { console.warn('[routes] route mask unavailable; movement uses the collision grid only.', err); }
     this.city = city;
     this.grid = grid;
     this.scene.add(city.root);
@@ -151,6 +159,12 @@ export class Game {
     this.optimizeStats = optimizeCity(city, { bakeVegetation: !this.quality.vegetationSway, cell: 24 });
     this.debugGrid = grid.createDebugMesh();
     this.scene.add(this.debugGrid);
+    const outline = createRouteOutline(grid); if (outline) { this.routeOutline = outline; this.scene.add(outline); }
+    // developer-only route geometry view: dev build + ?devRoutes, toggled with R
+    if (import.meta.env.DEV && devFlag('devRoutes')) {
+      const dbg = grid.createRouteDebugMesh(); dbg.visible = true; this.scene.add(dbg);
+      window.addEventListener('keydown', (e) => { if (e.code === 'KeyV' && !e.repeat) dbg.visible = !dbg.visible; }, { signal: this.events.signal });
+    }
 
     this.camera.position.copy(grid.spawn).addScaledVector(ISO_OFFSET, 120);
     this.camera.lookAt(grid.spawn);

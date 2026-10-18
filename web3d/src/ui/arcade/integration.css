@@ -1,0 +1,348 @@
+/* Warm Arcade ↔ Monster Munch City integration: layer resets, minimap-aware HUD layout, game-specific bits.
+ * Colours only via tokens (warm-arcade.css / tokens.css). */
+
+/* Package screens own their full-screen layout: drop the old app-screen scrim/padding/animation on those layers. */
+#ui .mmc-app-screen--arcade { background: transparent; padding: 0; display: block; overflow: visible; animation: none; }
+#ui .mmc-app-screen--arcade > * { max-width: none; }
+
+/* ---------------- Training Lab ---------------- */
+#ui .mm-train { z-index: var(--mm-z-screen); }
+#ui .mm-train__slot .mmc-item-stage { position: absolute; inset: 0; }
+#ui .mm-train__slot .mmc-item-stage canvas { width: 100% !important; height: 100% !important; display: block; cursor: grab; touch-action: none; }
+#ui .mm-train__slot .mmc-item-loading { bottom: 56px; }
+#ui .mm-train__header { flex-wrap: wrap; row-gap: var(--mm-space-3); }
+#ui .mm-train__corner { display: flex; gap: var(--mm-space-2); flex-basis: 100%; justify-content: flex-end; }
+#ui .mm-train__corner .mmc-btn { min-height: 36px; }
+#ui .mm-train__question { box-shadow: var(--mm-shadow-panel), 0 6px 0 var(--mm-ink-950); }
+#ui .mm-clue__value { color: var(--mm-text); }
+#ui .mm-train__preview { box-shadow: 0 8px 0 var(--mm-ink-950), var(--mm-shadow-drop); }
+#ui .mm-train__item-tag { z-index: 2; }
+/* side column: soft peach card behind the question so surfaces are not all the same cream */
+#ui .mm-train__side { padding-top: var(--mm-space-2); }
+#ui .mm-train__question { background: linear-gradient(180deg, var(--mm-surface-raised), var(--mm-surface-peach)); }
+@media (max-width: 860px) {
+  #ui .mm-train__corner { flex-basis: auto; }
+  #ui .mm-train__corner .mmc-btn { min-height: 32px; padding: 0 10px; font-size: 13px; }
+}
+
+/* ---------------- Training Complete ---------------- */
+#ui .mm-complete { padding: var(--mm-space-8) var(--mm-space-10); border-radius: var(--mm-radius-xl); background: var(--mm-panel); border: 3px solid var(--mm-ink-950); box-shadow: var(--mm-shadow-panel), 0 8px 0 var(--mm-ink-950); max-width: min(620px, calc(100vw - 32px)); overflow: hidden; }
+#ui .mm-complete__badge { background: var(--mm-teal-500); }
+#ui .mm-complete__detail { margin: 0; font: 700 16px/1.3 var(--mm-font-body); color: var(--mm-text-muted); }
+#ui .mm-complete::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px;
+  background: linear-gradient(90deg, var(--mm-teal-500) 0 25%, var(--mm-lime-400) 25% 50%, var(--mm-sun-500) 50% 75%, var(--mm-pink-400) 75%); }
+@media (max-width: 560px) { #ui .mm-complete { padding: var(--mm-space-6) var(--mm-space-4); } #ui .mm-complete__title { font-size: 34px; } }
+
+/* ---------------- Gameplay HUD ---------------- */
+/* The game's minimap is TOP-LEFT (160 px at 18 px; 112 px on phones). Package layout adapted:
+ * score + correct/wrong → top-right, countdown → top-centre, Help/Pause/Settings → bottom-right. */
+#ui .mm-hud[data-minimap="top-left"] .mm-hud__left { top: var(--mm-space-4); left: auto; right: var(--mm-space-4); flex-direction: row-reverse; }
+#ui .mm-hud .mm-pill { background: rgba(255, 251, 242, 0.88); }
+#ui .mm-score { padding-right: 20px; }
+#ui .mm-score .mm-pill__value { color: var(--mm-text); }
+#ui .mm-score .mm-pill__label { color: var(--mm-sun-700); }
+#ui .mm-score::before { content: ''; position: absolute; inset: 3px; border-radius: inherit; border: 2px solid var(--mm-sun-500); pointer-events: none; opacity: .7; }
+#ui .mm-score__delta { left: auto; right: calc(100% + 6px); margin: 0; }
+#ui .mm-timer__note { position: absolute; left: 62px; top: 5px; font: 900 9px/1 var(--mm-font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--mm-text-muted); }
+#ui .mm-timer.is-paused .mm-timer__fill { opacity: .45; }
+/* gentle, not flashing: critical pulse is a slow scale only, and off with reduced motion */
+#ui .mm-timer.is-critical { animation-duration: 1.4s; }
+/* old HUD bits replaced by the package HUD */
+#ui .mmc-hud__tr { display: none; }
+#ui[data-state="MAIN_GAME"] .mmc-hud__tl .mmc-objective { display: none; }
+#ui .mm-hud__controls { bottom: var(--mm-space-4); }
+#ui .mm-verdict { top: 22%; }
+@media (max-width: 760px) {
+  #ui .mm-hud[data-minimap="top-left"] .mm-hud__left { flex-direction: column; align-items: flex-end; gap: var(--mm-space-2); }
+  #ui .mm-hud__center { top: auto; bottom: 150px; }
+  #ui .mm-pill { height: 44px; padding: 0 12px 0 6px; }
+  #ui .mm-pill__icon { width: 32px; height: 32px; font-size: 20px; }
+  #ui .mm-pill__value { font-size: 20px; }
+  #ui .mm-timer { height: 50px; }
+  #ui .mm-timer .mm-pill__icon { width: 36px; height: 36px; }
+  #ui .mm-timer .mm-pill__value { font-size: 24px; }
+  #ui .mm-timer__bar { left: 50px; }
+  #ui .mm-timer__note { left: 50px; }
+  #ui .mm-verdict { font-size: 22px; top: 30%; }
+  #ui .mm-verdict .mm-icon { font-size: 30px; }
+}
+
+/* ---------------- Tutorial cards: keep clear of the minimap (top-left), HUD (top-right) and encounter prompt (bottom) ---------------- */
+#ui .mm-tut { z-index: var(--mm-z-tutorial); }
+#ui .mm-tut__card[data-pos="bottom"] { bottom: 172px; }
+#ui .mm-tut__card[data-pos="top"] { top: 96px; }
+#ui .mm-tut__skip { left: auto; right: var(--mm-space-4); bottom: 84px; }
+@media (max-width: 760px) {
+  #ui .mm-tut__card[data-pos="top"] { top: calc(var(--mm-minimap-size) + 30px); }
+  #ui .mm-tut__card[data-pos="bottom"] { bottom: 210px; }
+  #ui .mm-tut__skip { bottom: 70px; }
+}
+
+/* ---------------- Results ---------------- */
+#ui .mm-results { padding-bottom: var(--mm-space-6); }
+#ui .mm-results__slot { display: grid; gap: var(--mm-space-4); }
+#ui .mm-results__note { margin: 0; color: var(--mm-teal-700); background: var(--mm-teal-100); border-color: var(--mm-teal-500); font-size: 14px; }
+#ui .mm-results__note .mm-icon { font-size: 16px; }
+#ui .mm-results__warning { margin: 0; color: var(--mm-coral-700); font-weight: 800; }
+#ui .mm-results__board .mm-lb { width: 100%; }
+#ui .mm-learn { background: linear-gradient(180deg, var(--mm-surface-raised), var(--mm-surface-mint)); }
+#ui .mm-ring::before { background: var(--mm-surface-raised); }
+#ui .mm-results__title { filter: drop-shadow(0 6px 0 rgba(var(--mm-shadow-rgb), .18)); }
+
+/* ---------------- Leaderboard ---------------- */
+#ui .mm-lb__note { margin: calc(var(--mm-space-3) * -1) 0 0; font: 700 13px/1.3 var(--mm-font-body); color: var(--mm-text-muted); }
+#ui .mm-lb__row.is-you .mm-lb__rank { box-shadow: 0 0 0 3px var(--mm-white); }
+#ui .mm-lb__cols, #ui .mm-lb__row { grid-template-columns: 56px minmax(0, 1fr) 96px 80px 72px; }
+@media (max-width: 560px) {
+  #ui .mm-lb__cols, #ui .mm-lb__row { grid-template-columns: 44px minmax(0,1fr) 72px 44px; }
+}
+/* the key-hint bar would sit under the encounter prompt: hide it while a prompt is open */
+#ui .mmc-hud:has(.mmc-encounter:not([hidden])) .mmc-hud__bl > .mmc-keyhint { visibility: hidden; }
+#ui .mm-hud.is-idle .mm-hud__left, #ui .mm-hud.is-idle .mm-hud__center { display: none; }
+/* phones: the minimap can be large (player setting), so keep the right-hand pills compact enough to stay clear of it */
+@media (max-width: 760px) {
+  #ui .mm-tally { gap: 2px; padding: 0 6px 0 4px; }
+  #ui .mm-tally__item { padding: 0 4px; height: 34px; gap: 4px; }
+  #ui .mm-tally__item .mm-icon { font-size: 20px; }
+  #ui .mm-tally__item .mm-pill__value { font-size: 19px; }
+  #ui .mm-score .mm-pill__label { display: none; }
+}
+/* The game's .mmc-hud re-enables pointer events on its direct children; the package's full-screen HUD and tutorial
+ * wrappers must stay click-through (only their pills, buttons and cards take clicks). */
+#ui .mmc-hud > .mm-hud, #ui .mmc-hud > .mm-tut { pointer-events: none; }
+#ui .mm-hud > .mm-hud__left, #ui .mm-hud > .mm-hud__center, #ui .mm-hud > .mm-hud__controls, #ui .mm-hud > .mm-verdict { pointer-events: auto; }
+#ui .mm-hud > .mm-verdict { pointer-events: none; }
+#ui .mm-tut > .mm-tut__card, #ui .mm-tut > .mm-tut__skip { pointer-events: auto; }
+
+/* ---------------- UX polish: Training Lab item name at the bottom of the viewer, clue teaching line, size ---------------- */
+#ui .mm-train__item-tag {
+  top: auto; bottom: 44px; max-width: calc(100% - 32px); overflow: hidden; text-overflow: ellipsis;
+  padding: 10px 24px; background: var(--mm-surface-raised); color: var(--mm-ink-950);
+  border: 3px solid var(--mm-ink-950); box-shadow: 0 5px 0 var(--mm-ink-950);
+  font: 700 26px/1 var(--mm-font-display); letter-spacing: .04em; text-transform: uppercase;
+}
+#ui .mm-train__item-tag:empty { display: none; }
+#ui .mm-train__hint { right: 0; left: 0; bottom: 14px; text-align: center; }
+#ui .mm-train__preview::before { bottom: 20%; }
+#ui .mm-train__why { margin: 6px 0 0; font: 700 15px/1.3 var(--mm-font-body); color: var(--mm-text-muted); }
+#ui .mm-train__size {
+  margin: var(--mm-space-2) 0 0; display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: var(--mm-space-2);
+  padding: 4px 12px 4px 4px; border-radius: var(--mm-radius-pill); border: 2px dashed var(--mm-line);
+}
+#ui .mm-train__size-icon { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-size: 18px; color: var(--mm-teal-700); background: var(--mm-teal-100); }
+#ui .mm-train__size-label { font: 800 12px/1 var(--mm-font-body); text-transform: uppercase; letter-spacing: .08em; color: var(--mm-text-muted); }
+#ui .mm-train__size-value { font: 700 16px/1 var(--mm-font-display); color: var(--mm-text); }
+#ui .mm-train__ask { margin: 0 0 calc(var(--mm-space-3) * -1); text-align: center; font: 700 20px/1 var(--mm-font-display); color: var(--mm-text); letter-spacing: .03em; text-transform: uppercase; }
+@media (max-width: 860px) {
+  #ui .mm-train__item-tag { bottom: 12px; font-size: 18px; padding: 6px 14px; }
+  #ui .mm-train__why { font-size: 13px; }
+  #ui .mm-train__ask { order: 4; margin: 0; font-size: 15px; }
+}
+
+/* ---------------- UX polish: THINK / READY tutorial cards = one compact card, bottom-left ----------------
+ * Clear of the minimap (top-left), timer (top-centre), points (top-right), KNN bubble and explanation (right),
+ * Munch and the item (centre) and the encounter prompt (bottom-centre). Only one card is ever shown. */
+#ui .mm-tut__card[data-step="think"], #ui .mm-tut__card[data-step="ready"] {
+  left: var(--mm-space-4); right: auto; bottom: var(--mm-space-4); top: auto; margin: 0;
+  width: auto; max-width: min(300px, calc(100vw - 32px)); padding: 8px 14px 8px 8px;
+  display: grid; grid-template-columns: 40px auto; column-gap: var(--mm-space-3); row-gap: 4px; align-items: center;
+}
+#ui .mm-tut__card[data-step="think"] .mm-tut__icon, #ui .mm-tut__card[data-step="ready"] .mm-tut__icon { width: 40px; height: 40px; font-size: 24px; border-radius: 13px; grid-row: span 2; }
+#ui .mm-tut__card[data-step="think"] .mm-tut__title, #ui .mm-tut__card[data-step="ready"] .mm-tut__title { font-size: 19px; white-space: nowrap; }
+#ui .mm-tut__card[data-step="think"] .mm-tut__sub, #ui .mm-tut__card[data-step="ready"] .mm-tut__sub { font-size: 13px; }
+#ui .mm-tut__card[data-step="think"] .mm-tut__dots, #ui .mm-tut__card[data-step="ready"] .mm-tut__dots { margin: 0; grid-column: 2; }
+/* the tutorial teaches the keys itself: hide the bottom-left key-hint bar while it runs */
+#ui .mmc-hud:has(.mmc-gameplay-tutorial) .mmc-hud__bl > .mmc-keyhint { visibility: hidden; }
+/* narrower screens: the centred encounter prompt reaches the left edge zone, so sit just above it */
+@media (max-width: 1100px) {
+  #ui .mm-tut__card[data-step="think"], #ui .mm-tut__card[data-step="ready"] { bottom: calc(var(--mmc-prompt-h, 180px) + 28px); }
+}
+/* phones: the prompt sits higher (bottom 150px) and the KNN bubble fills the top, so use the bottom-left corner
+ * beside the Help/Pause/Settings buttons */
+@media (max-width: 640px) {
+  #ui .mm-tut__card[data-step="think"], #ui .mm-tut__card[data-step="ready"] { left: 10px; bottom: 12px; max-width: calc(100vw - 196px); padding: 6px 10px 6px 6px; grid-template-columns: 32px auto; column-gap: 8px; }
+  #ui .mm-tut__card[data-step="think"] .mm-tut__icon, #ui .mm-tut__card[data-step="ready"] .mm-tut__icon { width: 32px; height: 32px; font-size: 19px; border-radius: 10px; }
+  #ui .mm-tut__card[data-step="think"] .mm-tut__title, #ui .mm-tut__card[data-step="ready"] .mm-tut__title { font-size: 15px; white-space: normal; }
+  #ui .mm-tut__card[data-step="think"] .mm-tut__sub, #ui .mm-tut__card[data-step="ready"] .mm-tut__sub { font-size: 12px; }
+}
+/* phones: the countdown sits bottom-right above Help/Pause/Settings, so it never covers the centred encounter
+ * prompt (bottom 150 px) or the KNN bubble; during the (untimed) tutorial it is hidden. */
+@media (max-width: 640px) {
+  #ui .mm-hud__center { top: auto; bottom: 74px; left: auto; right: 12px; transform: none; }
+  #ui .mmc-hud:has(.mmc-gameplay-tutorial) .mm-hud__center { display: none; }
+}
+
+/* ---------------- UX phase 2: THINK / READY card in the lower centre-left, more prominent ----------------
+ * Anchored to the centre line, not a fixed corner: its right edge sits left of the centred encounter prompt
+ * (≈420 px wide) and Munch (screen centre), its bottom just above the prompt's top band and the bottom
+ * controls. The KNN bubble/explanation live on the right; the minimap top-left. Still only one card at a time. */
+#ui .mm-tut__card[data-step="think"], #ui .mm-tut__card[data-step="ready"] {
+  left: auto; right: calc(50% + 236px); bottom: clamp(120px, 24vh, 260px);
+  max-width: min(360px, calc(50vw - 252px)); padding: 12px 18px 12px 12px;
+  grid-template-columns: 56px auto; column-gap: 14px;
+  background: var(--mm-surface, #fffbf2); border: 4px solid var(--mm-outline, #3b2a18);
+  box-shadow: 0 7px 0 var(--mm-outline, #3b2a18), 0 14px 28px rgba(59, 42, 24, .22);
+  animation: mmc-tut-pop .55s cubic-bezier(.34, 1.56, .64, 1) both, mmc-tut-bob 2.6s ease-in-out .6s 2;
+}
+#ui .mm-tut__card[data-step="think"] .mm-tut__icon, #ui .mm-tut__card[data-step="ready"] .mm-tut__icon { width: 56px; height: 56px; font-size: 32px; border-radius: 17px; border: 3px solid var(--mm-outline, #3b2a18); }
+#ui .mm-tut__card[data-step="think"] .mm-tut__title, #ui .mm-tut__card[data-step="ready"] .mm-tut__title { font-size: 24px; }
+#ui .mm-tut__card[data-step="think"] .mm-tut__sub, #ui .mm-tut__card[data-step="ready"] .mm-tut__sub { font-size: 15px; color: var(--mm-text, #3d2b1f); }
+#ui .mm-tut__card[data-step="think"] .mm-tut__dot, #ui .mm-tut__card[data-step="ready"] .mm-tut__dot { width: 10px; height: 10px; border: 1.5px solid var(--mm-outline, #3b2a18); background: var(--mm-surface-sunken, #f6e6c8); }
+#ui .mm-tut__card[data-step="think"] .mm-tut__dot.is-on, #ui .mm-tut__card[data-step="ready"] .mm-tut__dot.is-on { background: var(--mm-sun-500, #ffc23d); }
+@keyframes mmc-tut-pop { 0% { opacity: 0; transform: translateY(16px) scale(.86); } 70% { opacity: 1; transform: translateY(-3px) scale(1.03); } 100% { transform: none; } }
+@keyframes mmc-tut-bob { 0%, 100% { transform: none; } 50% { transform: translateY(-4px) scale(1.015); } }
+@media (prefers-reduced-motion: reduce) { #ui .mm-tut__card[data-step="think"], #ui .mm-tut__card[data-step="ready"] { animation: none; } }
+[data-mmc-reduce-motion="true"] #ui .mm-tut__card[data-step="think"], [data-mmc-reduce-motion="true"] #ui .mm-tut__card[data-step="ready"] { animation: none; }
+/* below 1100 px the half-width beside the prompt is too narrow: sit on the left just above the prompt band */
+@media (max-width: 1100px) {
+  #ui .mm-tut__card[data-step="think"], #ui .mm-tut__card[data-step="ready"] { left: var(--mm-space-4); right: auto; bottom: calc(var(--mmc-prompt-h, 180px) + 28px); max-width: min(340px, calc(100vw - 32px)); }
+}
+@media (max-width: 640px) {
+  #ui .mm-tut__card[data-step="think"], #ui .mm-tut__card[data-step="ready"] { left: 10px; bottom: 12px; max-width: calc(100vw - 196px); padding: 6px 10px 6px 6px; grid-template-columns: 34px auto; column-gap: 8px; border-width: 3px; box-shadow: 0 4px 0 var(--mm-outline, #3b2a18); }
+  #ui .mm-tut__card[data-step="think"] .mm-tut__icon, #ui .mm-tut__card[data-step="ready"] .mm-tut__icon { width: 34px; height: 34px; font-size: 20px; border-radius: 11px; border-width: 2px; }
+  #ui .mm-tut__card[data-step="think"] .mm-tut__title, #ui .mm-tut__card[data-step="ready"] .mm-tut__title { font-size: 16px; }
+  #ui .mm-tut__card[data-step="think"] .mm-tut__sub, #ui .mm-tut__card[data-step="ready"] .mm-tut__sub { font-size: 12px; }
+}
+
+/* ---------------- UX phase 2: compact Results dashboard (fits one laptop screen) ----------------
+ * One centred column (≤ 680 px): title → points pill → one row of Correct / Wrong / Items → Learning Summary →
+ * leaderboard (top 3, "View more") → Play Again / Main Menu. ≥ 1280×800 needs no page scroll; smaller screens
+ * scroll inside the screen, and the leaderboard list scrolls inside itself. */
+#ui [data-screen="RESULTS"] .mm-screen { align-items: safe center; padding: clamp(10px, 2.2vh, 24px) 16px; overflow-y: auto; }
+#ui [data-screen="RESULTS"] .mm-results { width: min(680px, 100%); gap: clamp(6px, 1.3vh, 12px); margin: 0 auto; padding-bottom: 8px; }
+#ui [data-screen="RESULTS"] .mm-results__title { font-size: clamp(32px, 5.2vh, 52px); line-height: 1; margin: 0; }
+#ui [data-screen="RESULTS"] .mm-results__score { display: flex; align-items: baseline; gap: 12px; padding: 6px 30px 8px; border-width: 3px; box-shadow: 0 5px 0 var(--mm-sun-700), 0 5px 0 3px var(--mm-ink-950), 0 14px 30px rgba(var(--mm-shadow-rgb), .25); }
+#ui [data-screen="RESULTS"] .mm-results__points { font-size: clamp(38px, 6.4vh, 60px); }
+#ui [data-screen="RESULTS"] .mm-results__points-label { font-size: 15px; }
+#ui [data-screen="RESULTS"] .mm-results__stats { gap: 10px; }
+#ui [data-screen="RESULTS"] .mm-stat { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 10px; border-width: 2.5px; box-shadow: 0 4px 0 var(--mm-ink-950); }
+#ui [data-screen="RESULTS"] .mm-stat__icon { width: 30px; height: 30px; font-size: 19px; border-width: 2px; }
+#ui [data-screen="RESULTS"] .mm-stat__value { font-size: 28px; }
+#ui [data-screen="RESULTS"] .mm-stat__label { font-size: 11.5px; letter-spacing: .1em; }
+#ui [data-screen="RESULTS"] .mm-results__slot { gap: clamp(6px, 1.3vh, 12px); }
+#ui [data-screen="RESULTS"] .mm-learn { padding: 10px 16px; gap: 8px; }
+#ui [data-screen="RESULTS"] .mm-learn__top { gap: 12px; }
+#ui [data-screen="RESULTS"] .mm-ring { width: 52px; height: 52px; }
+#ui [data-screen="RESULTS"] .mm-ring::before { inset: 6px; }
+#ui [data-screen="RESULTS"] .mm-ring__label { font-size: 14px; }
+#ui [data-screen="RESULTS"] .mm-learn__headline { font-size: clamp(18px, 2.6vh, 24px); }
+#ui [data-screen="RESULTS"] .mm-learn__tricky { padding: 6px 10px; gap: 10px; }
+#ui [data-screen="RESULTS"] .mm-learn__tricky-icon { width: 34px; height: 34px; font-size: 20px; border-radius: 11px; }
+#ui [data-screen="RESULTS"] .mm-learn__tricky-name { font-size: 17px; margin-top: 2px; }
+#ui [data-screen="RESULTS"] .mm-learn__tricky-why { font-size: 13.5px; }
+#ui [data-screen="RESULTS"] .mm-learn__more { padding-top: 4px; }
+#ui [data-screen="RESULTS"] .mm-results__board .mm-lb { width: 100%; padding: 10px 16px; gap: 6px; }
+#ui [data-screen="RESULTS"] .mm-lb__title { font-size: clamp(18px, 2.6vh, 24px); }
+#ui [data-screen="RESULTS"] .mm-lb__note { margin: -2px 0 0; font-size: 12px; text-align: left; }
+#ui [data-screen="RESULTS"] .mm-lb__list { gap: 5px; }
+#ui [data-screen="RESULTS"] .mm-lb__row { padding: 5px 12px; }
+#ui [data-screen="RESULTS"] .mm-lb__rank { width: 30px; height: 30px; font-size: 15px; }
+#ui [data-screen="RESULTS"] .mm-lb__name { font-size: 17px; }
+#ui [data-screen="RESULTS"] .mm-lb__score { font-size: 19px; }
+#ui [data-screen="RESULTS"] .mm-lb__cols { padding: 0 12px; font-size: 10px; margin-bottom: -2px; }
+#ui [data-screen="RESULTS"] .mm-lb.is-collapsed .mm-lb__row:not(.is-you):nth-child(n+4) { display: none; }
+#ui [data-screen="RESULTS"] .mm-lb:not(.is-collapsed) .mm-lb__list { max-height: 200px; overflow-y: auto; padding-right: 4px; }
+#ui .mm-lb__more { justify-self: center; min-height: 32px; padding: 4px 14px; font-size: 13px; }
+#ui .mm-lb__more[hidden] { display: none; }
+#ui [data-screen="RESULTS"] .mm-results__actions { gap: 12px; margin-top: 2px; }
+#ui [data-screen="RESULTS"] .mm-results__actions .mm-btn--lg { min-height: 50px; padding: 0 26px; font-size: 18px; }
+#ui [data-screen="RESULTS"] .mm-results__note { padding: 2px 10px; font-size: 13px; }
+@media (max-width: 640px) {
+  #ui [data-screen="RESULTS"] .mm-results__stats { gap: 6px; }
+  #ui [data-screen="RESULTS"] .mm-stat { flex-direction: column; gap: 2px; padding: 5px 4px; }
+  #ui [data-screen="RESULTS"] .mm-stat__icon { display: none; }
+  #ui [data-screen="RESULTS"] .mm-stat__value { font-size: 24px; }
+  #ui [data-screen="RESULTS"] .mm-lb:not(.is-collapsed) .mm-lb__list { max-height: 160px; }
+  #ui [data-screen="RESULTS"] .mm-results__actions .mm-btn--lg { flex: 1 1 140px; padding: 0 12px; }
+}
+/* the card itself says what is happening; the trailing "thinking" dots spilled past its edge */
+#ui .mm-tut__card[data-step="think"] .mm-tut__thinking { display: none; }
+/* phase 2: room for the compact column headers while staying within 1280×800 */
+#ui [data-screen="RESULTS"] .mm-results, #ui [data-screen="RESULTS"] .mm-results__slot { gap: clamp(5px, 1vh, 10px); }
+#ui [data-screen="RESULTS"] .mm-lb__row { padding: 3px 12px; }
+#ui [data-screen="RESULTS"] .mm-lb__rank { width: 28px; height: 28px; }
+#ui [data-screen="RESULTS"] .mm-results__board .mm-lb { padding: 8px 16px; gap: 5px; }
+#ui [data-screen="RESULTS"] .mm-learn { padding: 8px 16px; }
+
+/* ================= UX phase 3 ================= */
+/* ---- interactive keyboard guide (src/ui/KeyboardGuide.ts): along the lower edge, centred ---- */
+#ui .mmc-kg { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 3; display: flex; align-items: flex-end; gap: 14px; padding: 7px 14px 6px; border-radius: 18px;
+  background: color-mix(in srgb, var(--mm-surface, #fffbf2) 92%, transparent); border: 2.5px solid var(--mm-outline, #3b2a18); box-shadow: 0 4px 0 var(--mm-outline, #3b2a18); pointer-events: auto; }
+#ui .mmc-kg[hidden] { display: none; }
+#ui .mmc-kg__group { display: grid; grid-auto-flow: column; align-items: end; justify-items: center; gap: 3px; position: relative; padding-bottom: 15px; }
+#ui .mmc-kg__group[hidden] { display: none; }
+#ui .mmc-kg__label { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); white-space: nowrap; font: 900 10px/1 var(--mm-font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--mm-text-muted, #6e5a48); }
+#ui .mmc-kg__pad { display: grid; grid-template-columns: repeat(3, 24px); grid-template-rows: 22px 22px; gap: 2px; }
+#ui .mmc-kg__pad .mmc-kg__key--w { grid-column: 2; }
+#ui .mmc-kg__pad .mmc-kg__key:not(.mmc-kg__key--w) { grid-row: 2; }
+#ui .mmc-kg__or { align-self: center; font: 800 10px/1 var(--mm-font-body); color: var(--mm-text-muted, #6e5a48); padding: 0 2px; }
+#ui .mmc-kg__key { display: grid; place-items: center; min-width: 24px; height: 22px; padding: 0 5px; border-radius: 6px; font: 800 11px/1 var(--mm-font-body); color: var(--mm-text, #3d2b1f);
+  background: linear-gradient(#fff, #f6e6c8); border: 1.5px solid var(--mm-outline, #3b2a18); box-shadow: 0 3px 0 var(--mm-outline, #3b2a18); transform: translateY(0); transition: transform .06s, box-shadow .06s, background .06s; }
+#ui .mmc-kg__key--wide { min-width: 52px; }
+#ui .mmc-kg__key--space { min-width: 96px; }
+#ui .mmc-kg__key.is-pressed { transform: translateY(2px); box-shadow: 0 1px 0 var(--mm-outline, #3b2a18); background: linear-gradient(#ffe39a, #ffc23d); }
+#ui .mmc-kg__group--space[data-state="ready"] .mmc-kg__key--space { background: linear-gradient(#e0fbf6, #9fe6dc); }
+#ui .mmc-kg__group--space[data-state="ready"] .mmc-kg__label { color: #11706a; }
+#ui .mmc-kg__group--space[data-state="locked"] .mmc-kg__label { color: #c86a00; }
+#ui .mmc-kg__group--space[data-state="none"] { opacity: .55; }
+#ui .mmc-kg__group--space .mmc-kg__key.is-pressed { background: linear-gradient(#ffe39a, #ffc23d); }
+#ui .mmc-kg__touch { display: none; margin: 0; font: 800 12px/1.3 var(--mm-font-body); color: var(--mm-text, #3d2b1f); max-width: 300px; text-align: center; }
+[data-mmc-reduce-motion="true"] #ui .mmc-kg__key { transition: none; }
+/* smaller laptops / tablets: drop the duplicate arrow pad and zoom, keep everything readable */
+@media (max-width: 1100px) { #ui .mmc-kg { gap: 10px; padding: 6px 10px 5px; } #ui .mmc-kg__or, #ui .mmc-kg__group--move .mmc-kg__pad + .mmc-kg__or + .mmc-kg__pad { display: none; } }
+@media (max-width: 900px) { #ui .mmc-kg__group:nth-child(5) { display: none; } #ui .mmc-kg__key--space { min-width: 70px; } }
+/* touch-only devices: no keyboard to show — say so honestly */
+@media (hover: none) and (pointer: coarse) { #ui .mmc-kg__group { display: none !important; } #ui .mmc-kg__touch { display: block; } #ui .mmc-kg { box-shadow: none; } }
+/* phones: no room for a keyboard row (the HUD controls and prompt own the bottom) */
+@media (max-width: 640px) and (hover: hover) { #ui .mmc-kg { display: none; } }
+@media (max-width: 640px) and (hover: none) { #ui .mmc-kg { bottom: auto; top: calc(var(--mm-minimap-size, 160px) + 20px); left: 10px; transform: none; max-width: 46vw; } #ui .mmc-kg__touch { font-size: 11px; text-align: left; } }
+
+/* the ordinary item prompt sits just above the keyboard guide */
+@media (min-width: 641px) { #ui .mmc-encounter { bottom: 86px; } }
+
+/* ---- tutorial column on the left: card (middle-left) above the practice panel, both aligned ---- */
+@media (min-width: 641px) {
+  #ui .mmc-encounter.mmc-encounter--practice { left: 16px; right: auto; transform: none; bottom: 86px; width: min(360px, 34vw); min-width: 0; max-width: none; }
+  #ui .mm-tut__card[data-step="think"], #ui .mm-tut__card[data-step="clues"], #ui .mm-tut__card[data-step="ready"] {
+    left: 16px; right: auto; top: auto; width: min(360px, 34vw); max-width: none; box-sizing: border-box;
+    bottom: calc(86px + var(--mmc-prompt-h, 170px) + 18px);
+  }
+}
+#ui .mm-tut__card[data-step="clues"] { margin: 0; padding: 12px 18px 12px 12px; display: grid; grid-template-columns: 56px auto; column-gap: 14px; row-gap: 4px; align-items: center;
+  background: var(--mm-surface, #fffbf2); border: 4px solid var(--mm-outline, #3b2a18); box-shadow: 0 7px 0 var(--mm-outline, #3b2a18), 0 14px 28px rgba(59, 42, 24, .22); animation: mmc-tut-pop .55s cubic-bezier(.34, 1.56, .64, 1) both; }
+#ui .mm-tut__card[data-step="clues"] .mm-tut__icon { width: 56px; height: 56px; font-size: 32px; border-radius: 17px; border: 3px solid var(--mm-outline, #3b2a18); grid-row: span 2; background: #dcf5f2; }
+#ui .mm-tut__card[data-step="clues"] .mm-tut__title { font-size: 24px; white-space: nowrap; }
+#ui .mm-tut__card[data-step="clues"] .mm-tut__sub { font-size: 15px; color: var(--mm-text, #3d2b1f); }
+#ui .mm-tut__card[data-step="clues"] .mm-tut__keys { display: none; }
+#ui .mm-tut__card[data-step="clues"] .mm-tut__dots { margin: 0; grid-column: 2; }
+#ui .mm-tut__card[data-step="clues"] .mm-tut__dot { width: 10px; height: 10px; border: 1.5px solid var(--mm-outline, #3b2a18); background: var(--mm-surface-sunken, #f6e6c8); }
+#ui .mm-tut__card[data-step="clues"] .mm-tut__dot.is-on { background: var(--mm-sun-500, #ffc23d); }
+@media (prefers-reduced-motion: reduce) { #ui .mm-tut__card[data-step="clues"] { animation: none; } }
+[data-mmc-reduce-motion="true"] #ui .mm-tut__card[data-step="clues"] { animation: none; }
+@media (max-width: 640px) {
+  #ui .mm-tut__card[data-step="clues"] { left: 10px; bottom: 12px; max-width: calc(100vw - 196px); padding: 6px 10px 6px 6px; grid-template-columns: 34px auto; column-gap: 8px; border-width: 3px; box-shadow: 0 4px 0 var(--mm-outline, #3b2a18); }
+  #ui .mm-tut__card[data-step="clues"] .mm-tut__icon { width: 34px; height: 34px; font-size: 20px; border-radius: 11px; border-width: 2px; }
+  #ui .mm-tut__card[data-step="clues"] .mm-tut__title { font-size: 16px; white-space: normal; } #ui .mm-tut__card[data-step="clues"] .mm-tut__sub { font-size: 12px; }
+}
+/* ---- Results (phase 3): TIME'S UP! is the divider between the round's numbers and the leaderboard ---- */
+#ui [data-screen="RESULTS"] .mm-results__divider { display: flex; align-items: center; gap: 14px; width: 100%; justify-content: center; font-size: clamp(26px, 4.2vh, 40px); margin: 2px 0 0; }
+#ui [data-screen="RESULTS"] .mm-results__divider::before, #ui [data-screen="RESULTS"] .mm-results__divider::after { content: ''; flex: 1 1 40px; height: 3px; border-radius: 3px; background: var(--mm-outline, #3b2a18); opacity: .25; }
+#ui [data-screen="RESULTS"] .mm-results__slot > .mm-results__divider { animation: none; }
+/* phase 3: the shared entrance animation centres with translate(-50%); the left-anchored practice panel needs its own */
+@media (min-width: 641px) { #ui .mmc-encounter.mmc-encounter--practice { animation-name: mmc-encounter-in-left; } }
+@keyframes mmc-encounter-in-left { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* phones: the practice panel (it carries Replay + Start) sits lower so it never covers Munch or the item at screen centre */
+@media (max-width: 640px) { #ui .mmc-encounter.mmc-encounter--practice { bottom: 122px; padding: 8px 12px 10px; gap: 4px; } }
+/* smaller laptops / tablets (641–1180 px): the right-hand explanation panel is wide enough to reach the centred item
+   prompt, so the prompt joins the left-hand column (like the practice panel) and never sits under it */
+@media (min-width: 641px) and (max-width: 1180px) {
+  #ui .mmc-encounter { left: 16px; right: auto; transform: none; width: min(360px, 34vw); min-width: 0; max-width: none; animation-name: mmc-encounter-in-left; }
+}
+/* phones, while the explanation is open: the prompt shrinks to its buttons (phase 2). Phase 3's two wider buttons
+   ("Replay R", "See the clues Space") wrapped onto two rows and pushed the prompt down into the countdown; keep them
+   on one row so the prompt stays a single short strip above the timer */
+@media (max-width: 640px) {
+  #ui:has(.mmc-knn-panel:not([hidden])) .mmc-encounter { bottom: 132px; width: auto; min-width: 0; max-width: calc(100vw - 24px); }
+  #ui:has(.mmc-knn-panel:not([hidden])) .mmc-encounter .mmc-encounter__actions { flex-wrap: nowrap; gap: 6px; }
+  #ui:has(.mmc-knn-panel:not([hidden])) .mmc-encounter .mmc-encounter__actions .mmc-btn { white-space: nowrap; padding-inline: 10px; }
+}

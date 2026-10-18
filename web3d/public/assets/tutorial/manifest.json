@@ -1,0 +1,9 @@
+{
+  "_comment": "Final tutorial animations go in this folder. For each slot, add the file names you have (relative to this folder) and remove nothing else. Empty slots use the built-in temporary illustration. See README.md.",
+  "slots": {
+    "walk": {},
+    "find": {},
+    "teach": {},
+    "think": {}
+  }
+}

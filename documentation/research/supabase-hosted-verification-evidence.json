@@ -1,0 +1,2439 @@
+{
+  "inspection": "Post-failure read-only hosted catalog verification",
+  "results": [
+    [
+      {
+        "nspname": "mmc_identity"
+      },
+      {
+        "nspname": "mmc_research"
+      }
+    ],
+    [
+      {
+        "schema_name": "mmc_identity",
+        "table_name": "session_identity",
+        "table_exists": true,
+        "rls_enabled": true,
+        "rls_forced": true
+      },
+      {
+        "schema_name": "mmc_research",
+        "table_name": "activity_events",
+        "table_exists": true,
+        "rls_enabled": true,
+        "rls_forced": true
+      },
+      {
+        "schema_name": "mmc_research",
+        "table_name": "encounters",
+        "table_exists": true,
+        "rls_enabled": true,
+        "rls_forced": true
+      },
+      {
+        "schema_name": "mmc_research",
+        "table_name": "feedback_records",
+        "table_exists": true,
+        "rls_enabled": true,
+        "rls_forced": true
+      },
+      {
+        "schema_name": "mmc_research",
+        "table_name": "knn_models",
+        "table_exists": true,
+        "rls_enabled": true,
+        "rls_forced": true
+      },
+      {
+        "schema_name": "mmc_research",
+        "table_name": "prediction_explanations",
+        "table_exists": true,
+        "rls_enabled": true,
+        "rls_forced": true
+      },
+      {
+        "schema_name": "mmc_research",
+        "table_name": "prediction_neighbors",
+        "table_exists": true,
+        "rls_enabled": true,
+        "rls_forced": true
+      },
+      {
+        "schema_name": "mmc_research",
+        "table_name": "research_sessions",
+        "table_exists": true,
+        "rls_enabled": true,
+        "rls_forced": true
+      },
+      {
+        "schema_name": "mmc_research",
+        "table_name": "retraining_events",
+        "table_exists": true,
+        "rls_enabled": true,
+        "rls_forced": true
+      },
+      {
+        "schema_name": "mmc_research",
+        "table_name": "session_results",
+        "table_exists": true,
+        "rls_enabled": true,
+        "rls_forced": true
+      },
+      {
+        "schema_name": "mmc_research",
+        "table_name": "training_plans",
+        "table_exists": true,
+        "rls_enabled": true,
+        "rls_forced": true
+      },
+      {
+        "schema_name": "mmc_research",
+        "table_name": "training_responses",
+        "table_exists": true,
+        "rls_enabled": true,
+        "rls_forced": true
+      }
+    ],
+    [
+      {
+        "schema": "mmc_identity",
+        "table_name": "session_identity",
+        "conname": "session_identity_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK (((nickname_status = 'recorded'::text) = (nickname IS NOT NULL)))"
+      },
+      {
+        "schema": "mmc_identity",
+        "table_name": "session_identity",
+        "conname": "session_identity_nickname_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((length(nickname) <= 32))"
+      },
+      {
+        "schema": "mmc_identity",
+        "table_name": "session_identity",
+        "conname": "session_identity_nickname_status_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((nickname_status = ANY (ARRAY['recorded'::text, 'not_collected'::text, 'not_applicable'::text])))"
+      },
+      {
+        "schema": "mmc_identity",
+        "table_name": "session_identity",
+        "conname": "session_identity_pkey",
+        "contype": "p",
+        "convalidated": true,
+        "definition": "PRIMARY KEY (session_id)"
+      },
+      {
+        "schema": "mmc_identity",
+        "table_name": "session_identity",
+        "conname": "session_identity_session_id_fkey",
+        "contype": "f",
+        "convalidated": true,
+        "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "activity_events",
+        "conname": "activity_events_event_type_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((event_type = ANY (ARRAY['session_started'::text, 'session_resumed'::text, 'session_paused'::text, 'session_completed'::text, 'screen_entered'::text, 'screen_exited'::text, 'ui_action'::text, 'training_started'::text, 'training_item_presented'::text, 'training_label_submitted'::text, 'training_completed'::text, 'gameplay_started'::text, 'item_encountered'::text, 'item_inspected'::text, 'prediction_generated'::text, 'monster_action_completed'::text, 'results_viewed'::text, 'session_exported'::text, 'feedback_submitted'::text, 'label_corrected'::text, 'training_example_added'::text, 'training_example_removed'::text, 'feature_selection_changed'::text, 'retraining_started'::text, 'retraining_completed'::text])))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "activity_events",
+        "conname": "activity_events_field_status_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((jsonb_typeof(field_status) = 'object'::text))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "activity_events",
+        "conname": "activity_events_id_session_id_key",
+        "contype": "u",
+        "convalidated": true,
+        "definition": "UNIQUE (id, session_id)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "activity_events",
+        "conname": "activity_events_metadata_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((jsonb_typeof(metadata) = 'object'::text))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "activity_events",
+        "conname": "activity_events_pkey",
+        "contype": "p",
+        "convalidated": true,
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "activity_events",
+        "conname": "activity_events_session_id_dedupe_key_key",
+        "contype": "u",
+        "convalidated": true,
+        "definition": "UNIQUE (session_id, dedupe_key)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "activity_events",
+        "conname": "activity_events_session_id_fkey",
+        "contype": "f",
+        "convalidated": true,
+        "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "conname": "encounters_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK (((student_prediction_status = 'recorded'::text) = (student_prediction IS NOT NULL)))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "conname": "encounters_completion_status_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((completion_status = ANY (ARRAY['spawned'::text, 'noticed'::text, 'inspected'::text, 'decision_completed'::text, 'completed'::text, 'cancelled'::text])))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "conname": "encounters_field_status_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((jsonb_typeof(field_status) = 'object'::text))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "conname": "encounters_ground_truth_label_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((ground_truth_label = ANY (ARRAY['food'::text, 'not_food'::text])))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "conname": "encounters_id_session_id_key",
+        "contype": "u",
+        "convalidated": true,
+        "definition": "UNIQUE (id, session_id)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "conname": "encounters_monster_action_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((monster_action = ANY (ARRAY['eat'::text, 'leave'::text])))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "conname": "encounters_munch_prediction_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((munch_prediction = ANY (ARRAY['food'::text, 'non-food'::text])))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "conname": "encounters_pkey",
+        "contype": "p",
+        "convalidated": true,
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "conname": "encounters_prediction_association_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((prediction_association = ANY (ARRAY['explicit-id'::text, 'legacy-item-time'::text, 'not_collected'::text])))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "conname": "encounters_session_id_fkey",
+        "contype": "f",
+        "convalidated": true,
+        "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "conname": "encounters_session_id_item_id_slot_encountered_at_key",
+        "contype": "u",
+        "convalidated": true,
+        "definition": "UNIQUE (session_id, item_id, slot, encountered_at)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "conname": "encounters_slot_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((slot >= 0))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "conname": "encounters_student_prediction_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((student_prediction = ANY (ARRAY['food'::text, 'non-food'::text])))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "conname": "encounters_student_prediction_status_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((student_prediction_status = ANY (ARRAY['recorded'::text, 'not_collected'::text, 'not_applicable'::text])))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "feedback_records",
+        "conname": "feedback_records_corrected_label_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((corrected_label = ANY (ARRAY['food'::text, 'non-food'::text])))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "feedback_records",
+        "conname": "feedback_records_feedback_kind_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((feedback_kind = ANY (ARRAY['feedback_submitted'::text, 'label_corrected'::text, 'training_example_added'::text, 'training_example_removed'::text, 'feature_selection_changed'::text])))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "feedback_records",
+        "conname": "feedback_records_field_status_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((jsonb_typeof(field_status) = 'object'::text))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "feedback_records",
+        "conname": "feedback_records_id_session_id_key",
+        "contype": "u",
+        "convalidated": true,
+        "definition": "UNIQUE (id, session_id)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "feedback_records",
+        "conname": "feedback_records_pkey",
+        "contype": "p",
+        "convalidated": true,
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "feedback_records",
+        "conname": "feedback_records_rating_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((rating = ANY (ARRAY['up'::text, 'down'::text])))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "feedback_records",
+        "conname": "feedback_records_results_after_id_session_id_fkey",
+        "contype": "f",
+        "convalidated": true,
+        "definition": "FOREIGN KEY (results_after_id, session_id) REFERENCES mmc_research.session_results(id, session_id) ON DELETE RESTRICT"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "feedback_records",
+        "conname": "feedback_records_results_before_id_session_id_fkey",
+        "contype": "f",
+        "convalidated": true,
+        "definition": "FOREIGN KEY (results_before_id, session_id) REFERENCES mmc_research.session_results(id, session_id) ON DELETE RESTRICT"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "feedback_records",
+        "conname": "feedback_records_session_id_fkey",
+        "contype": "f",
+        "convalidated": true,
+        "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "knn_models",
+        "conname": "knn_models_encoder_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((jsonb_typeof(encoder) = 'object'::text))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "knn_models",
+        "conname": "knn_models_id_session_id_key",
+        "contype": "u",
+        "convalidated": true,
+        "definition": "UNIQUE (id, session_id)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "knn_models",
+        "conname": "knn_models_k_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((k > 0))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "knn_models",
+        "conname": "knn_models_pkey",
+        "contype": "p",
+        "convalidated": true,
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "knn_models",
+        "conname": "knn_models_session_id_fkey",
+        "contype": "f",
+        "convalidated": true,
+        "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "knn_models",
+        "conname": "knn_models_training_examples_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((jsonb_typeof(training_examples) = 'array'::text))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "knn_models",
+        "conname": "knn_models_training_vectors_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((jsonb_typeof(training_vectors) = 'array'::text))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "conname": "prediction_explanations_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK (((effective_k > 0) AND (effective_k <= k)))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "conname": "prediction_explanations_check1",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK (((food_votes + non_food_votes) = effective_k))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "conname": "prediction_explanations_encounter_id_session_id_fkey",
+        "contype": "f",
+        "convalidated": true,
+        "definition": "FOREIGN KEY (encounter_id, session_id) REFERENCES mmc_research.encounters(id, session_id) ON DELETE RESTRICT"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "conname": "prediction_explanations_feature_vector_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((jsonb_typeof(feature_vector) = 'array'::text))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "conname": "prediction_explanations_field_status_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((jsonb_typeof(field_status) = 'object'::text))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "conname": "prediction_explanations_food_votes_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((food_votes >= 0))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "conname": "prediction_explanations_ground_truth_label_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((ground_truth_label = ANY (ARRAY['food'::text, 'not_food'::text])))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "conname": "prediction_explanations_id_session_id_key",
+        "contype": "u",
+        "convalidated": true,
+        "definition": "UNIQUE (id, session_id)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "conname": "prediction_explanations_k_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((k > 0))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "conname": "prediction_explanations_non_food_votes_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((non_food_votes >= 0))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "conname": "prediction_explanations_pkey",
+        "contype": "p",
+        "convalidated": true,
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "conname": "prediction_explanations_predicted_label_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((predicted_label = ANY (ARRAY['food'::text, 'non-food'::text])))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "conname": "prediction_explanations_session_id_fkey",
+        "contype": "f",
+        "convalidated": true,
+        "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_neighbors",
+        "conname": "prediction_neighbors_distance_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK (((distance >= (0)::double precision) AND (distance < 'Infinity'::double precision)))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_neighbors",
+        "conname": "prediction_neighbors_explanation_id_rank_key",
+        "contype": "u",
+        "convalidated": true,
+        "definition": "UNIQUE (explanation_id, rank)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_neighbors",
+        "conname": "prediction_neighbors_explanation_id_session_id_fkey",
+        "contype": "f",
+        "convalidated": true,
+        "definition": "FOREIGN KEY (explanation_id, session_id) REFERENCES mmc_research.prediction_explanations(id, session_id) ON DELETE RESTRICT"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_neighbors",
+        "conname": "prediction_neighbors_explanation_id_training_item_id_key",
+        "contype": "u",
+        "convalidated": true,
+        "definition": "UNIQUE (explanation_id, training_item_id)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_neighbors",
+        "conname": "prediction_neighbors_feature_vector_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((jsonb_typeof(feature_vector) = 'array'::text))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_neighbors",
+        "conname": "prediction_neighbors_pkey",
+        "contype": "p",
+        "convalidated": true,
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_neighbors",
+        "conname": "prediction_neighbors_rank_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((rank > 0))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_neighbors",
+        "conname": "prediction_neighbors_session_id_fkey",
+        "contype": "f",
+        "convalidated": true,
+        "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_neighbors",
+        "conname": "prediction_neighbors_student_label_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((student_label = ANY (ARRAY['food'::text, 'non-food'::text])))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_neighbors",
+        "conname": "prediction_neighbors_training_order_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((training_order >= 0))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "research_sessions",
+        "conname": "research_sessions_active_ms_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK (((active_ms >= (0)::double precision) AND (active_ms < 'Infinity'::double precision)))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "research_sessions",
+        "conname": "research_sessions_activity_coverage_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((activity_coverage = 'prospective-only'::text))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "research_sessions",
+        "conname": "research_sessions_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK (((started_at_status = 'recorded'::text) = (started_at IS NOT NULL)))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "research_sessions",
+        "conname": "research_sessions_field_status_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((jsonb_typeof(field_status) = 'object'::text))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "research_sessions",
+        "conname": "research_sessions_id_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK (((length(id) >= 1) AND (length(id) <= 1024)))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "research_sessions",
+        "conname": "research_sessions_pkey",
+        "contype": "p",
+        "convalidated": true,
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "research_sessions",
+        "conname": "research_sessions_schema_version_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((schema_version = 1))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "research_sessions",
+        "conname": "research_sessions_screen_active_ms_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((jsonb_typeof(screen_active_ms) = 'object'::text))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "research_sessions",
+        "conname": "research_sessions_started_at_status_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((started_at_status = ANY (ARRAY['recorded'::text, 'not_collected'::text, 'not_applicable'::text])))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "research_sessions",
+        "conname": "research_sessions_status_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((status = ANY (ARRAY['incomplete'::text, 'completed'::text])))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "retraining_events",
+        "conname": "retraining_events_field_status_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((jsonb_typeof(field_status) = 'object'::text))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "retraining_events",
+        "conname": "retraining_events_id_session_id_key",
+        "contype": "u",
+        "convalidated": true,
+        "definition": "UNIQUE (id, session_id)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "retraining_events",
+        "conname": "retraining_events_pkey",
+        "contype": "p",
+        "convalidated": true,
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "retraining_events",
+        "conname": "retraining_events_results_after_id_session_id_fkey",
+        "contype": "f",
+        "convalidated": true,
+        "definition": "FOREIGN KEY (results_after_id, session_id) REFERENCES mmc_research.session_results(id, session_id) ON DELETE RESTRICT"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "retraining_events",
+        "conname": "retraining_events_results_before_id_session_id_fkey",
+        "contype": "f",
+        "convalidated": true,
+        "definition": "FOREIGN KEY (results_before_id, session_id) REFERENCES mmc_research.session_results(id, session_id) ON DELETE RESTRICT"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "retraining_events",
+        "conname": "retraining_events_session_id_fkey",
+        "contype": "f",
+        "convalidated": true,
+        "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "conname": "session_results_accuracy_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK (((accuracy >= (0)::double precision) AND (accuracy <= (100)::double precision)))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "conname": "session_results_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((total_predictions = (correct + incorrect)))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "conname": "session_results_check1",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((abs((accuracy - (\nCASE\n    WHEN (total_predictions = 0) THEN (0)::numeric\n    ELSE ((100.0 * (correct)::numeric) / (total_predictions)::numeric)\nEND)::double precision)) < (0.000000001)::double precision))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "conname": "session_results_confused_item_ids_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((jsonb_typeof(confused_item_ids) = 'array'::text))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "conname": "session_results_correct_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((correct >= 0))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "conname": "session_results_field_status_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((jsonb_typeof(field_status) = 'object'::text))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "conname": "session_results_id_session_id_key",
+        "contype": "u",
+        "convalidated": true,
+        "definition": "UNIQUE (id, session_id)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "conname": "session_results_incorrect_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((incorrect >= 0))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "conname": "session_results_items_encountered_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((items_encountered >= 0))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "conname": "session_results_pkey",
+        "contype": "p",
+        "convalidated": true,
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "conname": "session_results_score_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((score >= 0))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "conname": "session_results_session_id_fkey",
+        "contype": "f",
+        "convalidated": true,
+        "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "conname": "session_results_total_predictions_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((total_predictions >= 0))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "conname": "session_results_training_examples_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((training_examples >= 0))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_plans",
+        "conname": "training_plans_field_status_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((jsonb_typeof(field_status) = 'object'::text))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_plans",
+        "conname": "training_plans_item_order_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((jsonb_typeof(item_order) = 'array'::text))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_plans",
+        "conname": "training_plans_pkey",
+        "contype": "p",
+        "convalidated": true,
+        "definition": "PRIMARY KEY (session_id)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_plans",
+        "conname": "training_plans_session_id_fkey",
+        "contype": "f",
+        "convalidated": true,
+        "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_responses",
+        "conname": "training_responses_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK (((feature_priorities_status = 'recorded'::text) = (feature_priorities IS NOT NULL)))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_responses",
+        "conname": "training_responses_feature_priorities_status_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((feature_priorities_status = ANY (ARRAY['recorded'::text, 'not_collected'::text, 'not_applicable'::text])))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_responses",
+        "conname": "training_responses_features_displayed_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((jsonb_typeof(features_displayed) = 'object'::text))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_responses",
+        "conname": "training_responses_field_status_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((jsonb_typeof(field_status) = 'object'::text))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_responses",
+        "conname": "training_responses_id_session_id_key",
+        "contype": "u",
+        "convalidated": true,
+        "definition": "UNIQUE (id, session_id)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_responses",
+        "conname": "training_responses_pkey",
+        "contype": "p",
+        "convalidated": true,
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_responses",
+        "conname": "training_responses_presentation_order_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((presentation_order >= 0))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_responses",
+        "conname": "training_responses_response_seconds_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK (((response_seconds >= (0)::double precision) AND (response_seconds < 'Infinity'::double precision)))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_responses",
+        "conname": "training_responses_response_time_basis_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((response_time_basis = ANY (ARRAY['foreground-active'::text, 'legacy-wall'::text])))"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_responses",
+        "conname": "training_responses_session_id_fkey",
+        "contype": "f",
+        "convalidated": true,
+        "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_responses",
+        "conname": "training_responses_session_id_presentation_order_key",
+        "contype": "u",
+        "convalidated": true,
+        "definition": "UNIQUE (session_id, presentation_order)"
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_responses",
+        "conname": "training_responses_student_label_check",
+        "contype": "c",
+        "convalidated": true,
+        "definition": "CHECK ((student_label = ANY (ARRAY['food'::text, 'non-food'::text])))"
+      }
+    ],
+    [
+      {
+        "schemaname": "mmc_identity",
+        "tablename": "session_identity",
+        "indexname": "session_identity_pkey",
+        "indexdef": "CREATE UNIQUE INDEX session_identity_pkey ON mmc_identity.session_identity USING btree (session_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "activity_events",
+        "indexname": "activity_events_id_session_id_key",
+        "indexdef": "CREATE UNIQUE INDEX activity_events_id_session_id_key ON mmc_research.activity_events USING btree (id, session_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "activity_events",
+        "indexname": "activity_events_pkey",
+        "indexdef": "CREATE UNIQUE INDEX activity_events_pkey ON mmc_research.activity_events USING btree (id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "activity_events",
+        "indexname": "activity_events_session_id_dedupe_key_key",
+        "indexdef": "CREATE UNIQUE INDEX activity_events_session_id_dedupe_key_key ON mmc_research.activity_events USING btree (session_id, dedupe_key)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "activity_events",
+        "indexname": "activity_events_session_idx",
+        "indexdef": "CREATE INDEX activity_events_session_idx ON mmc_research.activity_events USING btree (session_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "activity_events",
+        "indexname": "activity_events_session_time_idx",
+        "indexdef": "CREATE INDEX activity_events_session_time_idx ON mmc_research.activity_events USING btree (session_id, occurred_at)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "encounters",
+        "indexname": "encounters_id_session_id_key",
+        "indexdef": "CREATE UNIQUE INDEX encounters_id_session_id_key ON mmc_research.encounters USING btree (id, session_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "encounters",
+        "indexname": "encounters_pkey",
+        "indexdef": "CREATE UNIQUE INDEX encounters_pkey ON mmc_research.encounters USING btree (id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "encounters",
+        "indexname": "encounters_session_id_item_id_slot_encountered_at_key",
+        "indexdef": "CREATE UNIQUE INDEX encounters_session_id_item_id_slot_encountered_at_key ON mmc_research.encounters USING btree (session_id, item_id, slot, encountered_at)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "encounters",
+        "indexname": "encounters_session_idx",
+        "indexdef": "CREATE INDEX encounters_session_idx ON mmc_research.encounters USING btree (session_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "encounters",
+        "indexname": "encounters_session_item_idx",
+        "indexdef": "CREATE INDEX encounters_session_item_idx ON mmc_research.encounters USING btree (session_id, item_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "feedback_records",
+        "indexname": "feedback_records_id_session_id_key",
+        "indexdef": "CREATE UNIQUE INDEX feedback_records_id_session_id_key ON mmc_research.feedback_records USING btree (id, session_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "feedback_records",
+        "indexname": "feedback_records_pkey",
+        "indexdef": "CREATE UNIQUE INDEX feedback_records_pkey ON mmc_research.feedback_records USING btree (id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "feedback_records",
+        "indexname": "feedback_records_session_idx",
+        "indexdef": "CREATE INDEX feedback_records_session_idx ON mmc_research.feedback_records USING btree (session_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "knn_models",
+        "indexname": "knn_models_id_session_id_key",
+        "indexdef": "CREATE UNIQUE INDEX knn_models_id_session_id_key ON mmc_research.knn_models USING btree (id, session_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "knn_models",
+        "indexname": "knn_models_pkey",
+        "indexdef": "CREATE UNIQUE INDEX knn_models_pkey ON mmc_research.knn_models USING btree (id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "knn_models",
+        "indexname": "knn_models_session_idx",
+        "indexdef": "CREATE INDEX knn_models_session_idx ON mmc_research.knn_models USING btree (session_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "prediction_explanations",
+        "indexname": "prediction_explanations_id_session_id_key",
+        "indexdef": "CREATE UNIQUE INDEX prediction_explanations_id_session_id_key ON mmc_research.prediction_explanations USING btree (id, session_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "prediction_explanations",
+        "indexname": "prediction_explanations_pkey",
+        "indexdef": "CREATE UNIQUE INDEX prediction_explanations_pkey ON mmc_research.prediction_explanations USING btree (id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "prediction_explanations",
+        "indexname": "prediction_explanations_session_idx",
+        "indexdef": "CREATE INDEX prediction_explanations_session_idx ON mmc_research.prediction_explanations USING btree (session_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "prediction_neighbors",
+        "indexname": "prediction_neighbors_explanation_id_rank_key",
+        "indexdef": "CREATE UNIQUE INDEX prediction_neighbors_explanation_id_rank_key ON mmc_research.prediction_neighbors USING btree (explanation_id, rank)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "prediction_neighbors",
+        "indexname": "prediction_neighbors_explanation_id_training_item_id_key",
+        "indexdef": "CREATE UNIQUE INDEX prediction_neighbors_explanation_id_training_item_id_key ON mmc_research.prediction_neighbors USING btree (explanation_id, training_item_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "prediction_neighbors",
+        "indexname": "prediction_neighbors_pkey",
+        "indexdef": "CREATE UNIQUE INDEX prediction_neighbors_pkey ON mmc_research.prediction_neighbors USING btree (id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "prediction_neighbors",
+        "indexname": "prediction_neighbors_session_idx",
+        "indexdef": "CREATE INDEX prediction_neighbors_session_idx ON mmc_research.prediction_neighbors USING btree (session_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "research_sessions",
+        "indexname": "research_sessions_pkey",
+        "indexdef": "CREATE UNIQUE INDEX research_sessions_pkey ON mmc_research.research_sessions USING btree (id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "retraining_events",
+        "indexname": "retraining_events_id_session_id_key",
+        "indexdef": "CREATE UNIQUE INDEX retraining_events_id_session_id_key ON mmc_research.retraining_events USING btree (id, session_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "retraining_events",
+        "indexname": "retraining_events_pkey",
+        "indexdef": "CREATE UNIQUE INDEX retraining_events_pkey ON mmc_research.retraining_events USING btree (id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "retraining_events",
+        "indexname": "retraining_events_session_idx",
+        "indexdef": "CREATE INDEX retraining_events_session_idx ON mmc_research.retraining_events USING btree (session_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "session_results",
+        "indexname": "session_results_id_session_id_key",
+        "indexdef": "CREATE UNIQUE INDEX session_results_id_session_id_key ON mmc_research.session_results USING btree (id, session_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "session_results",
+        "indexname": "session_results_pkey",
+        "indexdef": "CREATE UNIQUE INDEX session_results_pkey ON mmc_research.session_results USING btree (id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "session_results",
+        "indexname": "session_results_session_idx",
+        "indexdef": "CREATE INDEX session_results_session_idx ON mmc_research.session_results USING btree (session_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "training_plans",
+        "indexname": "training_plans_pkey",
+        "indexdef": "CREATE UNIQUE INDEX training_plans_pkey ON mmc_research.training_plans USING btree (session_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "training_plans",
+        "indexname": "training_plans_session_idx",
+        "indexdef": "CREATE INDEX training_plans_session_idx ON mmc_research.training_plans USING btree (session_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "training_responses",
+        "indexname": "training_responses_id_session_id_key",
+        "indexdef": "CREATE UNIQUE INDEX training_responses_id_session_id_key ON mmc_research.training_responses USING btree (id, session_id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "training_responses",
+        "indexname": "training_responses_pkey",
+        "indexdef": "CREATE UNIQUE INDEX training_responses_pkey ON mmc_research.training_responses USING btree (id)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "training_responses",
+        "indexname": "training_responses_session_id_presentation_order_key",
+        "indexdef": "CREATE UNIQUE INDEX training_responses_session_id_presentation_order_key ON mmc_research.training_responses USING btree (session_id, presentation_order)"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "training_responses",
+        "indexname": "training_responses_session_idx",
+        "indexdef": "CREATE INDEX training_responses_session_idx ON mmc_research.training_responses USING btree (session_id)"
+      }
+    ],
+    [
+      {
+        "rolname": "mmc_identity_reader",
+        "rolcanlogin": false,
+        "rolsuper": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "mmc_research_ingest",
+        "rolcanlogin": false,
+        "rolsuper": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "mmc_research_reader",
+        "rolcanlogin": false,
+        "rolsuper": false,
+        "rolbypassrls": false
+      }
+    ],
+    [
+      {
+        "granted_role": "mmc_identity_reader",
+        "member": "postgres"
+      },
+      {
+        "granted_role": "mmc_research_ingest",
+        "member": "postgres"
+      },
+      {
+        "granted_role": "mmc_research_reader",
+        "member": "postgres"
+      }
+    ],
+    [
+      {
+        "schemaname": "mmc_identity",
+        "tablename": "session_identity",
+        "policyname": "authorized_identity_read",
+        "roles": "{mmc_identity_reader}",
+        "cmd": "SELECT",
+        "qual": "true",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "activity_events",
+        "policyname": "ingest_insert_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "INSERT",
+        "qual": null,
+        "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "activity_events",
+        "policyname": "ingest_read_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "SELECT",
+        "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "activity_events",
+        "policyname": "researcher_read",
+        "roles": "{mmc_research_reader}",
+        "cmd": "SELECT",
+        "qual": "true",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "encounters",
+        "policyname": "ingest_insert_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "INSERT",
+        "qual": null,
+        "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "encounters",
+        "policyname": "ingest_read_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "SELECT",
+        "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "encounters",
+        "policyname": "researcher_read",
+        "roles": "{mmc_research_reader}",
+        "cmd": "SELECT",
+        "qual": "true",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "feedback_records",
+        "policyname": "ingest_insert_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "INSERT",
+        "qual": null,
+        "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "feedback_records",
+        "policyname": "ingest_read_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "SELECT",
+        "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "feedback_records",
+        "policyname": "researcher_read",
+        "roles": "{mmc_research_reader}",
+        "cmd": "SELECT",
+        "qual": "true",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "knn_models",
+        "policyname": "ingest_insert_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "INSERT",
+        "qual": null,
+        "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "knn_models",
+        "policyname": "ingest_read_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "SELECT",
+        "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "knn_models",
+        "policyname": "researcher_read",
+        "roles": "{mmc_research_reader}",
+        "cmd": "SELECT",
+        "qual": "true",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "prediction_explanations",
+        "policyname": "ingest_insert_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "INSERT",
+        "qual": null,
+        "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "prediction_explanations",
+        "policyname": "ingest_read_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "SELECT",
+        "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "prediction_explanations",
+        "policyname": "researcher_read",
+        "roles": "{mmc_research_reader}",
+        "cmd": "SELECT",
+        "qual": "true",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "prediction_neighbors",
+        "policyname": "ingest_insert_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "INSERT",
+        "qual": null,
+        "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "prediction_neighbors",
+        "policyname": "ingest_read_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "SELECT",
+        "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "prediction_neighbors",
+        "policyname": "researcher_read",
+        "roles": "{mmc_research_reader}",
+        "cmd": "SELECT",
+        "qual": "true",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "research_sessions",
+        "policyname": "ingest_insert_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "INSERT",
+        "qual": null,
+        "with_check": "(id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "research_sessions",
+        "policyname": "ingest_read_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "SELECT",
+        "qual": "(id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "research_sessions",
+        "policyname": "ingest_update_session",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "UPDATE",
+        "qual": "(id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+        "with_check": "(id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "research_sessions",
+        "policyname": "researcher_read",
+        "roles": "{mmc_research_reader}",
+        "cmd": "SELECT",
+        "qual": "true",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "retraining_events",
+        "policyname": "ingest_insert_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "INSERT",
+        "qual": null,
+        "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "retraining_events",
+        "policyname": "ingest_read_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "SELECT",
+        "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "retraining_events",
+        "policyname": "researcher_read",
+        "roles": "{mmc_research_reader}",
+        "cmd": "SELECT",
+        "qual": "true",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "session_results",
+        "policyname": "ingest_insert_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "INSERT",
+        "qual": null,
+        "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "session_results",
+        "policyname": "ingest_read_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "SELECT",
+        "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "session_results",
+        "policyname": "researcher_read",
+        "roles": "{mmc_research_reader}",
+        "cmd": "SELECT",
+        "qual": "true",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "training_plans",
+        "policyname": "ingest_insert_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "INSERT",
+        "qual": null,
+        "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "training_plans",
+        "policyname": "ingest_read_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "SELECT",
+        "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "training_plans",
+        "policyname": "researcher_read",
+        "roles": "{mmc_research_reader}",
+        "cmd": "SELECT",
+        "qual": "true",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "training_responses",
+        "policyname": "ingest_insert_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "INSERT",
+        "qual": null,
+        "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "training_responses",
+        "policyname": "ingest_read_scoped",
+        "roles": "{mmc_research_ingest}",
+        "cmd": "SELECT",
+        "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+        "with_check": null
+      },
+      {
+        "schemaname": "mmc_research",
+        "tablename": "training_responses",
+        "policyname": "researcher_read",
+        "roles": "{mmc_research_reader}",
+        "cmd": "SELECT",
+        "qual": "true",
+        "with_check": null
+      }
+    ],
+    [
+      {
+        "schema": "mmc_identity",
+        "table_name": "session_identity",
+        "role_name": "anon",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_identity",
+        "table_name": "session_identity",
+        "role_name": "anon",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_identity",
+        "table_name": "session_identity",
+        "role_name": "anon",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_identity",
+        "table_name": "session_identity",
+        "role_name": "anon",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_identity",
+        "table_name": "session_identity",
+        "role_name": "authenticated",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_identity",
+        "table_name": "session_identity",
+        "role_name": "authenticated",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_identity",
+        "table_name": "session_identity",
+        "role_name": "authenticated",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_identity",
+        "table_name": "session_identity",
+        "role_name": "authenticated",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "activity_events",
+        "role_name": "anon",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "activity_events",
+        "role_name": "anon",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "activity_events",
+        "role_name": "anon",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "activity_events",
+        "role_name": "anon",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "activity_events",
+        "role_name": "authenticated",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "activity_events",
+        "role_name": "authenticated",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "activity_events",
+        "role_name": "authenticated",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "activity_events",
+        "role_name": "authenticated",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "role_name": "anon",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "role_name": "anon",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "role_name": "anon",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "role_name": "anon",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "role_name": "authenticated",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "role_name": "authenticated",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "role_name": "authenticated",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "encounters",
+        "role_name": "authenticated",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "feedback_records",
+        "role_name": "anon",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "feedback_records",
+        "role_name": "anon",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "feedback_records",
+        "role_name": "anon",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "feedback_records",
+        "role_name": "anon",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "feedback_records",
+        "role_name": "authenticated",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "feedback_records",
+        "role_name": "authenticated",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "feedback_records",
+        "role_name": "authenticated",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "feedback_records",
+        "role_name": "authenticated",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "knn_models",
+        "role_name": "anon",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "knn_models",
+        "role_name": "anon",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "knn_models",
+        "role_name": "anon",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "knn_models",
+        "role_name": "anon",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "knn_models",
+        "role_name": "authenticated",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "knn_models",
+        "role_name": "authenticated",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "knn_models",
+        "role_name": "authenticated",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "knn_models",
+        "role_name": "authenticated",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "role_name": "anon",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "role_name": "anon",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "role_name": "anon",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "role_name": "anon",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "role_name": "authenticated",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "role_name": "authenticated",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "role_name": "authenticated",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_explanations",
+        "role_name": "authenticated",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_neighbors",
+        "role_name": "anon",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_neighbors",
+        "role_name": "anon",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_neighbors",
+        "role_name": "anon",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_neighbors",
+        "role_name": "anon",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_neighbors",
+        "role_name": "authenticated",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_neighbors",
+        "role_name": "authenticated",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_neighbors",
+        "role_name": "authenticated",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "prediction_neighbors",
+        "role_name": "authenticated",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "research_sessions",
+        "role_name": "anon",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "research_sessions",
+        "role_name": "anon",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "research_sessions",
+        "role_name": "anon",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "research_sessions",
+        "role_name": "anon",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "research_sessions",
+        "role_name": "authenticated",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "research_sessions",
+        "role_name": "authenticated",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "research_sessions",
+        "role_name": "authenticated",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "research_sessions",
+        "role_name": "authenticated",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "retraining_events",
+        "role_name": "anon",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "retraining_events",
+        "role_name": "anon",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "retraining_events",
+        "role_name": "anon",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "retraining_events",
+        "role_name": "anon",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "retraining_events",
+        "role_name": "authenticated",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "retraining_events",
+        "role_name": "authenticated",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "retraining_events",
+        "role_name": "authenticated",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "retraining_events",
+        "role_name": "authenticated",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "role_name": "anon",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "role_name": "anon",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "role_name": "anon",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "role_name": "anon",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "role_name": "authenticated",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "role_name": "authenticated",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "role_name": "authenticated",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "session_results",
+        "role_name": "authenticated",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_plans",
+        "role_name": "anon",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_plans",
+        "role_name": "anon",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_plans",
+        "role_name": "anon",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_plans",
+        "role_name": "anon",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_plans",
+        "role_name": "authenticated",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_plans",
+        "role_name": "authenticated",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_plans",
+        "role_name": "authenticated",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_plans",
+        "role_name": "authenticated",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_responses",
+        "role_name": "anon",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_responses",
+        "role_name": "anon",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_responses",
+        "role_name": "anon",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_responses",
+        "role_name": "anon",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_responses",
+        "role_name": "authenticated",
+        "permission": "DELETE",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_responses",
+        "role_name": "authenticated",
+        "permission": "INSERT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_responses",
+        "role_name": "authenticated",
+        "permission": "SELECT",
+        "schema_usage": false,
+        "allowed": false
+      },
+      {
+        "schema": "mmc_research",
+        "table_name": "training_responses",
+        "role_name": "authenticated",
+        "permission": "UPDATE",
+        "schema_usage": false,
+        "allowed": false
+      }
+    ],
+    [
+      {
+        "rolname": "mmc_identity_reader",
+        "identity_schema_usage": true,
+        "identity_read": true,
+        "identity_insert": false
+      },
+      {
+        "rolname": "mmc_research_ingest",
+        "identity_schema_usage": false,
+        "identity_read": false,
+        "identity_insert": false
+      },
+      {
+        "rolname": "mmc_research_reader",
+        "identity_schema_usage": false,
+        "identity_read": false,
+        "identity_insert": false
+      }
+    ]
+  ],
+  "summary": {
+    "schemas": 2,
+    "tables": 12,
+    "constraints": {
+      "c": 69,
+      "p": 12,
+      "f": 17,
+      "u": 13
+    },
+    "allConstraintsValidated": true,
+    "indexes": 37,
+    "roles": [
+      {
+        "rolname": "mmc_identity_reader",
+        "rolcanlogin": false,
+        "rolsuper": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "mmc_research_ingest",
+        "rolcanlogin": false,
+        "rolsuper": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "mmc_research_reader",
+        "rolcanlogin": false,
+        "rolsuper": false,
+        "rolbypassrls": false
+      }
+    ],
+    "memberships": [
+      {
+        "granted_role": "mmc_identity_reader",
+        "member": "postgres"
+      },
+      {
+        "granted_role": "mmc_research_ingest",
+        "member": "postgres"
+      },
+      {
+        "granted_role": "mmc_research_reader",
+        "member": "postgres"
+      }
+    ],
+    "policies": 35,
+    "browserDenied": true,
+    "identity": [
+      {
+        "rolname": "mmc_identity_reader",
+        "identity_schema_usage": true,
+        "identity_read": true,
+        "identity_insert": false
+      },
+      {
+        "rolname": "mmc_research_ingest",
+        "identity_schema_usage": false,
+        "identity_read": false,
+        "identity_insert": false
+      },
+      {
+        "rolname": "mmc_research_reader",
+        "identity_schema_usage": false,
+        "identity_read": false,
+        "identity_insert": false
+      }
+    ]
+  },
+  "securityAdvisor": {
+    "result": {
+      "lints": []
+    }
+  },
+  "migrationHistory": [
+    {
+      "version": "20261016025536",
+      "name": "research_foundation"
+    }
+  ],
+  "readOnly": {
+    "config": true,
+    "transaction_read_only": "on",
+    "default_transaction_read_only": "on",
+    "role": "supabase_read_only_user"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "backup": "/Users/shreesh22/Documents/Monster_Munch_City_audio_backups/before_countdown_20261017",
+  "changed_source_files": [
+    "audio/AudioIntegration.ts",
+    "audio/AudioManager.ts",
+    "audio/EnvironmentAudio.ts",
+    "audio/assets.ts",
+    "audio/events.ts",
+    "items/ChallengeController.ts"
+  ],
+  "protected_source_byte_comparison": "passed",
+  "active_assets": 30,
+  "footstep_assets": 0,
+  "source_audio_analysis": {
+    "filename": "ui/game_ready/timer-fixed.mp3",
+    "sha256": "521e3d6ae73e2b1f1aa48a8e51f9d6396b5571df7313ecb587dbeba637a8c989",
+    "decoded_frames": 326063,
+    "duration": 7.393718820861678,
+    "buzzer_onset_sample": 240147,
+    "buzzer_onset_seconds": 5.445510204081633,
+    "onset_definition": "First sample >32/32768 (-60.2 dBFS) after 5.3 seconds; MP3 pre-echo below threshold excluded",
+    "ticks_source_end_seconds": 5.06,
+    "ticks_output_seconds": 5,
+    "ticks_source_start_sample": 3889,
+    "leading_silence_seconds_at_threshold": 0.0881859410430839,
+    "trailing_silence_seconds_at_threshold": 0.29054421768707483
+  }
+}

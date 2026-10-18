@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {OrthographicCamera,Vector3} from 'three';
+import { completeTrainingForTest, skipGameplayTutorial } from './helpers/real-training.mjs';
 const {chromium}=await import(process.env.MMC_PLAYWRIGHT_MODULE??'playwright');
 const output=new URL(process.env.MMC_SCREENSHOT_DIR??'../../documentation/screenshots/floating-navigation/',import.meta.url);await mkdir(output,{recursive:true});
 const landmarks=JSON.parse(await readFile(new URL('../../documentation/navigation-map/landmarks.json',import.meta.url)));
@@ -14,7 +15,7 @@ const browser=await chromium.launch({headless:true});const report={errors:[],ali
 try{
  const page=await browser.newPage({viewport:{width:1366,height:768}});page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});
  await page.goto(process.env.MMC_TEST_URL??'http://127.0.0.1:4173');await page.waitForFunction(()=>window.__mmc&&document.querySelector('#loading').hidden);await page.evaluate(()=>window.__mmc.game.renderAt(2));
- await page.locator('#mmc-name').fill('Accurate Map Explorer');await page.locator('#mmc-name').press('Enter');for(let i=0;i<4;i++)await page.locator('[data-screen="TUTORIAL"] [data-action="next"]').click();await page.evaluate(async()=>{window.__mmcUI.setTrainingCompletion({completed:true,exampleCount:3});await window.__mmcUI.showTrainingCompletion();});await page.locator('[data-action="begin-main-game"]').click();
+ await page.locator('#mmc-first-name').fill('Accurate').then(()=>page.locator('#mmc-last-name').fill('Map Explorer'));await page.locator('#mmc-last-name').press('Enter');for(let i=0;i<4;i++)await page.locator('[data-screen="TUTORIAL"] [data-action="next"]').click();await completeTrainingForTest(page);await page.locator('[data-action="begin-main-game"]').click();await page.waitForFunction(()=>document.querySelector('#ui').dataset.state==='MAIN_GAME');await skipGameplayTutorial(page);
  const state=s=>page.waitForFunction(s=>document.querySelector('#ui').dataset.state===s,s);
  const shot=async name=>{await page.waitForTimeout(250);await page.evaluate(()=>window.__mmc.game.renderAt(2));await page.screenshot({path:new URL(name+'.png',output).pathname});};
  await page.waitForFunction(()=>document.querySelector('.mmc-minimap img').complete&&document.querySelector('.mmc-minimap img').naturalWidth===2048);
@@ -48,7 +49,7 @@ try{
  }
  // Each saved preference survives reload, including responsive capping without rewriting it.
  for(const size of ['small','default','large']){await page.evaluate(size=>localStorage.setItem('mmc.preferences',JSON.stringify({...window.__mmcUI.preferences,minimapSize:size,minimapSizeVersion:2})),size);await page.reload();await page.waitForFunction(()=>window.__mmc&&document.querySelector('#loading').hidden);await page.evaluate(()=>window.__mmc.game.renderAt(2));assert.equal(await page.locator('#ui').getAttribute('data-minimap-size'),size);assert.equal(JSON.parse(await page.evaluate(()=>localStorage.getItem('mmc.preferences'))).minimapSize,size);}
- await page.locator('#mmc-name').fill('Accurate Map Explorer');await page.locator('#mmc-name').press('Enter');await page.locator('[data-action=continue-adventure]').click();await state('MAIN_GAME');
+ await page.locator('#mmc-first-name').fill('Accurate').then(()=>page.locator('#mmc-last-name').fill('Map Explorer'));await page.locator('#mmc-last-name').press('Enter');await page.locator('[data-action=continue-adventure]').click();await state('MAIN_GAME');
  // Reusable markers are test-only and removed; no fake item locations ship.
  await page.evaluate(()=>window.__mmcUI.setMapMarkers([{id:'fixture-only',position:{x:0,z:14},category:'food',visible:true,label:'Fixture',tooltip:'Fixture only',icon:'●'},{id:'hidden-fixture',position:{x:1,z:1},visible:false,label:'Hidden'}]));assert.equal(await page.locator('.mmc-map-markers').evaluate(el=>el.childElementCount),1);await page.keyboard.press('m');await state('MAP');assert.equal(await page.locator('.mmc-city-map__markers').evaluate(el=>el.childElementCount),1);await page.evaluate(()=>window.__mmcUI.setMapMarkers([]));await page.keyboard.press('Escape');await state('MAIN_GAME');
  // Real input/controller resume; suppress GPU rendering during the short movement sample only.

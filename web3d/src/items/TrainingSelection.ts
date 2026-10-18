@@ -11,7 +11,44 @@ export interface SelectionConfig {
   extraLookalikes: number;
 }
 export const DEFAULT_SELECTION: SelectionConfig = { count: 10, lookalikePairs: 2, extraLookalikes: 1 };
-export const SELECTION_STRATEGY = 'balanced-v1';
+/** 'simple-v2' (October 2026): mostly clear examples first, then one moderately tricky item of each kind.
+ *  Earlier sessions keep their saved order and their 'balanced-v1' tag. */
+export const SELECTION_STRATEGY = 'simple-v2';
+
+/**
+ * Curated pools for 'simple-v2'. Every label comes from the answer key (checked at run time); these lists only
+ * decide which items are easy enough to TEACH with. Look-alike items (plastic apple, soaps, candles, bath bomb,
+ * slime, toy burger…) are kept out of the "clear" pools so students learn the basic pattern first.
+ */
+export const SIMPLE_POOLS = {
+  clearFood: ['apple', 'banana', 'carrot', 'strawberry', 'watermelon_slice', 'cheeseburger', 'pepperoni_pizza', 'chocolate_chip_cookie'],
+  clearNonFood: ['teddy_bear', 'pencil', 'gray_rock', 'kitchen_sponge'],
+  /** Real food that looks or feels unusual. */
+  trickyFood: ['coconut', 'blue_cheese', 'edible_mushroom', 'potato'],
+  /** Non-food that resembles food (a look-alike whose food twin is NOT in the training set when possible). */
+  trickyNonFood: ['plastic_apple', 'toy_cheeseburger', 'lemon_soap', 'chocolate_soap', 'watermelon_sponge', 'candy_eraser'],
+} as const;
+export const SIMPLE_COUNTS = { clearFood: 4, clearNonFood: 4, trickyFood: 1, trickyNonFood: 1 } as const;
+
+/**
+ * 10 training items: 4 clear food + 4 clear non-food (shuffled together, shown first), then 1 moderately tricky
+ * food and 1 moderately tricky non-food (shuffled, shown last). Deterministic per seed. Falls back to
+ * balanced-v1 if the catalog is missing pool items.
+ */
+export function selectSimpleTrainingItems(truth: GroundTruth, available: ReadonlySet<ItemId>, seed: string): ItemId[] {
+  const r = rng(`${seed}:simple-v2`);
+  const ok = (ids: readonly string[], label: 'food' | 'not_food') => ids.filter((id) => available.has(id) && truth.label(id) === label);
+  const clearFood = shuffle(ok(SIMPLE_POOLS.clearFood, 'food'), r).slice(0, SIMPLE_COUNTS.clearFood);
+  const clearNon = shuffle(ok(SIMPLE_POOLS.clearNonFood, 'not_food'), r).slice(0, SIMPLE_COUNTS.clearNonFood);
+  const chosen = new Set<ItemId>([...clearFood, ...clearNon]);
+  const trickyFood = shuffle(ok(SIMPLE_POOLS.trickyFood, 'food'), r).filter((id) => !chosen.has(id)).slice(0, SIMPLE_COUNTS.trickyFood);
+  // prefer a look-alike whose food twin is not being taught (so the tricky item is not "explained away")
+  const twinOf = new Map(truth.lookalikePairs.map((p) => [p.lookalike, p.food] as const));
+  const nonCandidates = shuffle(ok(SIMPLE_POOLS.trickyNonFood, 'not_food'), r);
+  const trickyNon = [...nonCandidates.filter((id) => !chosen.has(twinOf.get(id) ?? '')), ...nonCandidates].slice(0, SIMPLE_COUNTS.trickyNonFood);
+  if (clearFood.length < 4 || clearNon.length < 4 || trickyFood.length < 1 || trickyNon.length < 1) return selectTrainingItems(truth, available, seed);
+  return [...shuffle([...clearFood, ...clearNon], r), ...shuffle([...trickyFood, ...trickyNon], r)];
+}
 
 /** Small deterministic PRNG (mulberry32) so a session's selection can be reproduced from its seed. */
 export function rng(seed: string): () => number {

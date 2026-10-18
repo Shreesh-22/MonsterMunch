@@ -1,0 +1,13 @@
+{
+  "backup": "/Users/shreesh22/Documents/Monster_Munch_City_backend_backups/before_backend_20261017_213025",
+  "changed_application_source": [
+    "web3d/src/leaderboard/GlobalLeaderboard.ts"
+  ],
+  "new_application_source": [
+    "web3d/src/research/deliveryIds.ts",
+    "web3d/src/research/DeliveryOutbox.ts"
+  ],
+  "all_other_application_source_byte_identical": true,
+  "original_three_migrations_byte_identical": true,
+  "package_lock_unchanged": true
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "file": "fredoka-0.woff2",
+    "source": "https://fonts.gstatic.com/s/fredoka/v17/X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWs89XgHPyhRMw.woff2",
+    "sha256": "4eb357133c42c52eca85b20cf43c0bb0e7d4d2febb53a6ed6b28bf5d7673cce7"
+  },
+  {
+    "file": "fredoka-1.woff2",
+    "source": "https://fonts.gstatic.com/s/fredoka/v17/X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWg89XgHPyhRMw.woff2",
+    "sha256": "337681f6b85d3ea22d9dd48c593d32a3a2588755a76ad9e3a4c64d014db51db1"
+  },
+  {
+    "file": "fredoka-2.woff2",
+    "source": "https://fonts.gstatic.com/s/fredoka/v17/X7n64b87HvSqjb_WIi2yDCRwoQ_k7367_DWu89XgHPyh.woff2",
+    "sha256": "27d49d7c8362279bf81267c615481f4be9548d7568d58889aeb1a6395dd6c070"
+  },
+  {
+    "file": "nunito-3.woff2",
+    "source": "https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIOOaBTMnFcQIG.woff2",
+    "sha256": "2d06f2c340ecb52c55153ec56093dc70b167699d7206246570f8ad4800190825"
+  },
+  {
+    "file": "nunito-4.woff2",
+    "source": "https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIMeaBTMnFcQIG.woff2",
+    "sha256": "b63651df977d08650ff2e598a3979a490f114b59353605e091dd3fdb530f530e"
+  },
+  {
+    "file": "nunito-5.woff2",
+    "source": "https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIOuaBTMnFcQIG.woff2",
+    "sha256": "d107f72673f443b440185eea74262d7aecbe8fb70150e397334e2ab202c5d301"
+  },
+  {
+    "file": "nunito-6.woff2",
+    "source": "https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2",
+    "sha256": "511ce967375fd2d924483d798f1086a533259fc675181f62944ec1176fe8786d"
+  },
+  {
+    "file": "nunito-7.woff2",
+    "source": "https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2",
+    "sha256": "20fc9b6fc618e7c3c68d3ac750a2a5dfbceb8521675458d2cea580b5693e4798"
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "project_ref": "rkuwptrqfxgatnhyrnih",
+  "mcp": {
+    "configuration_read_only": true,
+    "live_database_read_only_settings": "not reverified due to OAuth failure",
+    "inspection_error": "OAuth token refresh failed: Failed to parse server response",
+    "inspection_calls": [
+      "get_project_url",
+      "list_migrations",
+      "get_advisors(security)",
+      "list_edge_functions"
+    ]
+  },
+  "cli_read_only_project_metadata": {
+    "id": "rkuwptrqfxgatnhyrnih",
+    "name": "Shreesh-22's Project",
+    "status": "ACTIVE_HEALTHY",
+    "region": "us-east-1",
+    "database_host": "db.rkuwptrqfxgatnhyrnih.supabase.co",
+    "postgres_version": "17.11.0.003"
+  },
+  "hosted_history_tables_policies_functions_advisor_freshly_verified": false,
+  "hosted_mutations": false,
+  "student_records_accessed": false,
+  "docker_daemon": "unavailable; PGlite used instead"
+}

@@ -1,18 +1,28 @@
+import { ResearchRecorder } from '../research/ResearchRecorder';
 import type { Game } from '../core/Game';
 import { StateManager, type StateSnapshot } from './StateManager';
 import { createTemplates } from './templates';
 import { createSettings, initUI, toast, setProgress, setRing, setStars, setItemImage, type SettingsState, type SettingsController } from './mmc-ui';
 import { defaults, loadPreferences, savePreferences } from './preferences';
-import { setAudioVolume } from '../world/effects/CarAlarm';
-import type { SessionContext, TrainingView, ClassificationEvent, FeedbackEvent, TrainingCompletion, ResultsData, HudData, DialogueData, EncounterPromptView } from './contracts';
-import { LocalSessionRepository, type SessionRepository, type Checkpoint } from './SessionRepository';
+import { gameAudio } from '../audio/AudioManager';
+import type { SessionContext, TrainingView, ClassificationEvent, FeedbackEvent, TrainingCompletion, ResultsData, HudData, DialogueData, EncounterPromptView, LeaderboardRow, GlobalBoardView } from './contracts';
+import type { ChallengeHudView } from '../items/ChallengeController';
+import { LocalSessionRepository, NAME_PART_MAX, cleanNamePart, fullName, namePartProblem, type SessionRepository, type Checkpoint } from './SessionRepository';
 import { TutorialController } from './TutorialController';
+import { ArcadeScreens } from './ArcadeScreens';
+import { KeyboardGuide, spaceLabelFor } from './KeyboardGuide';
 import { FullMap } from './FullMap';
 import { Minimap, type MapMarker } from './Minimap';
 import { devFlag } from '../core/devFlags';
 export class Application {
   readonly state = new StateManager();
-  readonly sessionDraft = { displayName: '' };
+  readonly research = new ResearchRecorder({getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)});
+  readonly collectNicknames = import.meta.env.VITE_COLLECT_NICKNAMES !== 'false';
+  /** On-screen keyboard guide (driven by this class's own key handlers). */
+  keyGuide!: KeyboardGuide;
+  /** Keys that already triggered an encounter action and have not been released yet (one press = one step). */
+  private readonly keyLatch = new Set<string>();
+  readonly sessionDraft = { displayName: '', firstName: '', lastName: '' };
   private matches: SessionContext[]=[];
   private tutorial:TutorialController;
   private minimap:Minimap;
@@ -37,39 +47,59 @@ export class Application {
   private classificationListeners = new Set<(event: ClassificationEvent) => void>();
   /** Main-game encounter prompt button/shortcut handler (set by the item system). */
   onEncounterAction: ((actionId: string) => void) | null = null;
+  /** Set by the item integration: start a new challenge from the results screen. */
+  onPlayAgain: (() => void) | null = null;
+  /** Set by the item integration: rows for "This Device's Leaderboard" (pseudonyms only). */
+  leaderboardSource: (() => LeaderboardRow[]) | null = null;
+  private challengeHud: ChallengeHudView | null | undefined = undefined;
+  /** Warm Arcade screens (Claude Design UI package) — presentation over the game's existing state. */
+  readonly arcade: ArcadeScreens;
   private encounterPrompt: EncounterPromptView | null = null;
   private ackTimer = 0;
   constructor(private root: HTMLElement, private getGame: () => Game, private changeQuality: (quality: SettingsState['quality']) => Promise<void>, private repository:SessionRepository=new LocalSessionRepository()) {
     this.layers = createTemplates(root);
+    let researchWarningShown=false;this.research.onError=()=>{if(!researchWarningShown){researchWarningShown=true;this.notify('Research records could not be saved locally. Keep this tab open and tell the researcher.','warning');}};
     const settingsEl = this.layers.SETTINGS.querySelector<HTMLElement>('[data-mmc="settings"]')!;
     this.settings = createSettings(settingsEl, { defaults: defaults(), initial: this.preferences, onApply: s => void this.applySettings(s), onClose: () => { if(this.state.snapshot.current === 'SETTINGS') this.state.close(); } });
     this.tutorial=new TutorialController(this.layers.TUTORIAL,()=>void this.finishTutorial());
     this.fullMap=new FullMap(getGame,()=>this.state.close());this.layers.MAP=this.fullMap.element;root.append(this.fullMap.element);
     this.minimap=new Minimap(getGame,()=>{if(this.state.snapshot.gameplayEnabled)this.state.open('MAP');});this.layers.HUD.append(this.minimap.element);
     initUI(root);
+    // created after initUI so the package's own buttons (which carry data-action for tests/accessibility) are not double-bound
+    this.arcade=new ArcadeScreens(this.layers,{action:a=>this.action(a),classify:c=>this.classifyChoice(c)});
+    this.keyGuide=new KeyboardGuide(this.layers.HUD);
     root.addEventListener('mmc:action', e => this.action((e as CustomEvent<{action:string}>).detail.action));
     if(import.meta.env.DEV&&devFlag('devSkip'))root.addEventListener('mmc:action',e=>{if((e as CustomEvent<{action:string}>).detail.action==='dev-skip-city'&&this.session?.tutorialComplete)this.state.developmentSkip?.();});
     root.addEventListener('mmc:choose', e => {
       const { group, value } = (e as CustomEvent).detail;
-      if (group === 'classify' && this.state.snapshot.current === 'TRAINING' && this.training?.item && (value === 'food' || value === 'non-food')) {
-        const event: ClassificationEvent = { itemId: this.training.item.id, choice: value };
-        this.onClassification?.(event); for (const listener of this.classificationListeners) listener(event);
-      }
+      if (group === 'classify' && (value === 'food' || value === 'non-food')) this.classifyChoice(value);
     });
     this.layers.HUD.querySelector('.mmc-encounter__actions')!.addEventListener('click', e => {
       const id=(e.target as Element).closest<HTMLElement>('[data-encounter]')?.dataset.encounter; if(id&&this.state.snapshot.gameplayEnabled)this.onEncounterAction?.(id);
     });
     root.querySelector('#mmc-session')!.addEventListener('submit', e => { e.preventDefault(); void this.continueSession(); });
-    root.querySelector('#mmc-name')!.addEventListener('input',e=>{
-      this.sessionDraft.displayName=(e.target as HTMLInputElement).value;
+    for(const id of ['#mmc-first-name','#mmc-last-name'])root.querySelector(id)!.addEventListener('input',e=>{
+      const input=e.target as HTMLInputElement;
+      if(input.id==='mmc-first-name')this.sessionDraft.firstName=input.value;else this.sessionDraft.lastName=input.value;
+      this.sessionDraft.displayName=fullName(this.sessionDraft.firstName,this.sessionDraft.lastName);
+      if(input.getAttribute('aria-invalid')==='true'&&!namePartProblem(input.value,input.id==='mmc-first-name'?'first':'last')){input.setAttribute('aria-invalid','false');this.root.querySelector('#mmc-validation')!.textContent='';}
       this.lookupVersion++;this.matches=[];this.renderMenuMatches();
       clearTimeout(this.lookupTimer);this.lookupTimer=window.setTimeout(()=>void this.lookupReturning(),250);
     });
     window.addEventListener('keydown', e => this.keydown(e), true);
+    // the same handler pair drives the on-screen keyboard guide and releases the one-press-one-step latch
+    window.addEventListener('keyup', e => { this.keyGuide.release(e.code); this.keyLatch.delete(e.code); }, true);
+    window.addEventListener('blur', () => { this.keyGuide.releaseAll(); this.keyLatch.clear(); });
     window.addEventListener('blur', () => { if (this.state.snapshot.gameplayEnabled) this.state.open('PAUSED'); });
     document.addEventListener('visibilitychange', () => { if (document.hidden && this.state.snapshot.gameplayEnabled) this.state.open('PAUSED'); });
     document.addEventListener('fullscreenchange', () => { this.preferences.fullscreen=!!document.fullscreenElement; this.settings.set({fullscreen:this.preferences.fullscreen},{apply:true}); });
-    this.state.subscribe(s => this.render(s));
+    this.state.subscribe(s => {this.render(s);this.research.transition(s.current,!document.hidden&&['TUTORIAL','TRAINING','TRAINING_COMPLETE','MAIN_GAME','EXPLORATION','RESULTS'].includes(s.current),document.hidden?'background':'screen_change');});
+    document.addEventListener('visibilitychange',()=>{const s=this.state.snapshot;this.research.transition(s.current,!document.hidden&&['TUTORIAL','TRAINING','TRAINING_COMPLETE','MAIN_GAME','EXPLORATION','RESULTS'].includes(s.current),document.hidden?'background':'foreground');if(document.hidden)this.research.flush();});
+    window.addEventListener('pagehide',()=>{this.research.transition(this.state.snapshot.current,false,'pagehide');this.research.flush();});
+    if(!this.collectNicknames){
+      this.sessionDraft.displayName='Anonymous Explorer';for(const input of this.root.querySelectorAll<HTMLInputElement>('#mmc-name-fields input'))input.required=false;this.root.querySelector<HTMLElement>('#mmc-name-fields')!.hidden=true;
+      this.root.querySelector('#mmc-local-note')!.textContent='Nickname collection is disabled. Adventures use random session IDs on this browser.';void this.lookupReturning();
+    }
     this.applyPreferences();
   }
   cityReady(): void { this.ready=true; this.applyPreferences(); this.getGame().setGameplayEnabled(this.state.snapshot.gameplayEnabled); }
@@ -98,20 +128,23 @@ export class Application {
       else if (s.gameplayEnabled) { (document.activeElement as HTMLElement | null)?.blur(); this.getGame().renderer.domElement.focus(); }
       else { const layer=this.layers[active]; const focus=layer?.querySelector<HTMLElement>('input,button:not(:disabled)'); (focus ?? layer)?.focus({preventScroll:true}); if(layer)layer.scrollTop=0; }
     }
-    this.layers.HUD.querySelector('.mmc-hud__bl > .mmc-keyhint')!.toggleAttribute('hidden',!this.preferences.hints);
+    this.keyGuide.setVisible(this.preferences.hints);
     this.updateHud(this.hudData);
+    this.arcade.onCompleteShown(active==='TRAINING_COMPLETE');
     this.previous=s;
   }
   private action(action: string): void {
     if(this.busy) return;
+    if(this.session)this.research.record(this.session.id,'ui_action',{metadata:{action}});
     switch(action) {
       case 'play': void this.continueSession(); break;
-      case 'leaderboard': this.state.navigate('LEADERBOARD'); break;
+      case 'leaderboard': this.arcade.setMenuLeaderboard(this.leaderboardSource?.()??[]); this.onLeaderboardOpened?.(); this.state.navigate('LEADERBOARD'); break;
+      case 'play-again': this.onPlayAgain?.(); break;
       case 'continue-adventure': if(this.matches.length===1)void this.begin(this.matches[0]); break;
       case 'new-adventure': if(!this.sessionBusy&&this.state.snapshot.current==='MAIN_MENU'&&this.matches.length){this.sessionBusy=true;void this.newSession().finally(()=>this.sessionBusy=false);} break;
       case 'return-training': void this.returnToTraining(); break;
       case 'begin-main-game': if(this.session?.trainingComplete)void this.advance('MAIN_GAME').catch(()=>this.notify('Progress could not be saved. Please try again.','warning')); break;
-      case 'back-menu': case 'exit': this.session=null; this.state.navigate('MAIN_MENU'); break;
+      case 'back-menu': case 'exit': this.research.end(); this.session=null; this.state.navigate('MAIN_MENU'); break;
       case 'dashboard': this.state.navigate('STUDENT_DASHBOARD'); break;
       case 'settings': this.state.open('SETTINGS'); break;
       case 'pause': this.state.open('PAUSED'); break;
@@ -121,34 +154,52 @@ export class Application {
       case 'dialogue-continue': { const callback=this.dialogue?.onContinue; this.dialogue=null; this.state.close(); callback?.(); break; }
     }
   }
+  /** The student's Food / Not Food choice in the Training Lab (buttons, 1 / 2, F / N). */
+  private classifyChoice(value:'food'|'non-food'):void{
+    if(this.state.snapshot.current!=='TRAINING'||!this.training?.item)return;
+    const event: ClassificationEvent = { itemId: this.training.item.id, choice: value };
+    this.onClassification?.(event); for (const listener of this.classificationListeners) listener(event);
+  }
   private renderMenuMatches():void{
     const found=this.matches.length>0;
     this.root.querySelector<HTMLElement>('#mmc-resume')!.hidden=!found;
     this.root.querySelector<HTMLElement>('#mmc-play')!.hidden=found;
     this.root.querySelector<HTMLElement>('#mmc-continue-wrap')!.hidden=this.matches.length!==1;
-    this.root.querySelector('#mmc-resume-message')!.textContent=this.matches.length===1?'Welcome back!':"There’s more than one adventure with this name. Try a different nickname, or start a new adventure. Your other adventures will stay safe.";
+    this.root.querySelector('#mmc-resume-message')!.textContent=this.matches.length===1?'Welcome back!':"There’s more than one adventure with this name. Start a new adventure, or ask your teacher for help. Your other adventures will stay safe.";
   }
   private async lookupReturning():Promise<void>{
     const version=this.lookupVersion,name=this.sessionDraft.displayName.trim();
     if(!name||this.sessionBusy||this.state.snapshot.current!=='MAIN_MENU')return;
+    if(this.collectNicknames&&(namePartProblem(this.sessionDraft.firstName,'first')||namePartProblem(this.sessionDraft.lastName,'last')))return;
     try{
-      const matches=await this.repository.findByName(name);
-      if(version===this.lookupVersion&&this.state.snapshot.current==='MAIN_MENU'&&!this.sessionBusy){this.matches=matches;this.renderMenuMatches();}
+      const matches=await this.findReturning(name);
+      if(version===this.lookupVersion&&this.state.snapshot.current==='MAIN_MENU'&&!this.sessionBusy){this.matches=this.collectNicknames?matches:matches.filter(s=>s.identityCollected===false).sort((a,b)=>b.lastSavedAt.localeCompare(a.lastSavedAt)).slice(0,1);this.renderMenuMatches();}
     }catch{/* Submission displays storage failures; typing never replaces saved data. */}
+  }
+  /** Returning-student lookup: first + last name (older single-name saves match by nickname = full or first name). */
+  private findReturning(name:string):Promise<SessionContext[]>{
+    const r=this.repository as SessionRepository;
+    return this.collectNicknames&&r.findByPerson?r.findByPerson(this.sessionDraft.firstName,this.sessionDraft.lastName):r.findByName(name);
   }
   private async continueSession():Promise<void>{
     if(this.sessionBusy||this.state.snapshot.current!=='MAIN_MENU')return;
-    const name=this.sessionDraft.displayName.trim().normalize('NFC');
-    const valid=name.length>0&&name.length<=32&&!/[\u0000-\u001f\u007f]/.test(name);
     const validation=this.root.querySelector('#mmc-validation')!;
-    validation.textContent=valid?'':'Please enter a nickname, up to 32 characters.';
-    this.root.querySelector('#mmc-name')!.setAttribute('aria-invalid',String(!valid));
-    if(!valid)return;
-    this.sessionDraft.displayName=name;(this.root.querySelector('#mmc-name') as HTMLInputElement).value=name;
+    let name='Anonymous Explorer';
+    if(this.collectNicknames){
+      const first=this.root.querySelector<HTMLInputElement>('#mmc-first-name')!,last=this.root.querySelector<HTMLInputElement>('#mmc-last-name')!;
+      const problems=[namePartProblem(first.value,'first'),namePartProblem(last.value,'last')];
+      first.setAttribute('aria-invalid',String(!!problems[0]));last.setAttribute('aria-invalid',String(!!problems[1]));
+      validation.textContent=problems[0]&&problems[1]&&!cleanNamePart(first.value)&&!cleanNamePart(last.value)?'Please enter your first name and last name.':problems.filter(Boolean).join(' ');
+      if(problems[0]||problems[1]){(problems[0]?first:last).focus();return;}
+      first.value=this.sessionDraft.firstName=cleanNamePart(first.value);last.value=this.sessionDraft.lastName=cleanNamePart(last.value);
+      name=fullName(first.value,last.value);
+    } else validation.textContent='';
+    this.sessionDraft.displayName=name;
     this.lookupVersion++;clearTimeout(this.lookupTimer);
     this.sessionBusy=true;
     try{
-      this.matches=await this.repository.findByName(name);
+      this.matches=await this.findReturning(name);
+      if(!this.collectNicknames)this.matches=this.matches.filter(s=>s.identityCollected===false).sort((a,b)=>b.lastSavedAt.localeCompare(a.lastSavedAt)).slice(0,1);
       if(!this.matches.length)await this.newSession();
       else{
         this.renderMenuMatches();
@@ -158,11 +209,13 @@ export class Application {
     finally{this.sessionBusy=false;}
   }
   private async newSession():Promise<void>{
-    const name=this.sessionDraft.displayName.trim();if(!name||name.length>32)return;
-    const session:SessionContext={id:crypto.randomUUID(),displayName:name,checkpoint:'TUTORIAL',tutorialComplete:false,trainingComplete:false,lastSavedAt:new Date().toISOString()};
-    try{await this.repository.save(session);await this.begin(session);}catch{this.notify('Your progress could not be saved. Check browser storage and try again.','warning');}
+    const name=this.sessionDraft.displayName.trim();if(!name||name.length>2*NAME_PART_MAX+1)return;
+    const names=this.collectNicknames?{firstName:cleanNamePart(this.sessionDraft.firstName),lastName:cleanNamePart(this.sessionDraft.lastName)}:{};
+    const session:SessionContext={id:crypto.randomUUID(),displayName:name,...names,identityCollected:this.collectNicknames,checkpoint:'TUTORIAL',tutorialComplete:false,trainingComplete:false,lastSavedAt:new Date().toISOString()};
+    try{await this.repository.save(session);await this.begin(session,true);}catch{this.notify('Your progress could not be saved. Check browser storage and try again.','warning');}
   }
-  private async begin(session:SessionContext):Promise<void>{
+  private async begin(session:SessionContext,isNew=false):Promise<void>{
+    this.research.begin(session.id,isNew);
     this.session={...session};this.state.setProgress(session.tutorialComplete,session.trainingComplete);this.tutorial.reset();
     this.layers.TRAINING_COMPLETE.querySelector<HTMLButtonElement>('button')!.disabled=!session.trainingComplete;
     // Saves from the short-lived build that let any player skip training sit at EXPLORATION without finished
@@ -186,6 +239,7 @@ export class Application {
   setMapMarkers(markers:readonly MapMarker[]):void{this.minimap.setMarkers(markers);this.fullMap.setMarkers(markers);}
   private keydown(e: KeyboardEvent): void {
     const s=this.state.snapshot;
+    if(!e.repeat)this.keyGuide.press(e.code);
     if(e.code==='KeyM'&&!e.repeat&&!this.busy&&!(e.target instanceof Element&&e.target.closest('input,textarea,select,[contenteditable]'))&&(s.gameplayEnabled||s.current==='MAP')){
       e.preventDefault();e.stopImmediatePropagation();if(s.current==='MAP')this.state.close();else this.state.open('MAP');return;
     }
@@ -200,12 +254,20 @@ export class Application {
       else if(s.screen!=='MAIN_MENU') this.state.navigate('MAIN_MENU');
       return;
     }
-    if (s.gameplayEnabled && this.encounterPrompt && !e.repeat && !(e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable]'))) {
+    // a focused button inside the explanation panel (See the clues / Back / Continue / See why) keeps Enter and Space for itself
+    const panelButton=e.target instanceof Element&&!!e.target.closest('.mmc-knn-panel button')&&(e.code==='Enter'||e.code==='Space'||e.code==='NumpadEnter');
+    if (s.gameplayEnabled && this.encounterPrompt && e.repeat && !panelButton && this.encounterPrompt.actions.some(a=>a.key===e.code||(a.key==='Space'&&e.code==='Enter'))) { e.preventDefault(); e.stopImmediatePropagation(); return; }   // held keys never repeat an action
+    if (s.gameplayEnabled && this.encounterPrompt && !e.repeat && !panelButton && !(e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable]'))) {
       const action=this.encounterPrompt.actions.find(a=>a.key&&(a.key===e.code||(a.key==='Space'&&e.code==='Enter')));
-      if(action){e.preventDefault();e.stopImmediatePropagation();this.onEncounterAction?.(action.id);return;}
+      if(action){
+        e.preventDefault();e.stopImmediatePropagation();
+        // one press = one step: the key must be released before it can trigger the next action; locked actions do nothing
+        if(action.disabled||this.keyLatch.has(e.code))return;
+        this.keyLatch.add(e.code);this.onEncounterAction?.(action.id);return;
+      }
     }
-    if (s.current==='TRAINING' && this.training?.item && ['Digit1','Digit2'].includes(e.code) && !e.repeat && !(e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable]'))) {
-      e.preventDefault(); this.layers.TRAINING.querySelector<HTMLButtonElement>(`[data-value="${e.code==='Digit1'?'food':'non-food'}"]`)?.click();
+    if (s.current==='TRAINING' && this.training?.item && ['Digit1','Digit2','KeyF','KeyN'].includes(e.code) && !e.repeat && !(e.target instanceof Element && e.target.closest('input,textarea,select,[contenteditable]'))) {
+      e.preventDefault(); this.layers.TRAINING.querySelector<HTMLButtonElement>(`[data-classify="${e.code==='Digit1'||e.code==='KeyF'?'food':'non-food'}"]:not(:disabled)`)?.click();
     }
     if(e.key==='Tab' && !s.gameplayEnabled) {
       const layer=this.layers[s.current];
@@ -218,11 +280,11 @@ export class Application {
   private applyPreferences(): void {
     this.root.dataset.minimapSize=this.preferences.minimapSize;
     const s=this.preferences, game=this.getGame(); game.setFpsCap(s.fps==='max'?0:Number(s.fps)); game.showFpsCounter(s.showFps);
-    setAudioVolume(s.sound?s.masterVolume*s.effects/10000:0);
+    gameAudio.setSettings({master:s.masterVolume/100,music:s.music/100,ambience:s.ambience/100,sfx:s.effects/100,muted:!s.sound});
     document.documentElement.setAttribute('data-mmc-reduce-motion',String(s.reduceMotion));
     this.root.style.setProperty('--mmc-text-scale',String(Number(s.textSize)/100));
     this.root.querySelectorAll('.mmc-hint').forEach(el=>(el as HTMLElement).hidden=!s.hints);
-    this.layers.HUD.querySelector('.mmc-keyhint')!.toggleAttribute('hidden',!s.hints);
+    this.keyGuide.setVisible(s.hints);
   }
   private async applySettings(s: SettingsState): Promise<void> {
     const qualityChanged=s.quality!==this.getGame().qualityLevel;
@@ -248,26 +310,7 @@ export class Application {
     this.notify(data.message,data.correct?'success':'warning');
   }
   setTraining(data: TrainingView): void {
-    this.training=data; const el=this.layers.TRAINING;
-    el.querySelector('.mmc-prompt__text')!.textContent=data.instruction ?? (data.item ? 'Is this Food or Non-Food?' : 'Waiting for a training item.');
-    const figure=el.querySelector<HTMLElement>('.mmc-item')!;
-    setItemImage(figure,data.item?.imageUrl ?? null,data.item?.displayName ?? 'Item Image');
-    figure.classList.toggle('has-stage',!!data.item&&!data.item.imageUrl);
-    el.querySelector('.mmc-item-name')!.textContent=data.item?.displayName ?? '';
-    const list=el.querySelector('.mmc-item-features__list')!; list.replaceChildren();
-    for(const f of data.item?.features ?? []){
-      const li=document.createElement('li'); li.className='mmc-feature-card'; li.dataset.feature=f.key;
-      const icon=document.createElement('span'); icon.className='mmc-feature-card__icon'; icon.setAttribute('aria-hidden','true'); icon.textContent=f.icon ?? '•';
-      const label=document.createElement('span'); label.className='mmc-feature-card__label'; label.textContent=f.label;
-      const value=document.createElement('span'); value.className='mmc-feature-card__value'; value.textContent=f.value;
-      li.append(icon,label,value); list.append(li);
-    }
-    el.querySelector<HTMLElement>('.mmc-item-features')!.hidden=!data.item?.features?.length;
-    el.querySelectorAll<HTMLButtonElement>('.mmc-classify').forEach(b=>{b.disabled=!data.item;b.removeAttribute('aria-pressed');});
-    this.setTrainingLoading(!!data.loading);
-    const p=data.progress; el.querySelector('.mmc-counter__value')!.textContent=p?`${p.completed} / ${p.total}`:'No examples yet';
-    const bars=el.querySelectorAll<HTMLElement>('.mmc-progress'); bars.forEach((bar,i)=>setProgress(bar,p?(i===0?p.completed:i===1?p.food:p.nonFood):0,Math.max(1,p?.total ?? 1)));
-    const counters=el.querySelectorAll('.mmc-num'); counters.forEach((counter,i)=>counter.textContent=p?String(i===0?p.food:p.nonFood):'—');
+    this.training=data; this.arcade.setTraining(data); this.setTrainingLoading(!!data.loading);
   }
   /** Element the 3D item preview renders into (Training Lab item card). */
   get trainingStage(): HTMLElement { return this.layers.TRAINING.querySelector<HTMLElement>('[data-item-stage]')!; }
@@ -278,46 +321,50 @@ export class Application {
     box.classList.toggle('is-message',!loading&&!!message);
   }
   /** Briefly confirm the student's own choice (it never says whether the choice was "right"). */
-  acknowledgeTrainingChoice(message:string):void{
-    const el=this.layers.TRAINING; el.querySelectorAll<HTMLButtonElement>('.mmc-classify').forEach(b=>b.disabled=true);
-    const hint=el.querySelector<HTMLElement>('.mmc-hint')!; hint.textContent=message; hint.classList.add('is-ack');
-    clearTimeout(this.ackTimer); this.ackTimer=window.setTimeout(()=>{hint.classList.remove('is-ack');hint.textContent='Drag the item to turn it around. There are no trick questions — Munch learns from what you choose.';},1600);
-  }
+  acknowledgeTrainingChoice(message:string):void{ this.arcade.acknowledgeChoice(message); }
   /** Show / hide the main-game encounter prompt (HUD). */
   setEncounterPrompt(view:EncounterPromptView|null):void{
     this.encounterPrompt=view; const box=this.layers.HUD.querySelector<HTMLElement>('.mmc-encounter')!;
-    box.hidden=!view; if(!view)return;
+    box.hidden=!view; box.classList.toggle('mmc-encounter--practice',view?.variant==='practice');
+    const space=view?.actions.find(a=>a.key==='Space'); const sl=spaceLabelFor(space); this.keyGuide.setSpace(sl.label,sl.state); this.keyGuide.setReplay(!!view?.actions.some(a=>a.key==='KeyR'));
+    if(!view){if(box.contains(document.activeElement)&&this.state.snapshot.gameplayEnabled)this.getGame().renderer.domElement.focus();return;}
     box.querySelector('.mmc-encounter__name')!.textContent=view.itemName;
     box.querySelector('.mmc-encounter__text')!.textContent=view.text;
     const actions=box.querySelector('.mmc-encounter__actions')!; actions.replaceChildren();
     for(const a of view.actions){
-      const b=document.createElement('button'); b.type='button'; b.className=`mmc-btn mmc-btn--${a.tone ?? 'primary'} mmc-btn--sm`; b.dataset.encounter=a.id;
+      const b=document.createElement('button'); b.type='button'; b.className=`mmc-btn mmc-btn--${a.tone ?? 'primary'} mmc-btn--sm`; b.dataset.encounter=a.id; if(a.disabled){b.disabled=true;b.setAttribute('aria-disabled','true');}
       const label=document.createElement('span'); label.textContent=a.label; b.append(label);
-      if(a.key){const k=document.createElement('kbd'); k.className='mmc-kbd'; k.textContent=a.key==='Space'?'Space':a.key.replace('Digit',''); b.append(k);}
+      if(a.key){const k=document.createElement('kbd'); k.className='mmc-kbd'; k.textContent=a.key==='Space'?'Space':a.key.replace(/^(Digit|Key)/,''); b.append(k);}
       actions.append(b);
     }
+    requestAnimationFrame(()=>this.root.style.setProperty('--mmc-prompt-h',`${Math.round(box.offsetHeight)}px`));
+    // keep the measurement current when the prompt re-wraps (window resize, rotation, a narrower panel): the tutorial
+    // card is positioned from it and would otherwise overlap a taller panel
+    if(!this.promptObserver&&typeof ResizeObserver==='function'){this.promptObserver=new ResizeObserver(()=>{if(box.offsetHeight)this.root.style.setProperty('--mmc-prompt-h',`${Math.round(box.offsetHeight)}px`);});this.promptObserver.observe(box);}
   }
-  setTrainingCompletion(data: TrainingCompletion): void {
-    this.completion=data; this.layers.TRAINING_COMPLETE.querySelector('p')!.textContent=`Munch studied ${data.exampleCount} examples. ${data.completed?'Training is complete.':'Training is not complete yet.'}`;
-    this.layers.TRAINING_COMPLETE.querySelector<HTMLButtonElement>('button')!.disabled=!data.completed;
-    let retry=this.layers.TRAINING_COMPLETE.querySelector<HTMLButtonElement>('[data-action="return-training"]');
-    if(!retry){retry=document.createElement('button');retry.type='button';retry.className='mmc-btn mmc-btn--primary';retry.dataset.action='return-training';retry.textContent='Return to Training Lab';this.layers.TRAINING_COMPLETE.querySelector('.mmc-panel')?.append(retry);}
-    retry.hidden=data.completed;
-  }
+  private promptObserver:ResizeObserver|null=null;
+  setTrainingCompletion(data: TrainingCompletion): void { this.completion=data; this.arcade.setCompletion(data); }
   async showTrainingCompletion():Promise<void>{
     if(!this.completion?.completed||!Number.isInteger(this.completion.exampleCount)||this.completion.exampleCount<1||!this.session?.tutorialComplete||this.state.snapshot.screen!=='TRAINING')throw new Error('Real completion data in the training stage is required.');
     const prior=this.session;this.session={...prior,trainingComplete:true};
     try{await this.advance('TRAINING_COMPLETE');}catch(error){this.session=prior;throw error;}
   }
+  /** HUD layer that hosts the KNN thought bubble (above the city, below overlays such as Pause). */
+  get bubbleHost(): HTMLElement { return this.layers.HUD; }
   get predictionStage(): HTMLElement {
     let el=this.layers.HUD.querySelector<HTMLElement>('.mmc-knn-panel');
     if(!el){el=document.createElement('section');el.className='mmc-knn-panel';el.hidden=true;el.setAttribute('aria-label','Munch prediction explanation');this.layers.HUD.append(el);}
     return el;
   }
-  get learningResultsStage(): HTMLElement {
-    let el=this.layers.RESULTS.querySelector<HTMLElement>('.mmc-learning-results');
-    if(!el){el=document.createElement('section');el.className='mmc-learning-results';this.layers.RESULTS.querySelector('.mmc-results__actions')!.before(el);}
-    return el;
+  /** Start the next challenge round (RESULTS → MAIN_GAME) for the current, already trained session. */
+  async playAgain():Promise<void>{ if(this.session&&this.state.snapshot.screen==='RESULTS') await this.advance('MAIN_GAME'); }
+  /** Timer + score HUD (null hides it): the package's arcade HUD fed by the challenge controller. */
+  setChallengeHud(view: ChallengeHudView | null): void { this.challengeHud=view; this.arcade.setHud(view,['MAIN_GAME','EXPLORATION'].includes(this.state.snapshot.screen)); }
+  /** "CORRECT! +100" / "WRONG! −50" verdict after an encounter (icon + word + colour). */
+  showPoints(points:number,correct:boolean):void{ this.arcade.showPoints(points,correct); }
+  announce(message:string,visible=true):void{
+    let live=this.root.querySelector<HTMLElement>('#mmc-timer-live'); if(!live){live=document.createElement('div');live.id='mmc-timer-live';live.className='mmc-sr-only';live.setAttribute('aria-live','assertive');this.root.append(live);}
+    live.textContent=message; if(visible) this.notify(message,'warning');
   }
   async showGameResults(data:ResultsData):Promise<void>{this.setResults(data);if(this.state.snapshot.screen==='MAIN_GAME')await this.advance('RESULTS');}
   async returnToTraining():Promise<void>{
@@ -325,21 +372,15 @@ export class Application {
     const prior=this.session;this.session={...prior,trainingComplete:false};
     try{await this.advance('TRAINING');}catch{this.session=prior;this.notify('Could not return to training. Please try again.','warning');}
   }
-  setResults(data: ResultsData | null): void {
-    const el=this.layers.RESULTS; const title=el.querySelector('.mmc-celebrate__text')!;
-    title.textContent=data?(data.completed?'Completed':'Results'):'No results yet'; title.setAttribute('data-text',title.textContent!);
-    const stars=el.querySelector<HTMLElement>('.mmc-stars')!, ring=el.querySelector<HTMLElement>('.mmc-ring')!; stars.hidden=ring.hidden=!data;
-    if(data) { setStars(stars,data.stars); setRing(ring,data.accuracy); }
-    const values=data?[data.correctPredictions,data.incorrectPredictions,data.correctPredictions+data.incorrectPredictions]:['—','—','—']; el.querySelectorAll('.mmc-tally__num').forEach((n,i)=>n.textContent=String(values[i]));
-    let score=el.querySelector<HTMLElement>('.mmc-results-score'); if(!score) { score=document.createElement('p'); score.className='mmc-body mmc-results-score'; el.append(score); } score.textContent=data?`Score: ${data.score}`:'';
-    el.querySelector('.mmc-body.mmc-muted')!.textContent=data?'Results supplied by gameplay.':'Results will appear when real gameplay supplies them.';
-  }
+  setResults(data: ResultsData | null): void { this.arcade.setResults(data); }
+  /** Global leaderboard updates (loading → ready/error) for the Results screen or the main-menu leaderboard. */
+  setGlobalBoard(target: 'results' | 'menu', view: GlobalBoardView): void { this.arcade.setGlobalBoard(target, view); }
+  /** Set by the item integration: called when the main-menu leaderboard opens (fetches the global board). */
+  onLeaderboardOpened: (() => void) | null = null;
   updateHud(data: HudData): void {
     this.hudData={...data};
     if(data.objective!==undefined) this.root.querySelector('.mmc-objective__title')!.textContent=data.objective;
     if(data.instruction!==undefined) this.root.querySelector('.mmc-objective__text')!.textContent=data.instruction;
-    for(const [id,value,label] of [['mmc-timer',data.remainingSeconds,'Time'],['mmc-score',data.score,'Score']] as const) {
-      const el=this.root.querySelector<HTMLElement>(`#${id}`)!; el.hidden=value===undefined || this.state.snapshot.screen!=='MAIN_GAME'; if(value!==undefined) el.textContent=`${label}: ${value}`;
-    }
+    this.setChallengeHud(this.challengeHud ?? null);
   }
 }

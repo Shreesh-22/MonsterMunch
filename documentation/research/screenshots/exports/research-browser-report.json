@@ -1,0 +1,95 @@
+{
+  "checks": [
+    {
+      "name": "separate localhost tool clearly states authentication limitation",
+      "ok": true
+    },
+    {
+      "name": "nickname checkbox is unchecked by default",
+      "ok": true
+    },
+    {
+      "name": "sessions listed by stable ID, without nickname",
+      "ok": true
+    },
+    {
+      "name": "JSON download has schema v1 and complete actual research data",
+      "ok": true
+    },
+    {
+      "name": "JSON excludes identity by default",
+      "ok": true
+    },
+    {
+      "name": "filename uses session ID, never nickname",
+      "ok": true
+    },
+    {
+      "name": "missing student predictions, priorities and feedback remain explicit",
+      "ok": true
+    },
+    {
+      "name": "all 69 actual nearest neighbors are retained",
+      "ok": true
+    },
+    {
+      "name": "CSV ZIP contains related tables and manifest",
+      "ok": true
+    },
+    {
+      "name": "CSV neighbors are separate rows with session associations",
+      "ok": true
+    },
+    {
+      "name": "CSV empty feedback does not fabricate records",
+      "ok": true
+    },
+    {
+      "name": "nickname included only after explicit selection",
+      "ok": true
+    },
+    {
+      "name": "download request events recorded exactly once per click",
+      "ok": true
+    },
+    {
+      "name": "browser process restart preserves recorded sessions",
+      "ok": true
+    },
+    {
+      "name": "touch export works",
+      "ok": true
+    },
+    {
+      "name": "export buttons meet 44px touch target",
+      "ok": true
+    },
+    {
+      "name": "keyboard focus remains on an interactive element",
+      "ok": true
+    },
+    {
+      "name": "nickname-disabled setup hides name entry",
+      "ok": true
+    },
+    {
+      "name": "anonymous session gets stable random ID without collecting nickname",
+      "ok": true
+    },
+    {
+      "name": "anonymous save/resume retains the same session ID",
+      "ok": true
+    },
+    {
+      "name": "no unexpected external requests or student uploads",
+      "ok": true
+    },
+    {
+      "name": "no browser application errors",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "outgoing": [],
+  "deviceCoverage": "Headless Chrome desktop and emulated mobile/touch; no physical device or assistive-technology compliance testing."
+}

@@ -1,0 +1,8 @@
+# Local configuration only. Existing hosted project/history must be reviewed before any deployment.
+project_id = "monster-munch-city-local"
+[functions.mmc-leaderboard-submit]
+# Intentionally public submission handler; publishable keys are not user authorization.
+verify_jwt = false
+[functions.mmc-research-ingest]
+# Additional app capability checks are required; entrypoint is hard-disabled regardless of this setting.
+verify_jwt = true

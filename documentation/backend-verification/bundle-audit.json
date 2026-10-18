@@ -1,0 +1,11 @@
+{
+  "server_only_markers_checked": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "MMC_LEADERBOARD_SALT",
+    "SET LOCAL ROLE",
+    "identity_upload_not_approved"
+  ],
+  "server_only_markers_found": false,
+  "research_upload_flag_unchanged": true,
+  "research_entrypoint_disabled": true
+}

@@ -1,0 +1,140 @@
+# Supabase backend completion — local preparation, 2026-10-17
+
+The backend is substantially implemented and locally tested. **Hosted deployment and research activation are not complete or authorized by this task.** Research ingestion remains hard-disabled, the game has no research upload hook, and no hosted database/Edge Function/resource was modified. No student records were read or uploaded.
+
+See [audit](SUPABASE_BACKEND_AUDIT.md) and [deployment checklist](SUPABASE_DEPLOYMENT_CHECKLIST.md).
+
+## Verification boundaries
+
+| Evidence | Result |
+| --- | --- |
+| Existing MCP tools | Available, but all four initial inspection calls failed: `OAuth token refresh failed: Failed to parse server response` |
+| MCP configuration | Existing project_ref=rkuwptrqfxgatnhyrnih and read_only=true verified without printing credentials; unchanged |
+| CLI project metadata | Successful read-only projects list: intended project, ACTIVE_HEALTHY, us-east-1, PostgreSQL 17.11.0.003, matching database host |
+| Hosted schemas/history/RLS/functions/advisor | Not freshly verified; OAuth blocks MCP inspection |
+| Historical hosted evidence | Setup report records two private schemas, twelve research/identity tables, 37 indexes, 35 policies, three restricted roles and repaired versions 20261016025536/20261016025537 |
+| Local database | Disposable PGlite, all five migrations applied in dependency order, including proposed receipt/hardening migrations |
+| Hosted changes | None; no db push/reset/link/repair, migration application, function deployment, secret updates or production writes |
+
+CLI metadata is not evidence that the new local code or migrations are hosted. The older verification and architecture files contain pre-repair statements; SUPABASE_SETUP_REPORT.md records the later successful historical repair. Restore OAuth before comparing today's live database to any local artifact.
+
+## Existing features preserved
+
+The canonical research schema v1, recorder, local storage, JSON and CSV ZIP exports, actual frontend KNN model/results, twelve-table database design and existing RLS/role definitions were reused. The global leaderboard already existed: a separate private schema, constrained score table, rate events, public limited read RPC, service-role-only submit RPC, Edge handler, queue/backoff and local fallback. None was recreated blindly.
+
+No Phase 3 tutorial, keyboard, KNN animation, clue-review, Results, scoring, timer, audio or gameplay source was edited. Backend integration uses isolated modules; no new data-collection hooks were attached. Original migrations remain byte-identical.
+
+## Research field audit against schema v1
+
+This is a capability inventory, **not evidence of institutional approval**. The existing privacy checklist explicitly leaves collection approval unresolved.
+
+| Candidate fields | Existing source and limitations |
+| --- | --- |
+| Session ID/start/completion | Stable per-adventure ID; observed timestamps/status/reasons, optional old start/completion values |
+| Participant pseudonym | Session ID is available for correlation; no separately approved longitudinal participant identifier |
+| Game version | Not collected as a dedicated field; KNN encoding version is present and is not a game version |
+| Training object/label/order/time/features | Actual item ID, exact Food/Not Food label, sequence, displayed clues, foreground-active or legacy timing, model numeric/vector values |
+| Expected category at training time | No independent truth label in the training-response record; do not manufacture one from the student's label |
+| Encounters/prediction/K/neighbors | Source encounter IDs and timestamps, inspect/notice/action state, actual K/effective K, query and neighbor vectors/distances/student labels/votes, predicted label, evaluation truth/correctness |
+| Student prediction/feedback/priorities | Optional schema support; current UI does not collect these. Missing values remain tagged/null and empty categories stay empty |
+| Explanation LOOK/REMEMBER/COMPARE/VOTE/DECIDE, clue/replay/Continue views | Existing explanation snapshots and general UI activities are available; audio/animation hooks do not constitute approved stage-view telemetry. No new tracking added |
+| Results | Existing v1 correct/incorrect/prediction totals, accuracy, completion and correct-count score |
+| Total arcade points / gameplay-only elapsed time | Newer arcade scoring and challenge clock are not dedicated v1 research measurements. v1 results.score remains correct-count, not +100/−50 points; activeMs includes observed session phases |
+
+A research-team decision and versioned schema review must precede any added game-version, participant-linking, arcade-point, detailed learning-view or new identity fields. Do not relabel old values or fabricate retrospective events.
+
+## Prepared ingestion implementation
+
+### Normalization and validation
+
+`supabase/backend/research.ts` parses the existing strict schema, rejects unknown versions, malformed/cross-session IDs and inconsistent bidirectional explanation/encounter links, checks vector dimensions, and maps approved source values into the existing eleven research tables. The twelfth table is identity, which this pipeline deliberately cannot write.
+
+- No backend KNN calculation: student labels, distance numbers, votes, query/training vectors and correctness are copied from actual source records.
+- Existing `recorded`/`not_collected`/`not_applicable` status/reason provenance remains in field_status; absent values become NULL, not invented defaults.
+- Training order, elapsed response seconds and feature snapshots retain their original precision.
+- Referenced before/after result versions must actually be present; unsupported references are rejected rather than synthesized.
+- Only completed/finalized snapshots are accepted. Incomplete exports remain valid locally, but are not uploadable by this first ingestion contract; child lifecycle UPDATE permissions are not broadened.
+- Identity-bearing bundles are rejected, including first/last names. Exclude identity at export. There is no silent truncation into the nickname-only identity table.
+- Envelope exportedAt participates in the immutable payload fingerprint; it is not added as a new research table column. The original bundle stays in the local outbox/export. The database mapping is not a verbatim JSON archive or a complete reverse-export implementation.
+
+### Atomic storage and durable receipt
+
+`supabase/backend/store.ts` accepts an injected transactional database adapter. A future restricted server login must be a member of the existing mmc_research_ingest NOLOGIN group and must not bypass RLS. No such login/credentials were created or requested.
+
+Every delivery uses a real database transaction, `SET LOCAL ROLE mmc_research_ingest`, and a parameterized transaction-local session context taken from verified server authorization. All SQL identifiers come from the fixed normalizer; values use parameters.
+
+The local receipt migration adds nullable technical `delivery_key_hash` and `payload_hash` columns, a paired-value CHECK and a partial unique delivery-key index to research_sessions. No new student measurements/tables or browser grants are introduced. SHA-256 hashes are operational idempotency metadata, not authentication.
+
+The session INSERT establishes ownership of one finalized snapshot; FK-ordered child INSERTs and the receipt commit together. Identical content/key retries return the original received_at and accepted IDs. Changed content/key, reuse across sessions, existing incompatible session rows or conflicting child IDs fail without overwriting records. Any failed child write rolls back the session, receipt metadata and all prior children.
+
+### Disabled Edge entrypoint and authorization contract
+
+`mmc-research-ingest/handler.ts` implements bounded UTF-8/JSON intake (1 MiB), strict envelope/schema validation, exact allowed-origin checks, injected capability verification and approved-budget checks, session binding, safe errors and receipts after durable commit. Its public methods cannot retrieve research records.
+
+Authorization must be institution-approved and issued/verified on a trusted server. It must bind session, expiry, research-write scope and collection approval. A guessed session ID, public project key, Origin or browser-supplied boolean cannot provide this authority. Tests inject synthetic capabilities only.
+
+**The deployed entrypoint is intentionally inert:** enabled=false, no allowed origins, authorize=null, budget=false and no database connection. `config.toml` additionally retains verify_jwt=true. An environment variable cannot activate it. Production integration still requires the actual consent/capability issuer/verifier, shared abuse limiter, restricted PostgreSQL transaction-pool adapter and chosen gateway/auth model. Opaque capability designs must be reconciled with the JWT gateway rather than assuming they pass verify_jwt=true.
+
+### Offline delivery preparation
+
+`DeliveryOutbox.ts` is a separate, unconnected module; its default transport is DisabledResearchTransport. CENTRALIZED_COLLECTION_ENABLED is still false. No HTTP transport, interval, page-load flush or gameplay dependency was added.
+
+Explicit enqueue durably stores an identity-excluded finalized bundle and stable retry key before sending. Conflicting or corrupt queued snapshots are preserved and rejected. A failed local write prevents transmission. Backoff uses capped exponential delay/jitter without a timer. A refresh preserves retries. Only a complete, matching session/key/record-ID receipt marks acknowledgement; partial receipts, network failure and response loss keep the original queued snapshot. Authorization/conflict/invalid-payload failures block retries for review. Neither acknowledgement nor failure deletes the journal or bundle.
+
+The backend and client opaque receipt-ID mapping are checked for exact equality in tests. Only tests wire the pipeline together; no source session records are uploaded in the game.
+
+## Leaderboard fixes
+
+The original 202610180001 migration and its scoring/ranking/privacy boundaries remain unchanged. Proposed additive migration 202610180003:
+
+- Serializes submit RPC validation/counting/insertion using one transaction advisory lock, closing concurrent rate-count races.
+- Returns an existing row for an identical retry; rejects a reused key with different score/name/counts/duration as submission_conflict.
+- Stops copying the HMAC client hash into permanent score rows (client_hash becomes nullable; new values are NULL). Temporary rate_events keep the hash for limits. Existing historical entry hashes are not erased by this migration; approve cleanup separately if any exist.
+- Preserves SECURITY DEFINER, fixed search_path and existing EXECUTE ACLs. Public clients can read only the ranking RPC, not protected tables or submit RPC.
+
+The Edge handler now reads bounded chunks before allocating JSON, safely handles hashing/dependency failures, maps conflicts to generic 409 responses and fails closed on missing server configuration. Logs remain codes only. CORS remains an exact allowlist, **not authentication**. Function configuration explicitly marks this public leaderboard endpoint verify_jwt=false, as required for its public/publishable-key calling model ([Supabase function configuration](https://supabase.com/docs/guides/functions/function-configuration)). This does not authorize research writes.
+
+Client improvements stay in the backend client module: strict base-URL validation, safe ranking-row validation, persistent corrupt-queue preservation, no pruning of pending/rejected results, acknowledgement validation and terminal handling of conflicting keys. Up to 200 successful queue entries remain as before; reopening an ancient result after its successful marker is pruned is not a guaranteed dedupe scenario. Device storage clearing also removes retry keys. Local scores remain the fallback when storage/network/backend is unavailable.
+
+Limitations: the browser can forge a plausible score/count tuple. Server validation enforces arithmetic, bounds, duration plausibility, dedupe and rate limiting; it cannot prove earned scores or independently validate learning. Public display format is first name plus one last initial, not anonymity. Free text can still be identifying; approve the name policy before enabling. Raw IPs are not stored by application SQL, but the HMAC input assumes a trusted gateway header. Verify header sanitization and shared-classroom NAT behavior; current limits are four new submissions/minute/client, twenty/hour/client and 300/minute globally. CORS cannot stop direct non-browser callers. Successful-submission cleanup of rate events is not a scheduled retention job; deployment needs an approved cleanup schedule. Provider infrastructure logs are outside the application's no-payload-log guarantee.
+
+## Local migrations and history safety
+
+| File | State |
+| --- | --- |
+| 202610150001_research_foundation.sql | Unchanged; historical hosted version 20261016025536 |
+| 202610150002_research_access_design.sql | Unchanged; historical hosted version 20261016025537 |
+| 202610180001_global_leaderboard.sql | Existing local Phase 2 migration unchanged; hosted application unverified |
+| 202610180002_research_delivery_receipts.sql | New local proposal; adds two optional operational columns/index, no policies/grants |
+| 202610180003_global_leaderboard_hardening.sql | New local proposal; replaces submit implementation and relaxes legacy client_hash nullability |
+
+Do not run ordinary db push from this tree: original local research versions differ from hosted versions. Preserve the original files. A separately approved deployment worktree/baseline must map the verified existing versions and exact hashes before staging only genuinely pending files. No history repair, renaming or remote SQL was performed. [Supabase migration documentation](https://supabase.com/docs/guides/deployment/database-migrations) explains why local/history agreement matters.
+
+## Security/privacy findings and approvals
+
+Locally tested: all twelve research/identity tables retain forced RLS, browser access is denied, ingest context expires with its transaction, researchers/identity readers remain separated, and ingestion cannot write identity. The leaderboard is a separate schema and never reads research/identity. Server-only secrets/SQL are not imported into frontend source. No actual credentials were added or printed. Existing .env files were not read/changed; only the public example was inspected.
+
+Research payload schema validation is not semantic proof that arbitrary metadata/free text lacks identifying content or that a browser measurement is authentic. Keep approved producer hooks and privacy review; do not add raw student text or trust session IDs as capability credentials. Local storage and exports remain unencrypted origin/profile storage, not a secured research vault. One active tab per session remains the recorder's supported timing model. The prepared outbox has an in-instance send guard; durable server idempotency handles concurrent/restarted senders, but localStorage is not a cross-process transactional database.
+
+Before research activation: consent/assent, institutional/provider/region approval, identity policy, permitted fields, retention/erasure, researcher MFA/audit access, schema exposure and actual hosted Auth/API settings must be resolved. Identity ingestion and researcher dashboards remain out of scope/unimplemented. Real-row deletion currently needs a separately designed, authorized erasure procedure because FKs use RESTRICT and ingestion has no DELETE grant.
+
+## Tests and implementation files
+
+Results and logs: `documentation/backend-verification/`.
+
+- **130/130** unit/database tests passed, including 16 new backend tests and existing research export integrity/security/game tests.
+- **17/17** cross-device leaderboard browser checks passed against the local real-migration/handler stand-in: shared ranking, offline retry, duplicate prevention, rejected forged/impossible input, private-table/write denial and safe public fields.
+- **35/35** existing gameplay browser checks passed; assertions unchanged and external requests blocked.
+- TypeScript strict check and production build passed. Two existing third-party Zod PURE-comment warnings remain nonblocking.
+- Both Edge entrypoints passed actual Deno 2.5.4 checks with the frozen dependency lock (not merely a Node mock).
+- PGlite exercised all five migrations, catalog verification SQL, restricted-role inserts, forced RLS, receipt replay, conflicting keys, child rollback, exact KNN/label/vector round trips, optional missing provenance, feedback/retraining fixtures and response loss after durable commit.
+- Prepared local research/identity inventory: still twelve tables and 35 policies; one receipt index raises private-schema indexes from 37 to 38. Hosted inventory is not claimed changed.
+- Production bundle scan found no server-only secret-variable/SQL/ingestion-validator markers. No credential values were inspected or logged.
+- The in-app browser connector failed with missing sandboxPolicy; existing standalone Playwright was used. Docker CLI exists but its daemon is unavailable, so real multi-connection PostgreSQL/Edge gateway staging checks remain outstanding. PGlite's successful advisory-lock invocation does not establish measured production contention/throughput.
+- Full git diff --check still reports the pre-existing Application.ts trailing blank line, identical in the backup and preserved.
+
+New files: supabase/backend/{research,store}.ts; functions/_shared/http.ts; mmc-research-ingest/{handler,index}.ts; functions/deno.json and deno.lock; supabase/config.toml; migrations 202610180002/202610180003; tests/backend_verification.sql; web3d/src/research/{DeliveryOutbox,deliveryIds}.ts; web3d/tests/backend.test.mjs; the three requested backend documents.
+
+Changed files: supabase/tests/README.md (current verification instructions), leaderboard function handler/index, web3d/src/leaderboard/GlobalLeaderboard.ts, package.json (register backend tests only), tests/helpers/local-supabase.mjs (apply proposed migrations locally), tests/leaderboard-browser.mjs (stronger privacy assertion: permanent client_hash must be NULL). No old assertions were removed; privacy expectations were tightened for the retention improvement. Original foundation/leaderboard migrations, recorder/schema/exports and Phase 3 components are unchanged. Generated dist is only a local build.
+
+No commit, push or deployment occurred. The next step is restore the existing MCP OAuth session, finish read-only hosted inventory/history/schema/security comparison, and obtain the specific staging/production approvals in the deployment checklist. No new remote write is needed to finish this local-preparation task.

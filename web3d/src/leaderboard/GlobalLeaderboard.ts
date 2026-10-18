@@ -1,0 +1,134 @@
+import { publicDisplayName, isValidDisplayName, validateSubmission, type LeaderboardSubmission } from './rules';
+
+/**
+ * Global (cross-device) leaderboard client.
+ *
+ * - Reads: public RPC `mmc_leaderboard_top` (rank, "First L." name, score, correct, items only).
+ * - Writes: the `mmc-leaderboard-submit` Edge Function, which validates and stores the result server-side.
+ *   The browser only ever holds the PUBLIC publishable key; it cannot write to the table itself.
+ * - Offline-first: every finished round is queued on this device with a random submission key and retried
+ *   later with the SAME key, so a result is never lost and never counted twice. Queued results are shown as
+ *   "not uploaded yet", never as global entries.
+ * - Privacy: only "First L." leaves the device; the full name, research session id and research data never do.
+ *   Nothing here touches research collection (which stays disabled).
+ */
+export interface GlobalConfig { url: string; key: string; enabled: boolean }
+export function globalConfigFromEnv(env: Record<string, string | boolean | undefined> = (import.meta.env ?? {})): GlobalConfig {
+  const url = String(env.VITE_SUPABASE_URL ?? '').replace(/\/+$/, ''); const key = String(env.VITE_SUPABASE_PUBLISHABLE_KEY ?? '');
+  const on = String(env.VITE_GLOBAL_LEADERBOARD ?? '') === 'true';
+  // the service-role/secret key must never be in the game: refuse to run with one
+  const looksSecret = /^sb_secret_/.test(key) || /service_role/.test(atobSafe(key.split('.')[1] ?? ''));
+  let validUrl=false;try{const u=new URL(url);validUrl=(u.protocol==='https:'||(u.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(u.hostname)))&&!u.username&&!u.password&&!u.search&&!u.hash&&u.pathname==='/';}catch{}
+  return {url,key,enabled:on&&validUrl&&key.length>20&&!looksSecret};
+}
+function atobSafe(s: string): string { try { return typeof atob === 'function' ? atob(s.replace(/-/g, '+').replace(/_/g, '/')) : ''; } catch { return ''; } }
+
+export const GLOBAL_QUEUE_KEY = 'mmc.leaderboard.global.v1';
+export type QueueState = 'pending' | 'submitted' | 'rejected';
+export interface QueuedResult {
+  localEntryId: string; submissionKey: string; payload: LeaderboardSubmission; state: QueueState;
+  entryId?: string; rank?: number; attempts: number; lastTriedAt?: number; reason?: string; createdAt: string;
+}
+export interface GlobalRow { rank: number; displayName: string; score: number; correct: number; items: number; you: boolean }
+export interface RoundResult { score: number; correct: number; wrong: number; items: number; durationSeconds: number }
+
+type Fetch = typeof fetch;
+const TIMEOUT_MS = 7000;
+/** Retry back-off after failed attempts: 0 s, 15 s, 1 min, 5 min, then every 15 min. */
+const BACKOFF = [0, 15_000, 60_000, 300_000, 900_000];
+
+export class GlobalLeaderboard {
+  private inFlight: Promise<void> | null = null;
+  private queueUnreadable=false;
+  constructor(readonly config: GlobalConfig = globalConfigFromEnv(),
+    private readonly storage: Pick<Storage, 'getItem' | 'setItem'> | null = (() => { try { return localStorage; } catch { return null; } })(),
+    private readonly fetchImpl: Fetch | null = typeof fetch === 'function' ? fetch.bind(globalThis) : null,
+    private readonly now: () => number = () => Date.now()) {}
+
+  get enabled(): boolean { return this.config.enabled && !!this.fetchImpl; }
+
+  private read():QueuedResult[] {
+    try{const raw=this.storage?.getItem(GLOBAL_QUEUE_KEY),rows=JSON.parse(raw??'[]');
+      if(!Array.isArray(rows)||rows.some(r=>!r||typeof r.localEntryId!=='string'||!['pending','submitted','rejected'].includes(r.state)||!Number.isInteger(r.attempts)||r.attempts<0||!validateSubmission(r.payload).ok||r.payload.submissionKey!==r.submissionKey))throw Error('invalid queue');
+      this.queueUnreadable=false;return rows;
+    }catch{this.queueUnreadable=true;return [];}
+  }
+  private write(q:QueuedResult[]):boolean {
+    if(this.queueUnreadable||!this.storage)return false;
+    try{const active=q.filter(r=>r.state!=='submitted'),history=q.filter(r=>r.state==='submitted').slice(-200);this.storage.setItem(GLOBAL_QUEUE_KEY,JSON.stringify([...history,...active]));return true;}catch{return false;}
+  }
+  record(localEntryId: string): QueuedResult | undefined { return this.read().find((r) => r.localEntryId === localEntryId); }
+  get pending(): QueuedResult[] { return this.read().filter((r) => r.state === 'pending'); }
+
+  /** Queue a finished round once (idempotent per local entry). Returns null if it cannot be published
+   *  (no name collected, or it fails the shared rules — e.g. an impossible result from a damaged save). */
+  enqueue(localEntryId: string, firstName: string | undefined, lastName: string | undefined, r: RoundResult): QueuedResult | null {
+    const q = this.read(); const existing = q.find((x) => x.localEntryId === localEntryId); if (existing) return existing;
+    const displayName = publicDisplayName(firstName, lastName); if (!displayName) return null;
+    const submissionKey = randomKey();
+    const v = validateSubmission({ displayName, score: r.score, correct: r.correct, wrong: r.wrong, items: r.items, durationSeconds: Math.max(1, Math.min(125, Math.round(r.durationSeconds))), submissionKey });
+    if (!v.ok) return null;
+    const rec: QueuedResult = { localEntryId, submissionKey, payload: v.value, state: 'pending', attempts: 0, createdAt: new Date(this.now()).toISOString() };
+    q.push(rec); return this.write(q)?rec:null;
+  }
+
+  /** Try to upload every pending result (one at a time, with back-off). Safe to call often. */
+  flush(force = false): Promise<void> {
+    if (!this.enabled) return Promise.resolve();
+    if (this.inFlight) return this.inFlight;
+    const run = (async () => {
+      await Promise.resolve();   // always async, so the in-flight marker below is set before it is cleared
+      for (const rec of this.pending) {
+        const wait = BACKOFF[Math.min(rec.attempts, BACKOFF.length - 1)];
+        if (!force && rec.lastTriedAt && this.now() - rec.lastTriedAt < wait) continue;
+        await this.send(rec);
+      }
+    })();
+    this.inFlight = run.finally(() => { if (this.inFlight === guarded) this.inFlight = null; });
+    const guarded = this.inFlight;
+    return guarded;
+  }
+
+  private update(localEntryId: string, patch: Partial<QueuedResult>): void {
+    const q = this.read(); const i = q.findIndex((x) => x.localEntryId === localEntryId); if (i < 0) return;
+    q[i] = { ...q[i], ...patch }; this.write(q);
+  }
+  private async send(rec: QueuedResult): Promise<void> {
+    this.update(rec.localEntryId, { attempts: rec.attempts + 1, lastTriedAt: this.now() });
+    try {
+      const res = await this.request(`${this.config.url}/functions/v1/mmc-leaderboard-submit`, rec.payload);
+      if (res.status === 200 || res.status === 201) {
+        const body = await res.json() as { entryId?: string; rank?: number };
+        if (typeof body.entryId==='string'&&body.entryId.length>0&&typeof body.rank==='number'&&Number.isSafeInteger(body.rank)&&body.rank>0) this.update(rec.localEntryId, { state: 'submitted', entryId: body.entryId, rank: body.rank, reason: undefined });
+      } else if (res.status === 422 || res.status === 409) {
+        this.update(rec.localEntryId, { state: 'rejected', reason: 'invalid' });   // never retried
+      } else {
+        this.update(rec.localEntryId, { reason: res.status === 429 ? 'busy' : 'server' });
+      }
+    } catch { this.update(rec.localEntryId, { reason: 'offline' }); }
+  }
+
+  /** Global top N, plus the given entry if it is outside the top N. Throws when the leaderboard can't be reached. */
+  async top(limit = 10, entryId?: string): Promise<GlobalRow[]> {
+    if (!this.enabled) throw new Error('disabled');
+    const res = await this.request(`${this.config.url}/rest/v1/rpc/mmc_leaderboard_top`, { p_limit: limit, p_entry: entryId ?? null });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const rows = await res.json() as { rank: number | string; display_name: string; score: number; correct_count: number; items_completed: number; is_you: boolean }[];
+    if (!Array.isArray(rows)) throw new Error('bad response');
+    if(rows.some(r=>!isValidDisplayName(r.display_name)||!Number.isSafeInteger(Number(r.rank))||Number(r.rank)<1||!Number.isInteger(r.items_completed)||r.items_completed<0||r.items_completed>23||!Number.isInteger(r.correct_count)||r.correct_count<0||r.correct_count>r.items_completed||r.score!==100*r.correct_count-50*(r.items_completed-r.correct_count)))throw Error('bad response');
+    return rows.map((r) => ({ rank: Number(r.rank), displayName: String(r.display_name), score: Number(r.score), correct: Number(r.correct_count), items: Number(r.items_completed), you: !!r.is_you }));
+  }
+
+  private async request(url: string, body: unknown): Promise<Response> {
+    const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = ctl ? setTimeout(() => ctl.abort(), TIMEOUT_MS) : null;
+    const headers: Record<string, string> = { 'Content-Type': 'application/json', apikey: this.config.key };
+    if (this.config.key.split('.').length === 3) headers.Authorization = `Bearer ${this.config.key}`;   // legacy anon JWT
+    try { return await this.fetchImpl!(url, { method: 'POST', headers, body: JSON.stringify(body), signal: ctl?.signal, credentials: 'omit', cache: 'no-store' }); }
+    finally { if (timer) clearTimeout(timer); }
+  }
+}
+
+function randomKey(): string {
+  try { return crypto.randomUUID(); } catch { return Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join(''); }
+}

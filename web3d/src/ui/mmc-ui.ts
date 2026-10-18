@@ -29,6 +29,7 @@ export interface SettingsState {
   sound: boolean;
   masterVolume: number;
   music: number;
+  ambience: number;
   effects: number;
   hints: boolean;
   minimapSize: 'small' | 'default' | 'large';
@@ -40,7 +41,7 @@ export interface SettingsState {
 
 export const DEFAULT_SETTINGS: SettingsState = {
   quality: 'high', fps: '60', showFps: true, fullscreen: false,
-  sound: true, masterVolume: 80, music: 60, effects: 70,
+  sound: true, masterVolume: 80, music: 35, ambience: 20, effects: 55,
   hints: true, minimapSize: 'default', textSpeed: 'normal',
   reduceMotion: false, textSize: '100',
 };

@@ -13,5 +13,8 @@
         "service": "city"
       }
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": false
+  }
 }

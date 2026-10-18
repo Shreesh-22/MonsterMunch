@@ -7,7 +7,7 @@
 
 /* Fonts. For offline school networks, replace this import with self-hosted
    files (npm i @fontsource/fredoka @fontsource/nunito) — see INTEGRATION.md. */
-@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap");
+@import "./local-fonts.css";
 
 :root {
   --mmc-ease-pop: cubic-bezier(.34, 1.56, .64, 1);

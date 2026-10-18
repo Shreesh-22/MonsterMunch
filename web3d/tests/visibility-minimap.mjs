@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
+import { completeTrainingForTest, skipGameplayTutorial } from './helpers/real-training.mjs';
 const {chromium}=await import(process.env.MMC_PLAYWRIGHT_MODULE??'playwright');
 const output=new URL(process.env.MMC_SCREENSHOT_DIR??'../../documentation/screenshots/visibility-minimap/',import.meta.url);await mkdir(output,{recursive:true});
 const browser=await chromium.launch({headless:true});const report={errors:[]};
 try{
 const page=await browser.newPage({viewport:{width:1366,height:768}});page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});
 const ready=async()=>{await page.goto(process.env.MMC_TEST_URL??'http://127.0.0.1:4173');await page.waitForFunction(()=>window.__mmc&&document.querySelector('#loading').hidden);await page.evaluate(()=>window.__mmc.game.renderAt(2));};
-await ready();await page.locator('#mmc-name').fill('Visibility Explorer');await page.locator('#mmc-name').press('Enter');for(let i=0;i<4;i++)await page.locator('[data-screen="TUTORIAL"] [data-action="next"]').click();await page.evaluate(async()=>{window.__mmcUI.setTrainingCompletion({completed:true,exampleCount:3});await window.__mmcUI.showTrainingCompletion();});await page.locator('[data-action="begin-main-game"]').click();
+await ready();await page.locator('#mmc-first-name').fill('Visibility').then(()=>page.locator('#mmc-last-name').fill('Explorer'));await page.locator('#mmc-last-name').press('Enter');for(let i=0;i<4;i++)await page.locator('[data-screen="TUTORIAL"] [data-action="next"]').click();await completeTrainingForTest(page);await page.locator('[data-action="begin-main-game"]').click();await page.waitForFunction(()=>document.querySelector('#ui').dataset.state==='MAIN_GAME');await skipGameplayTutorial(page);
 const shot=async name=>{await page.waitForTimeout(250);await page.evaluate(()=>window.__mmc.game.renderAt(2));await page.waitForTimeout(150);await page.screenshot({path:new URL(name+'.png',output).pathname});};
 report.inventory=await page.evaluate(()=>window.__mmc.occlusion.objects.map(o=>({name:o.name,kind:o.kind,id:o.id,min:o.bounds.min.toArray(),max:o.bounds.max.toArray()})));assert.ok(report.inventory.filter(o=>o.kind==='building').length>=30);assert.ok(report.inventory.some(o=>o.kind==='tree'));
 // Find real walkable positions whose actual visibility rays hit the source surfaces.

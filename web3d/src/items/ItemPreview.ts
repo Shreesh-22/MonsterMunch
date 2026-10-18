@@ -33,7 +33,7 @@ export class ItemPreview {
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'mmc-item-preview__canvas';
     this.canvas.setAttribute('role', 'img');
-    this.canvas.setAttribute('aria-label', 'Item preview. Drag to turn it around.');
+    this.canvas.setAttribute('aria-label', 'Item preview. Drag or use the left and right arrow keys to turn it around.');
     this.canvas.tabIndex = 0;
     host.append(this.canvas);
     this.scene.add(this.stage); this.stage.add(this.holder);

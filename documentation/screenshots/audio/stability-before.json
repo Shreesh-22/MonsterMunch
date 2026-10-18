@@ -1,0 +1,15 @@
+{
+  "steady": {
+    "gainRamps": 2400,
+    "spatialWrites": 600,
+    "snapshots": 600,
+    "snapshotMs": 0.4772079999999974
+  },
+  "combinedDuckRatio": 0.175,
+  "musicRequests": 12,
+  "sameFrameVotes": 1,
+  "contextResumes": 1,
+  "remainingVoices": 2,
+  "decodedBuffers": 25,
+  "voicesAfterDispose": 0
+}

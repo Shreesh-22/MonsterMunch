@@ -1,0 +1,262 @@
+{
+ "results": [
+  {
+   "name": "33 catalog entries",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "all 33 GLBs load",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "each GLB requested once",
+   "ok": true,
+   "detail": "33/0"
+  },
+  {
+   "name": "instances share geometry/materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "all metadata ids resolve to the answer key",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no missing materials",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "model URLs never encode the answer",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Training opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no skip control in Training",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "3D item displays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "item name displays",
+   "ok": true,
+   "detail": "Butter Stick"
+  },
+  {
+   "name": "5 feature cards (smell, texture, softness, color, shape)",
+   "ok": true,
+   "detail": "smell,texture,softness,color,shape"
+  },
+  {
+   "name": "answer not revealed before choice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "balanced selection (10 items, 5 food / 5 non-food)",
+   "ok": true,
+   "detail": "food=5"
+  },
+  {
+   "name": "includes confusing look-alike pairs",
+   "ok": true,
+   "detail": "pairs=2"
+  },
+  {
+   "name": "resume keeps order and continues at item 4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "double click records once",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "student responses recorded exactly as chosen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "responses keep order, ids and features shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "training completion saved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "completion screen reports the example count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "student examples for future classifier contain no ground truth",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "items appear at valid (walkable, clear) locations",
+   "ok": true,
+   "detail": "[\"5.0\",\"5.0\",\"5.0\",\"5.0\"]"
+  },
+  {
+   "name": "limited simultaneous instances",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Munch can approach an item",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "interaction prompt shows item name",
+   "ok": true,
+   "detail": "Coconut (opened) | Show this item to Munch. | Inspect | Space"
+  },
+  {
+   "name": "Space starts the interaction; Munch is Thinking",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "choice prompt offers Feed / Leave",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no second simultaneous interaction",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "grab happens inside the 0.33–1.20 s window",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "item attached to the robotic hand (hand.L)",
+   "ok": true,
+   "detail": "{\"parent\":\"handL\",\"dist\":0.1950000237225139,\"visible\":true}"
+  },
+  {
+   "name": "item removed after being eaten",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "encounter logged as fed once",
+   "ok": true,
+   "detail": "[{\"itemId\":\"coconut\",\"slot\":0,\"spawnedAt\":\"2026-10-15T20:52:46.929Z\",\"noticedAt\":\"2026-10-15T20:52:49.369Z\",\"interactedAt\":\"2026-10-15T20:53:47.206Z\",\"outcome\":\"fed\",\"resolvedAt\":\"2026-10-15T20:54:47.225Z\"}]"
+  },
+  {
+   "name": "no duplicate consumption",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "approach second item",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "leave (button/touch) clears the item and logs it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "approach third item",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "walking away cancels; item stays",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pause hides the prompt",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "full-screen map opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "minimap visible",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "resume: resolved items do not reappear",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no console errors",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "perf": {
+  "calls": 373,
+  "triangles": 677153,
+  "geometries": 600
+ },
+ "trainingOrder": [
+  "butter",
+  "lemon",
+  "coconut",
+  "vanilla_ice_cream",
+  "butter_candle",
+  "lemon_soap",
+  "banana",
+  "toy_cheeseburger",
+  "candy_eraser",
+  "plastic_apple"
+ ],
+ "spots": [
+  {
+   "x": -1.3779512341225648,
+   "z": 18.8063760148765,
+   "ok": true,
+   "d": 4.999999999999999
+  },
+  {
+   "x": -4.977551373762955,
+   "z": 14.473267706008473,
+   "ok": true,
+   "d": 5
+  },
+  {
+   "x": 0.646207483983346,
+   "z": 9.041934259447146,
+   "ok": true,
+   "d": 5.000000000000001
+  },
+  {
+   "x": 4.851419346084544,
+   "z": 12.79015276648801,
+   "ok": true,
+   "d": 5
+  }
+ ]
+}

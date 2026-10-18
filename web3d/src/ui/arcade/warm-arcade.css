@@ -1,0 +1,113 @@
+/*
+ * Monster Munch City — "Warm Arcade" theme.
+ * The UI package's components read only --mm-* tokens; here they are mapped onto the game's ORIGINAL palette
+ * (src/ui/tokens.css: cream/tan surfaces, warm ink, leaf-green Food, lavender Not Food, Munch teal, sun gold),
+ * replacing the package's deep-indigo defaults. Fonts are the game's self-hosted Fredoka + Nunito
+ * (src/ui/local-fonts.css) — no external font request.
+ */
+:root {
+  /* ---- Brand accents (from the game) ---- */
+  --mm-teal-100: var(--teal-100, #dcf5f2);
+  --mm-teal-300: #8fe0d8;
+  --mm-teal-500: var(--teal-400, #45c4ba);   /* Munch */
+  --mm-teal-700: var(--teal-700, #11706a);
+  --mm-sun-100:  var(--sun-100, #fff1cc);
+  --mm-sun-300:  #ffe27a;
+  --mm-sun-500:  var(--sun-400, #ffc23d);    /* score / points */
+  --mm-sun-700:  var(--sun-700, #c86a00);
+  --mm-orange-500: var(--sun-500, #ff9f1c);  /* warning */
+  --mm-lime-100: var(--leaf-100, #e3f5d6);
+  --mm-lime-400: var(--leaf-500, #4cb33d);
+  --mm-lime-600: var(--leaf-600, #2b8424);   /* Food (existing button colour) */
+  --mm-lime-800: var(--leaf-800, #1b5716);
+  --mm-grape-100: var(--lavender-100, #ece9ff);
+  --mm-grape-400: var(--lavender-300, #b9b0ff);
+  --mm-grape-500: var(--lavender-600, #6553db); /* Not Food (existing button colour) */
+  --mm-grape-700: var(--lavender-800, #4232a8);
+  --mm-sky-400:  #4cc6ff;
+  --mm-cyan-400: #3ff0ff;                     /* navigation chevrons/arrow */
+  --mm-coral-100: var(--berry-100, #fde3e0);
+  --mm-coral-400: #ff8a7a;
+  --mm-coral-500: #f0625a;                    /* wrong (warm coral) */
+  --mm-coral-700: var(--berry-600, #cc3f38);
+  --mm-mint-100: #dcf7e4;
+  --mm-mint-500: #46c96b;                     /* correct (bright green) */
+  --mm-mint-700: var(--leaf-700, #23701d);
+  --mm-pink-400: #ff8fc8;
+  --mm-silver:   #e3e6ee;
+  --mm-bronze:   #f2b27a;
+
+  /* ---- Ink & surfaces: warm charcoal + cream/tan instead of indigo ---- */
+  --mm-ink-950: var(--logo-outline, #3b2a18);   /* toy outline + dark text */
+  --mm-ink-900: var(--surface-panel, #fffbf2);  /* (was the dark ring centre) */
+  --mm-ink-800: var(--surface-sunken, #fdf3e1);
+  --mm-ink-700: var(--line, #ecd8b4);           /* tracks, empty segments, rank chips */
+  --mm-ink-500: var(--panel-lip, #e2c99c);      /* keycap edge, hover */
+  --mm-ink-300: var(--ink-muted, #6e5a48);
+  --mm-white:   #ffffff;
+
+  --mm-surface:        var(--surface-panel, #fffbf2);
+  --mm-surface-2:      var(--surface-sunken, #fdf3e1);
+  --mm-surface-3:      var(--surface-well, #f6e6c8);
+  --mm-surface-raised: #ffffff;
+  --mm-surface-mint:   #e9f8f2;
+  --mm-surface-peach:  #ffeedd;
+  --mm-line:           var(--line, #ecd8b4);
+  --mm-line-strong:    var(--line-strong, #9c8463);
+
+  /* ---- Semantic ---- */
+  --mm-panel:        linear-gradient(180deg, #fffdf7 0%, var(--surface-panel, #fffbf2) 55%, var(--surface-sunken, #fdf3e1) 100%);
+  --mm-panel-solid:  var(--surface-panel, #fffbf2);
+  --mm-panel-glass:  rgba(255, 251, 242, 0.92);
+  --mm-panel-border: var(--line, #ecd8b4);
+  --mm-text:         var(--ink, #3d2b1f);
+  --mm-text-muted:   var(--ink-muted, #6e5a48);
+  --mm-text-on-light:var(--ink, #3d2b1f);
+  --mm-text-on-fill: #ffffff;
+  --mm-correct:      var(--mm-mint-500);
+  --mm-incorrect:    var(--mm-coral-500);
+  --mm-focus:        var(--focus-ring, #4232a8);
+  --mm-scrim:        rgba(255, 236, 205, 0.28);
+  --mm-shadow-rgb:   43, 30, 20;
+
+  /* ---- Type (package hierarchy, game fonts) ---- */
+  --mm-font-display: var(--font-display, 'Fredoka', 'Baloo 2', ui-rounded, system-ui, sans-serif);
+  --mm-font-body:    var(--font-body, 'Nunito', ui-rounded, system-ui, sans-serif);
+  --mm-fs-hero:  clamp(40px, 7vw, 76px);
+  --mm-fs-h1:    clamp(30px, 4.4vw, 46px);
+  --mm-fs-h2:    clamp(22px, 2.8vw, 30px);
+  --mm-fs-h3:    20px;
+  --mm-fs-body:  16px;
+  --mm-fs-small: 13px;
+  --mm-fs-hud:   26px;
+  --mm-tracking-caps: 0.04em;
+
+  /* ---- Spacing / radius (package) ---- */
+  --mm-space-1: 4px; --mm-space-2: 8px; --mm-space-3: 12px; --mm-space-4: 16px; --mm-space-5: 20px;
+  --mm-space-6: 24px; --mm-space-8: 32px; --mm-space-10: 40px; --mm-space-12: 48px;
+  --mm-radius-sm: 10px; --mm-radius-md: 16px; --mm-radius-lg: 24px; --mm-radius-xl: 32px; --mm-radius-pill: 999px;
+
+  /* ---- Depth: chunky toy edge in warm brown, soft warm drop shadows ---- */
+  --mm-edge: 0 6px 0;
+  --mm-shadow-panel: 0 18px 40px rgba(var(--mm-shadow-rgb), 0.22), inset 0 1px 0 rgba(255,255,255,.8);
+  --mm-shadow-pill:  0 6px 16px rgba(var(--mm-shadow-rgb), 0.2), inset 0 1px 0 rgba(255,255,255,.8);
+  --mm-shadow-drop:  0 12px 22px rgba(var(--mm-shadow-rgb), 0.22);
+
+  /* ---- Motion ---- */
+  --mm-ease-pop: cubic-bezier(.34, 1.56, .64, 1);
+  --mm-ease-out: cubic-bezier(.22, 1, .36, 1);
+  --mm-dur-fast: 140ms;
+  --mm-dur-base: 260ms;
+  --mm-dur-slow: 520ms;
+
+  /* ---- Layers: above the game's HUD (z 10) but below its toasts/modals ---- */
+  --mm-z-hud: 12;
+  --mm-z-tutorial: 30;
+  --mm-z-screen: 35;
+  --mm-z-modal: 50;
+
+  /* ---- The game's minimap: top-left, 160 px (112 px on phones) at 18 px ---- */
+  --mm-minimap-size: 160px;
+  --mm-minimap-gap: 18px;
+}
+@media (max-width: 760px) { :root { --mm-minimap-size: 112px; --mm-minimap-gap: 12px; } }

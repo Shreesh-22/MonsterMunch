@@ -3,6 +3,7 @@
 const { chromium } = await import(process.env.MMC_PLAYWRIGHT_MODULE ?? 'playwright');
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
+import { completeTrainingForTest, skipGameplayTutorial } from './helpers/real-training.mjs';
 const DEV = process.env.MMC_DEV_URL ?? 'http://127.0.0.1:5173';
 const output = new URL('../../documentation/screenshots/training-skip/', import.meta.url); await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ headless: true });
@@ -20,7 +21,7 @@ async function open(page, query) {
   await state(page, 'MAIN_MENU');
 }
 async function toTraining(page, name) {
-  await page.locator('#mmc-name').fill(name); await page.locator('#mmc-name').press('Enter');
+  await page.locator('#mmc-first-name').fill(String(name).trim().split(/\s+/)[0]).then(()=>page.locator('#mmc-last-name').fill(String(name).trim().split(/\s+/).slice(1).join(' ')||'Tester')); await page.locator('#mmc-last-name').press('Enter');
   await state(page, 'TUTORIAL');
   check(`[${name}] no skip on Tutorial`, (await visibleSkips(page)).length === 0, JSON.stringify(await visibleSkips(page)));
   const t = page.locator('[data-screen="TUTORIAL"]'); for (let i = 0; i < 3; i++) await t.locator('[data-action="next"]').click({ noWaitAfter: true });
@@ -36,7 +37,7 @@ try {
   check('no skip on Main Menu', (await visibleSkips(page)).length === 0);
   await toTraining(page, 'Skip Check');
   check('Training opens', (await page.locator('[data-screen="TRAINING"]').isVisible()));
-  check('Training instructions display', /Waiting for a training item|Food or Non-Food|Food or Not Food/.test(await page.locator('[data-screen="TRAINING"] .mmc-prompt__text').innerText()));
+  check('Training question displays (TRAIN MUNCH / LOOK AT THE CLUES! / Is it food?)', /LOOK AT THE CLUES!/i.test(await page.locator('[data-screen="TRAINING"] .mm-train__q').innerText()) && /Is it food\?/i.test(await page.locator('[data-screen="TRAINING"] .mm-train__ask').innerText()) && /TRAIN MUNCH/i.test(await page.locator('[data-screen="TRAINING"] .mm-train__title').innerText()));
   check('DEV skip absent from Training without ?devSkip', (await page.locator('[data-action="dev-skip-city"]').count()) === 0);
   check('no visible skip control anywhere in Training', (await visibleSkips(page)).length === 0, JSON.stringify(await visibleSkips(page)));
   check('skip callback not registered without the flag', await page.evaluate(() => typeof window.__mmcUI.state.developmentSkip === 'undefined'));
@@ -55,8 +56,8 @@ try {
   const events = await page.evaluate(async () => {
     const ui = window.__mmcUI; const got = []; ui.onClassification = (e) => got.push(e);
     ui.setTraining({ item: { id: 'test-apple', displayName: 'Apple' }, progress: { completed: 0, total: 3, food: 0, nonFood: 0 }, instruction: 'Is this Food or Non-Food?' });
-    document.querySelector('[data-screen="TRAINING"] .mmc-classify[data-value="food"]').click();
-    document.querySelector('[data-screen="TRAINING"] .mmc-classify[data-value="non-food"]').click();
+    document.querySelector('[data-screen="TRAINING"] [data-classify="food"]').click();
+    document.querySelector('[data-screen="TRAINING"] [data-classify="non-food"]').click();
     await new Promise((r) => setTimeout(r, 200)); ui.onClassification = null; return got;
   });
   check('food/non-food controls emit classification events', events.length === 2 && events[0].choice === 'food' && events[1].choice === 'non-food', JSON.stringify(events));
@@ -64,21 +65,21 @@ try {
   // save / resume: reload and continue → Training checkpoint, still no skip
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('mmc.sessions.v1')));
   check('checkpoint saved as Training (not complete)', saved.sessions[0].checkpoint === 'TRAINING' && saved.sessions[0].trainingComplete === false);
-  await open(page, ''); await page.locator('#mmc-name').fill('Skip Check'); await page.locator('#mmc-name').press('Enter');
+  await open(page, ''); await page.locator('#mmc-first-name').fill('Skip').then(()=>page.locator('#mmc-last-name').fill('Check')); await page.locator('#mmc-last-name').press('Enter');
   await page.locator('[data-action="continue-adventure"]').click({ noWaitAfter: true }); await state(page, 'TRAINING');
   check('resumed Training has no skip', (await page.locator('[data-action="dev-skip-city"]').count()) === 0 && (await visibleSkips(page)).length === 0);
   // back to menu and into Training again (restart path)
   await page.locator('[data-screen="TRAINING"] [data-action="back-menu"]').click({ noWaitAfter: true }); await state(page, 'MAIN_MENU');
   check('Main Menu after Training has no skip', (await visibleSkips(page)).length === 0);
-  await page.locator('#mmc-name').fill('Skip Check'); await page.locator('#mmc-name').press('Enter');
+  await page.locator('#mmc-first-name').fill('Skip').then(()=>page.locator('#mmc-last-name').fill('Check')); await page.locator('#mmc-last-name').press('Enter');
   await page.locator('[data-action="continue-adventure"]').click({ noWaitAfter: true }); await state(page, 'TRAINING');
   check('re-entered Training has no skip', (await visibleSkips(page)).length === 0);
-  // completion (isolated fixture, same as tests/game-flow.mjs) → completion screen → main game
-  await page.evaluate(() => { const ui = window.__mmcUI; ui.setTrainingCompletion({ exampleCount: 3, completed: true }); return ui.showTrainingCompletion(); });
+  // completion through the real Training UI → completion screen → main game
+  await completeTrainingForTest(page);
   await state(page, 'TRAINING_COMPLETE');
-  check('Training completion screen shows, no skip', (await visibleSkips(page)).length === 0 && /3 examples/.test(await page.locator('[data-screen="TRAINING_COMPLETE"]').innerText()));
+  check('Training completion screen shows, no skip', (await visibleSkips(page)).length === 0 && /10 examples/.test(await page.locator('[data-screen="TRAINING_COMPLETE"]').innerText()));
   await shot(page, '02_training_complete');
-  await page.locator('[data-action="begin-main-game"]').click({ noWaitAfter: true }); await state(page, 'MAIN_GAME');
+  await page.locator('[data-action="begin-main-game"]').click({ noWaitAfter: true }); await state(page, 'MAIN_GAME'); await skipGameplayTutorial(page);
   check('navigation to the main game works', true);
   check('no skip in gameplay HUD', (await visibleSkips(page)).length === 0);
   await page.keyboard.press('Escape'); await state(page, 'PAUSED'); await page.locator('[data-screen="PAUSED"] [data-action="resume"]').click({ noWaitAfter: true }); await state(page, 'MAIN_GAME');

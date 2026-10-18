@@ -1,0 +1,774 @@
+{
+  "checks": [
+    {
+      "name": "autoplay locked before any gesture",
+      "ok": true
+    },
+    {
+      "name": "menu loop begins only after trusted pointer gesture",
+      "ok": true
+    },
+    {
+      "name": "all 30 active files decode fully, with expected duration/channels and nonzero signal",
+      "ok": true,
+      "details": []
+    },
+    {
+      "name": "real WebAudio music signal reaches master output",
+      "ok": true
+    },
+    {
+      "name": "mute silences actual master signal",
+      "ok": true
+    },
+    {
+      "name": "unmute restores actual signal",
+      "ok": true
+    },
+    {
+      "name": "audio settings persist without overwriting other preferences",
+      "ok": true
+    },
+    {
+      "name": "existing Settings has enabled music and accessible ambience controls",
+      "ok": true
+    },
+    {
+      "name": "training theme plays during the real Training Lab",
+      "ok": true
+    },
+    {
+      "name": "gameplay theme replaces training cleanly",
+      "ok": true
+    },
+    {
+      "name": "cached real city water and tree geometry exists",
+      "ok": true,
+      "details": {
+        "treePositions": 425,
+        "waterPatches": 10,
+        "waterTriangles": 2182
+      }
+    },
+    {
+      "name": "water and leaves fall off from actual geometry; distant city is quiet",
+      "ok": true,
+      "details": {
+        "near": {
+          "water": 0.33,
+          "leaves": 0.21945085387339638,
+          "waterDistance": 0,
+          "treeDistance": 3.4343107168504217
+        },
+        "far": {
+          "water": 0,
+          "leaves": 0,
+          "waterDistance": 30,
+          "treeDistance": 24
+        }
+      }
+    },
+    {
+      "name": "pause ducks music and disables ambience without restarting track",
+      "ok": true
+    },
+    {
+      "name": "resume retains the same gameplay loop",
+      "ok": true
+    },
+    {
+      "name": "real KNN prediction reaches explanation without audio driving gameplay",
+      "ok": true
+    },
+    {
+      "name": "each of the five real visual stages plays its matching cue exactly once",
+      "ok": true,
+      "details": [
+        [
+          "knn_01_look",
+          1
+        ],
+        [
+          "knn_02_remember",
+          1
+        ],
+        [
+          "knn_03_compare",
+          1
+        ],
+        [
+          "knn_04_vote",
+          1
+        ],
+        [
+          "knn_05_decide",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "all three real neighbor and vote sounds survive animation events",
+      "ok": true
+    },
+    {
+      "name": "actual clue view opening plays clue reveal once",
+      "ok": true
+    },
+    {
+      "name": "replay replays cues and never creates another prediction",
+      "ok": true
+    },
+    {
+      "name": "replay uses a new cue scope",
+      "ok": true
+    },
+    {
+      "name": "urgent timer above five seconds has no final countdown",
+      "ok": true
+    },
+    {
+      "name": "fractional final-five boundary starts ticking",
+      "ok": true
+    },
+    {
+      "name": "new buzzer plays once and results theme is selected",
+      "ok": true
+    },
+    {
+      "name": "Results transition retains the natural buzzer tail",
+      "ok": true
+    },
+    {
+      "name": "Play Again transitions back without duplicate loops",
+      "ok": true
+    },
+    {
+      "name": "stationary Munch does not generate footsteps",
+      "ok": true
+    },
+    {
+      "name": "actual keyboard movement remains silent",
+      "ok": true
+    },
+    {
+      "name": "running animation still plays without footsteps",
+      "ok": true
+    },
+    {
+      "name": "footfalls cease after movement stops",
+      "ok": true
+    },
+    {
+      "name": "all normal assets loaded without audio failures",
+      "ok": true,
+      "details": []
+    },
+    {
+      "name": "no browser application errors",
+      "ok": true,
+      "details": []
+    },
+    {
+      "name": "600 unchanged snapshots schedule no new gain automation",
+      "ok": true,
+      "details": 0
+    },
+    {
+      "name": "three complete music cycles reuse decoded buffers",
+      "ok": true,
+      "details": {
+        "before": 30,
+        "after": 30,
+        "decodedBytes": 222709428
+      }
+    },
+    {
+      "name": "all audio shares one context",
+      "ok": true,
+      "details": {
+        "contextState": "running",
+        "createdContexts": 1,
+        "volume": 1,
+        "actualVolume": 1,
+        "listener": {
+          "x": -19.13997472953196,
+          "y": 0.1799999999820857,
+          "z": -6.339974729531941
+        },
+        "sources": [
+          {
+            "id": "e1ab2149-a6b9-4386-8973-b82aa9dc5737",
+            "position": {
+              "x": 42.29999923706055,
+              "y": 0.09000000357627869,
+              "z": 15.350000381469727
+            },
+            "distance": 65.15622396464353,
+            "targetGain": 0,
+            "currentGain": 0,
+            "voices": 0
+          },
+          {
+            "id": "15e7e230-c84e-42e5-9ecd-74dfce83c752",
+            "position": {
+              "x": 49.70000076293945,
+              "y": 0.09000000357627869,
+              "z": 17.850000381469727
+            },
+            "distance": 72.96646641899481,
+            "targetGain": 0,
+            "currentGain": 0,
+            "voices": 0
+          },
+          {
+            "id": "bc2328ca-a9ae-404e-8898-6ea13d60a0bb",
+            "position": {
+              "x": 49.70000076293945,
+              "y": 0.09000000357627869,
+              "z": 15.350000381469727
+            },
+            "distance": 72.17621038901453,
+            "targetGain": 0,
+            "currentGain": 0,
+            "voices": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "ambience remains one loop per environment key",
+      "ok": true
+    },
+    {
+      "name": "overlapping duck requests select strongest reduction",
+      "ok": true
+    },
+    {
+      "name": "ending one duck preserves the remaining educational mix",
+      "ok": true
+    },
+    {
+      "name": "music restores after the final duck ends",
+      "ok": true
+    },
+    {
+      "name": "preferences restore across page reload",
+      "ok": true
+    },
+    {
+      "name": "audio settings remain usable on small screens",
+      "ok": true
+    },
+    {
+      "name": "native keyboard ambience slider applies and saves",
+      "ok": true
+    }
+  ],
+  "decoded": [
+    {
+      "file": "music/game_ready/music_01_main_gameplay_loop.ogg",
+      "seconds": 205.71428571428572,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.5518664717674255,
+      "ok": true
+    },
+    {
+      "file": "music/game_ready/music_02_main_menu_loop.ogg",
+      "seconds": 109.09090702947846,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.5960023999214172,
+      "ok": true
+    },
+    {
+      "file": "music/game_ready/music_03_training_lab_loop.ogg",
+      "seconds": 99.31034013605442,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.4899234175682068,
+      "ok": true
+    },
+    {
+      "file": "music/game_ready/music_05_results_loop.ogg",
+      "seconds": 71.11111111111111,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.4989234209060669,
+      "ok": true
+    },
+    {
+      "file": "music/game_ready/music_07_success_jingle.ogg",
+      "seconds": 2.7999773242630384,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.5906341075897217,
+      "ok": true
+    },
+    {
+      "file": "music/game_ready/music_08_incorrect_jingle.ogg",
+      "seconds": 2.6,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.5740765929222107,
+      "ok": true
+    },
+    {
+      "file": "music/game_ready/music_09_game_start.ogg",
+      "seconds": 3.2,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.5887412428855896,
+      "ok": true
+    },
+    {
+      "file": "music/game_ready/music_10_time_up.ogg",
+      "seconds": 3,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.6122313141822815,
+      "ok": true
+    },
+    {
+      "file": "ui/game_ready/ui_01_button_click.ogg",
+      "seconds": 0.17709750566893423,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peak": 0.5606303811073303,
+      "ok": true
+    },
+    {
+      "file": "ui/game_ready/ui_02_button_confirm.ogg",
+      "seconds": 0.3178231292517007,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peak": 0.4949595630168915,
+      "ok": true
+    },
+    {
+      "file": "ui/game_ready/ui_03_button_back.ogg",
+      "seconds": 0.27709750566893426,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peak": 0.5095349550247192,
+      "ok": true
+    },
+    {
+      "file": "ui/game_ready/ui_09_item_select.ogg",
+      "seconds": 0.21709750566893424,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peak": 0.4722427725791931,
+      "ok": true
+    },
+    {
+      "file": "ui/game_ready/ui_10_inspect.ogg",
+      "seconds": 0.6470975056689342,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peak": 0.5862189531326294,
+      "ok": true
+    },
+    {
+      "file": "ui/game_ready/ui_11_countdown_tick.ogg",
+      "seconds": 0.15709750566893424,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peak": 0.45485323667526245,
+      "ok": true
+    },
+    {
+      "file": "knn/game_ready/knn_01_look.ogg",
+      "seconds": 0.5470975056689342,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peak": 0.5678806304931641,
+      "ok": true
+    },
+    {
+      "file": "knn/game_ready/knn_02_remember.ogg",
+      "seconds": 0.5970975056689343,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peak": 0.5887713432312012,
+      "ok": true
+    },
+    {
+      "file": "knn/game_ready/knn_03_compare.ogg",
+      "seconds": 0.6470975056689342,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peak": 0.5955455303192139,
+      "ok": true
+    },
+    {
+      "file": "knn/game_ready/knn_04_vote.ogg",
+      "seconds": 0.4770975056689342,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peak": 0.5388587117195129,
+      "ok": true
+    },
+    {
+      "file": "knn/game_ready/knn_05_decide.ogg",
+      "seconds": 0.7183673469387755,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peak": 0.6506634950637817,
+      "ok": true
+    },
+    {
+      "file": "knn/game_ready/knn_06_neighbor_appears.ogg",
+      "seconds": 0.21709750566893424,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peak": 0.4329567551612854,
+      "ok": true
+    },
+    {
+      "file": "knn/game_ready/knn_07_vote_count.ogg",
+      "seconds": 0.1581859410430839,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peak": 0.47801730036735535,
+      "ok": true
+    },
+    {
+      "file": "knn/game_ready/knn_08_clue_reveal.ogg",
+      "seconds": 0.6470975056689342,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peak": 0.5859625935554504,
+      "ok": true
+    },
+    {
+      "file": "munch/game_ready/munch_07_happy.ogg",
+      "seconds": 0.7970975056689342,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peak": 0.3897812068462372,
+      "ok": true
+    },
+    {
+      "file": "munch/game_ready/munch_08_confused.ogg",
+      "seconds": 0.8489795918367347,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peak": 0.38627126812934875,
+      "ok": true
+    },
+    {
+      "file": "munch/game_ready/munch_10_eating.ogg",
+      "seconds": 0.9470975056689342,
+      "channels": 1,
+      "sampleRate": 44100,
+      "peak": 0.5917971134185791,
+      "ok": true
+    },
+    {
+      "file": "ambience/game_ready/ambience_01_soft_wind_loop.ogg",
+      "seconds": 24,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.2976924180984497,
+      "ok": true
+    },
+    {
+      "file": "ambience/game_ready/ambience_02_tree_leaves_loop.ogg",
+      "seconds": 24,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.3270721137523651,
+      "ok": true
+    },
+    {
+      "file": "ambience/game_ready/ambience_03_water_loop.ogg",
+      "seconds": 24,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.3127986490726471,
+      "ok": true
+    },
+    {
+      "file": "ui/game_ready/final_ticks.wav",
+      "seconds": 5,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.47174072265625,
+      "ok": true
+    },
+    {
+      "file": "ui/game_ready/final_buzzer.wav",
+      "seconds": 1.9482086167800454,
+      "channels": 2,
+      "sampleRate": 44100,
+      "peak": 0.37595751881599426,
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "diagnostics": {
+    "mixer": {
+      "failures": {},
+      "automationWrites": 97,
+      "suppressed": {
+        "duplicate": 0,
+        "cooldown": 0,
+        "priority": 3,
+        "concurrency": 0,
+        "stale": 0
+      },
+      "peakVoices": 8,
+      "decodedBytes": 222709428,
+      "duckFactor": 1,
+      "ducking": [],
+      "categories": {
+        "music": {
+          "gain": 0.2273789942264557,
+          "target": 0.3
+        },
+        "ambience": {
+          "gain": 0.15000000596046448,
+          "target": 0.15
+        },
+        "sfx": {
+          "gain": 0.44999998807907104,
+          "target": 0.45
+        },
+        "ui": {
+          "gain": 1,
+          "target": 1
+        },
+        "knn": {
+          "gain": 1,
+          "target": 1
+        },
+        "character": {
+          "gain": 1,
+          "target": 1
+        },
+        "countdown": {
+          "gain": 1,
+          "target": 1
+        }
+      },
+      "effects": []
+    },
+    "spatial": {
+      "contextState": "running",
+      "createdContexts": 1,
+      "volume": 1,
+      "actualVolume": 1,
+      "listener": {
+        "x": -19.13997472953196,
+        "y": 0.1799999999820857,
+        "z": -6.339974729531941
+      },
+      "sources": [
+        {
+          "id": "e1ab2149-a6b9-4386-8973-b82aa9dc5737",
+          "position": {
+            "x": 42.29999923706055,
+            "y": 0.09000000357627869,
+            "z": 15.350000381469727
+          },
+          "distance": 65.15622396464353,
+          "targetGain": 0,
+          "currentGain": 0,
+          "voices": 0
+        },
+        {
+          "id": "15e7e230-c84e-42e5-9ecd-74dfce83c752",
+          "position": {
+            "x": 49.70000076293945,
+            "y": 0.09000000357627869,
+            "z": 17.850000381469727
+          },
+          "distance": 72.96646641899481,
+          "targetGain": 0,
+          "currentGain": 0,
+          "voices": 0
+        },
+        {
+          "id": "bc2328ca-a9ae-404e-8898-6ea13d60a0bb",
+          "position": {
+            "x": 49.70000076293945,
+            "y": 0.09000000357627869,
+            "z": 15.350000381469727
+          },
+          "distance": 72.17621038901453,
+          "targetGain": 0,
+          "currentGain": 0,
+          "voices": 0
+        }
+      ]
+    },
+    "countdown": {
+      "scope": "stability-probe",
+      "expired": false,
+      "voice": null,
+      "ducked": false
+    },
+    "unlocked": true,
+    "state": "running",
+    "music": "music_05_results_loop",
+    "activeMusic": [
+      "music_05_results_loop"
+    ],
+    "voices": 4,
+    "loops": [
+      {
+        "key": "wind",
+        "id": "ambience_01_soft_wind_loop",
+        "target": 0.12
+      },
+      {
+        "key": "leaves",
+        "id": "ambience_02_tree_leaves_loop",
+        "target": 0.21994832188168756
+      },
+      {
+        "key": "water",
+        "id": "ambience_03_water_loop",
+        "target": 0
+      }
+    ],
+    "loads": 30,
+    "cached": 30,
+    "missing": [],
+    "started": [
+      "music_02_main_menu_loop",
+      "ui_01_button_click",
+      "ui_09_item_select",
+      "music_03_training_lab_loop",
+      "ui_09_item_select",
+      "ui_09_item_select",
+      "ui_09_item_select",
+      "ui_09_item_select",
+      "ui_09_item_select",
+      "ui_09_item_select",
+      "ui_09_item_select",
+      "ui_09_item_select",
+      "ui_09_item_select",
+      "music_01_main_gameplay_loop",
+      "music_09_game_start",
+      "ambience_01_soft_wind_loop",
+      "ambience_02_tree_leaves_loop",
+      "ambience_03_water_loop",
+      "knn_01_look",
+      "knn_02_remember",
+      "knn_06_neighbor_appears",
+      "knn_06_neighbor_appears",
+      "knn_06_neighbor_appears",
+      "knn_03_compare",
+      "knn_04_vote",
+      "knn_07_vote_count",
+      "knn_07_vote_count",
+      "knn_07_vote_count",
+      "knn_05_decide",
+      "munch_10_eating",
+      "munch_07_happy",
+      "music_07_success_jingle",
+      "knn_08_clue_reveal",
+      "knn_01_look",
+      "knn_02_remember",
+      "knn_06_neighbor_appears",
+      "knn_06_neighbor_appears",
+      "knn_06_neighbor_appears",
+      "knn_03_compare",
+      "knn_04_vote",
+      "knn_07_vote_count",
+      "knn_07_vote_count",
+      "knn_07_vote_count",
+      "knn_05_decide",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_ticks",
+      "final_buzzer",
+      "music_05_results_loop",
+      "music_01_main_gameplay_loop",
+      "music_09_game_start",
+      "music_02_main_menu_loop",
+      "music_03_training_lab_loop",
+      "music_01_main_gameplay_loop",
+      "music_05_results_loop",
+      "music_02_main_menu_loop",
+      "music_03_training_lab_loop",
+      "music_01_main_gameplay_loop",
+      "music_05_results_loop",
+      "music_02_main_menu_loop",
+      "music_03_training_lab_loop",
+      "music_01_main_gameplay_loop",
+      "music_05_results_loop"
+    ],
+    "settings": {
+      "master": 0.7,
+      "music": 0.3,
+      "ambience": 0.15,
+      "sfx": 0.45,
+      "muted": false
+    },
+    "ducked": false,
+    "paused": false,
+    "environment": {
+      "treePositions": 425,
+      "waterPatches": 10,
+      "waterTriangles": 2182
+    },
+    "proximity": {
+      "water": 0,
+      "leaves": 0.22,
+      "waterDistance": null,
+      "treeDistance": 2.9832057968946275
+    },
+    "activeKnnScopes": 0
+  },
+  "listening": "Automated decoding and actual signal tests; no subjective listening approval."
+}

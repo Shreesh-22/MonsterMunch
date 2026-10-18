@@ -1,0 +1,33 @@
+{
+  "project": "rkuwptrqfxgatnhyrnih",
+  "applied": [
+    {
+      "file": "202610150001_research_foundation.sql",
+      "name": "research_foundation",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"success\":true}"
+          }
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "identity": {
+      "url": "https://rkuwptrqfxgatnhyrnih.supabase.co"
+    },
+    "preflight": {
+      "role": "postgres",
+      "transaction_read_only": "off",
+      "schema_collisions": 0,
+      "role_collisions": 0
+    },
+    "migrations_before": {
+      "migrations": []
+    }
+  },
+  "error": "{\"content\": [{\"type\": \"text\", \"text\": \"{\\\"error\\\":{\\\"name\\\":\\\"HttpException\\\",\\\"message\\\":\\\"Failed to apply database migration: ERROR:  23505: duplicate key value violates unique constraint \\\\\\\"schema_migrations_pkey\\\\\\\"\\\\nDETAIL:  Key (version)=(20261016025536) already exists.\\\\n\\\"}}\"}], \"isError\": true}",
+  "restored_config_read_only": true
+}

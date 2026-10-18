@@ -1,0 +1,24 @@
+// Completes the Training Lab through the real UI (keyboard 1 / 2 for each of the 10 items), so the session is
+// genuinely trained and the KNN model is fitted from those student choices. Replaces the old
+// `setTrainingCompletion({completed:true})` fixture, which could no longer unlock the main game after training
+// became mandatory (Application only allows "begin-main-game" for sessions with real training data).
+export async function completeTrainingForTest(page, { choose = (i) => (i % 2 ? 'Digit2' : 'Digit1') } = {}) {
+  await page.waitForFunction(() => window.__mmcItems?.training?.currentItemId, null, { timeout: 120000 });
+  const n = await page.evaluate(() => window.__mmcItems.training.trainingRecord.order.length);
+  for (let i = await page.evaluate(() => window.__mmcItems.training.trainingRecord.responses.length); i < n; i++) {
+    await page.waitForFunction((i) => window.__mmcItems.training.currentItemId === window.__mmcItems.training.trainingRecord.order[i] && !document.querySelector('[data-screen="TRAINING"] [data-classify]').disabled, i, { timeout: 120000 });
+    await page.keyboard.press(choose(i));
+    if (i < n - 1) await page.waitForFunction((k) => window.__mmcItems.training.trainingRecord.responses.length === k, i + 1, { timeout: 120000 });
+  }
+  await page.waitForFunction(() => document.querySelector('#ui').dataset.state === 'TRAINING_COMPLETE', null, { timeout: 120000 });
+}
+
+/**
+ * The post-training gameplay tutorial (tests/tutorial-browser.mjs covers it end to end) appears once per new session
+ * when the main game starts. Tests about other features skip it with the real "Skip Tutorial" button.
+ */
+export async function skipGameplayTutorial(page, timeout = 8000) {
+  const skip = page.locator('.mmc-gameplay-tutorial .mm-tut__skip');
+  try { await skip.waitFor({ state: 'visible', timeout }); } catch { return false; }
+  await skip.click(); return true;
+}

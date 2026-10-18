@@ -17,8 +17,10 @@ export const DEFAULT_GRIP: GripOptions = { offset: [0, 0.11, 0.03], rotation: [0
 /** Authored height of the GLB (metres) and the visual scale presets. Scale is visual only: the controller,
  *  collision radius, speeds and camera are unchanged. */
 export const MUNCH_BASE_HEIGHT = 1.45;
+/** 1.5 ≈ 2.18 m tall: 50% of the previous 3.0× default (≈4.35 m), which looked too big next to houses, roads and
+ *  items (Warm Arcade UX polish, Oct 2026). Visual only; see documentation/WARM_ARCADE_UX_POLISH.md. */
 export const MUNCH_DEFAULT_SCALE = 1.5;
-export const MUNCH_SCALE_PRESETS = [1.25, 1.5, 1.75, 2.0] as const;
+export const MUNCH_SCALE_PRESETS = [1.5, 3.0, 3.75, 4.5] as const;
 
 export interface EatOptions { item?: THREE.Object3D; grip?: GripOptions; onConsumed?: (item: THREE.Object3D) => void }
 
@@ -95,7 +97,7 @@ export class MunchCharacter implements CharacterView, CharacterAnimations {
   /** Uniform visual scale on the model node. The GLB origin is between the feet, so scaling keeps the feet on
    *  the ground and the player pivot unchanged; skeleton, skinning and clips are untouched. */
   setScale(scale: number): void {
-    const s = THREE.MathUtils.clamp(scale, 0.5, 3);
+    const s = THREE.MathUtils.clamp(scale, 0.5, 4.5);
     this.visualScale = s;
     this.model.scale.setScalar(s);
     this.model.updateMatrixWorld(true);

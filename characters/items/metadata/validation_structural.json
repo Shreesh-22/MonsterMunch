@@ -1,0 +1,1836 @@
+{
+ "items": [
+  {
+   "id": "apple",
+   "path": "exports/food/apple.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 67756,
+   "meshes": 3,
+   "materials": 4,
+   "nodes": 4,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_sheen"
+   ],
+   "root_nodes": [
+    "apple"
+   ],
+   "triangles": 3488,
+   "dims_m_xyz_yup": [
+    0.092,
+    0.1122,
+    0.0918
+   ],
+   "bounds_min": [
+    -0.046,
+    0.0,
+    -0.0459
+   ],
+   "bounds_max": [
+    0.046,
+    0.1122,
+    0.0459
+   ],
+   "pass": true
+  },
+  {
+   "id": "banana",
+   "path": "exports/food/banana.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 20828,
+   "meshes": 2,
+   "materials": 3,
+   "nodes": 3,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [],
+   "root_nodes": [
+    "banana"
+   ],
+   "triangles": 922,
+   "dims_m_xyz_yup": [
+    0.159,
+    0.0383,
+    0.0814
+   ],
+   "bounds_min": [
+    -0.0795,
+    0.0,
+    -0.0407
+   ],
+   "bounds_max": [
+    0.0795,
+    0.0383,
+    0.0407
+   ],
+   "pass": true
+  },
+  {
+   "id": "cheeseburger",
+   "path": "exports/food/cheeseburger.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 71228,
+   "meshes": 7,
+   "materials": 7,
+   "nodes": 8,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [
+    "KHR_materials_clearcoat"
+   ],
+   "root_nodes": [
+    "cheeseburger"
+   ],
+   "triangles": 3486,
+   "dims_m_xyz_yup": [
+    0.1403,
+    0.093,
+    0.1403
+   ],
+   "bounds_min": [
+    -0.0701,
+    -0.0,
+    -0.0701
+   ],
+   "bounds_max": [
+    0.0701,
+    0.093,
+    0.0701
+   ],
+   "pass": true
+  },
+  {
+   "id": "pepperoni_pizza",
+   "path": "exports/food/pepperoni_pizza.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 70096,
+   "meshes": 5,
+   "materials": 5,
+   "nodes": 6,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [
+    "KHR_materials_clearcoat"
+   ],
+   "root_nodes": [
+    "pepperoni_pizza"
+   ],
+   "triangles": 3488,
+   "dims_m_xyz_yup": [
+    0.1555,
+    0.0202,
+    0.1013
+   ],
+   "bounds_min": [
+    -0.0777,
+    0.0,
+    -0.0507
+   ],
+   "bounds_max": [
+    0.0778,
+    0.0202,
+    0.0507
+   ],
+   "pass": true
+  },
+  {
+   "id": "chocolate_chip_cookie",
+   "path": "exports/food/chocolate_chip_cookie.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 20840,
+   "meshes": 2,
+   "materials": 3,
+   "nodes": 3,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [],
+   "root_nodes": [
+    "chocolate_chip_cookie"
+   ],
+   "triangles": 918,
+   "dims_m_xyz_yup": [
+    0.0838,
+    0.0181,
+    0.0822
+   ],
+   "bounds_min": [
+    -0.0419,
+    0.0,
+    -0.0411
+   ],
+   "bounds_max": [
+    0.042,
+    0.0181,
+    0.0411
+   ],
+   "pass": true
+  },
+  {
+   "id": "vanilla_ice_cream",
+   "path": "exports/food/vanilla_ice_cream.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 73588,
+   "meshes": 2,
+   "materials": 3,
+   "nodes": 3,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [
+    "KHR_materials_sheen"
+   ],
+   "root_nodes": [
+    "vanilla_ice_cream"
+   ],
+   "triangles": 3490,
+   "dims_m_xyz_yup": [
+    0.0837,
+    0.1049,
+    0.0779
+   ],
+   "bounds_min": [
+    -0.0418,
+    -0.0,
+    -0.0389
+   ],
+   "bounds_max": [
+    0.0419,
+    0.1049,
+    0.039
+   ],
+   "pass": true
+  },
+  {
+   "id": "strawberry_cupcake",
+   "path": "exports/food/strawberry_cupcake.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 80668,
+   "meshes": 6,
+   "materials": 9,
+   "nodes": 7,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_sheen"
+   ],
+   "root_nodes": [
+    "strawberry_cupcake"
+   ],
+   "triangles": 3488,
+   "dims_m_xyz_yup": [
+    0.0769,
+    0.0961,
+    0.0736
+   ],
+   "bounds_min": [
+    -0.0384,
+    0.0,
+    -0.0368
+   ],
+   "bounds_max": [
+    0.0385,
+    0.0961,
+    0.0368
+   ],
+   "pass": true
+  },
+  {
+   "id": "chocolate_bar",
+   "path": "exports/food/chocolate_bar.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 37768,
+   "meshes": 4,
+   "materials": 3,
+   "nodes": 5,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [
+    "KHR_materials_clearcoat"
+   ],
+   "root_nodes": [
+    "chocolate_bar"
+   ],
+   "triangles": 1838,
+   "dims_m_xyz_yup": [
+    0.1138,
+    0.0228,
+    0.0575
+   ],
+   "bounds_min": [
+    -0.0569,
+    0.0,
+    -0.0287
+   ],
+   "bounds_max": [
+    0.057,
+    0.0229,
+    0.0287
+   ],
+   "pass": true
+  },
+  {
+   "id": "potato",
+   "path": "exports/food/potato.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 42100,
+   "meshes": 1,
+   "materials": 2,
+   "nodes": 2,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [],
+   "root_nodes": [
+    "potato"
+   ],
+   "triangles": 1842,
+   "dims_m_xyz_yup": [
+    0.1036,
+    0.0552,
+    0.0699
+   ],
+   "bounds_min": [
+    -0.0518,
+    -0.0,
+    -0.0349
+   ],
+   "bounds_max": [
+    0.0518,
+    0.0552,
+    0.035
+   ],
+   "pass": true
+  },
+  {
+   "id": "coconut",
+   "path": "exports/food/coconut.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 85440,
+   "meshes": 5,
+   "materials": 3,
+   "nodes": 6,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [],
+   "root_nodes": [
+    "coconut"
+   ],
+   "triangles": 3488,
+   "dims_m_xyz_yup": [
+    0.1739,
+    0.0778,
+    0.1044
+   ],
+   "bounds_min": [
+    -0.087,
+    0.0,
+    -0.0521
+   ],
+   "bounds_max": [
+    0.0869,
+    0.0778,
+    0.0523
+   ],
+   "pass": true
+  },
+  {
+   "id": "carrot",
+   "path": "exports/food/carrot.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 69316,
+   "meshes": 2,
+   "materials": 3,
+   "nodes": 3,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [],
+   "root_nodes": [
+    "carrot"
+   ],
+   "triangles": 3490,
+   "dims_m_xyz_yup": [
+    0.2346,
+    0.065,
+    0.0906
+   ],
+   "bounds_min": [
+    -0.1173,
+    0.0001,
+    -0.0453
+   ],
+   "bounds_max": [
+    0.1173,
+    0.0651,
+    0.0453
+   ],
+   "pass": true
+  },
+  {
+   "id": "blue_cheese",
+   "path": "exports/food/blue_cheese.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 40540,
+   "meshes": 1,
+   "materials": 3,
+   "nodes": 2,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [],
+   "root_nodes": [
+    "blue_cheese"
+   ],
+   "triangles": 1842,
+   "dims_m_xyz_yup": [
+    0.0901,
+    0.0459,
+    0.0646
+   ],
+   "bounds_min": [
+    -0.0451,
+    0.0,
+    -0.0323
+   ],
+   "bounds_max": [
+    0.045,
+    0.0459,
+    0.0323
+   ],
+   "pass": true
+  },
+  {
+   "id": "edible_mushroom",
+   "path": "exports/food/edible_mushroom.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 47300,
+   "meshes": 3,
+   "materials": 3,
+   "nodes": 4,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [],
+   "root_nodes": [
+    "edible_mushroom"
+   ],
+   "triangles": 1840,
+   "dims_m_xyz_yup": [
+    0.0653,
+    0.0574,
+    0.0654
+   ],
+   "bounds_min": [
+    -0.0326,
+    0.0,
+    -0.0327
+   ],
+   "bounds_max": [
+    0.0326,
+    0.0574,
+    0.0327
+   ],
+   "pass": true
+  },
+  {
+   "id": "strawberry",
+   "path": "exports/food/strawberry.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 39300,
+   "meshes": 3,
+   "materials": 3,
+   "nodes": 4,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [
+    "KHR_materials_clearcoat"
+   ],
+   "root_nodes": [
+    "strawberry"
+   ],
+   "triangles": 1838,
+   "dims_m_xyz_yup": [
+    0.0461,
+    0.0472,
+    0.0527
+   ],
+   "bounds_min": [
+    -0.0231,
+    0.0001,
+    -0.0264
+   ],
+   "bounds_max": [
+    0.023,
+    0.0473,
+    0.0264
+   ],
+   "pass": true
+  },
+  {
+   "id": "lemon",
+   "path": "exports/food/lemon.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 68688,
+   "meshes": 3,
+   "materials": 4,
+   "nodes": 4,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [
+    "KHR_materials_sheen"
+   ],
+   "root_nodes": [
+    "lemon"
+   ],
+   "triangles": 3492,
+   "dims_m_xyz_yup": [
+    0.1163,
+    0.0572,
+    0.0583
+   ],
+   "bounds_min": [
+    -0.0582,
+    0.0,
+    -0.0291
+   ],
+   "bounds_max": [
+    0.0582,
+    0.0572,
+    0.0291
+   ],
+   "pass": true
+  },
+  {
+   "id": "watermelon_slice",
+   "path": "exports/food/watermelon_slice.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 68548,
+   "meshes": 2,
+   "materials": 4,
+   "nodes": 3,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [
+    "KHR_materials_clearcoat"
+   ],
+   "root_nodes": [
+    "watermelon_slice"
+   ],
+   "triangles": 3490,
+   "dims_m_xyz_yup": [
+    0.1197,
+    0.0277,
+    0.1196
+   ],
+   "bounds_min": [
+    -0.0599,
+    -0.0,
+    -0.0598
+   ],
+   "bounds_max": [
+    0.0599,
+    0.0277,
+    0.0598
+   ],
+   "pass": true
+  },
+  {
+   "id": "wrapped_candy",
+   "path": "exports/food/wrapped_candy.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 70932,
+   "meshes": 4,
+   "materials": 3,
+   "nodes": 5,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [
+    "KHR_materials_clearcoat"
+   ],
+   "root_nodes": [
+    "wrapped_candy"
+   ],
+   "triangles": 3488,
+   "dims_m_xyz_yup": [
+    0.0867,
+    0.0397,
+    0.0414
+   ],
+   "bounds_min": [
+    -0.0433,
+    0.0007,
+    -0.0207
+   ],
+   "bounds_max": [
+    0.0433,
+    0.0404,
+    0.0207
+   ],
+   "pass": true
+  },
+  {
+   "id": "butter",
+   "path": "exports/food/butter.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 20916,
+   "meshes": 3,
+   "materials": 3,
+   "nodes": 4,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [
+    "KHR_materials_sheen"
+   ],
+   "root_nodes": [
+    "butter"
+   ],
+   "triangles": 916,
+   "dims_m_xyz_yup": [
+    0.1406,
+    0.0326,
+    0.05
+   ],
+   "bounds_min": [
+    -0.0703,
+    -0.0,
+    -0.025
+   ],
+   "bounds_max": [
+    0.0703,
+    0.0326,
+    0.025
+   ],
+   "pass": true
+  },
+  {
+   "id": "gray_rock",
+   "path": "exports/non_food/gray_rock.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 21244,
+   "meshes": 1,
+   "materials": 3,
+   "nodes": 2,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [],
+   "root_nodes": [
+    "gray_rock"
+   ],
+   "triangles": 920,
+   "dims_m_xyz_yup": [
+    0.0923,
+    0.05,
+    0.0668
+   ],
+   "bounds_min": [
+    -0.0461,
+    0.0,
+    -0.0334
+   ],
+   "bounds_max": [
+    0.0462,
+    0.05,
+    0.0334
+   ],
+   "pass": true
+  },
+  {
+   "id": "pencil",
+   "path": "exports/non_food/pencil.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 28552,
+   "meshes": 4,
+   "materials": 5,
+   "nodes": 5,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [],
+   "root_nodes": [
+    "pencil"
+   ],
+   "triangles": 918,
+   "dims_m_xyz_yup": [
+    0.1545,
+    0.0095,
+    0.0912
+   ],
+   "bounds_min": [
+    -0.0772,
+    0.0,
+    -0.0456
+   ],
+   "bounds_max": [
+    0.0772,
+    0.0095,
+    0.0456
+   ],
+   "pass": true
+  },
+  {
+   "id": "kitchen_sponge",
+   "path": "exports/non_food/kitchen_sponge.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 18644,
+   "meshes": 2,
+   "materials": 2,
+   "nodes": 3,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [],
+   "root_nodes": [
+    "kitchen_sponge"
+   ],
+   "triangles": 920,
+   "dims_m_xyz_yup": [
+    0.0921,
+    0.03,
+    0.0621
+   ],
+   "bounds_min": [
+    -0.046,
+    -0.0,
+    -0.031
+   ],
+   "bounds_max": [
+    0.046,
+    0.03,
+    0.031
+   ],
+   "pass": true
+  },
+  {
+   "id": "teddy_bear",
+   "path": "exports/non_food/teddy_bear.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 78992,
+   "meshes": 18,
+   "materials": 4,
+   "nodes": 19,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_sheen"
+   ],
+   "root_nodes": [
+    "teddy_bear"
+   ],
+   "triangles": 3480,
+   "dims_m_xyz_yup": [
+    0.0705,
+    0.1154,
+    0.0659
+   ],
+   "bounds_min": [
+    -0.0352,
+    0.0,
+    -0.0331
+   ],
+   "bounds_max": [
+    0.0353,
+    0.1154,
+    0.0328
+   ],
+   "pass": true
+  },
+  {
+   "id": "plastic_apple",
+   "path": "exports/non_food/plastic_apple.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 67736,
+   "meshes": 4,
+   "materials": 4,
+   "nodes": 5,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [
+    "KHR_materials_clearcoat"
+   ],
+   "root_nodes": [
+    "plastic_apple"
+   ],
+   "triangles": 3488,
+   "dims_m_xyz_yup": [
+    0.0914,
+    0.1096,
+    0.0915
+   ],
+   "bounds_min": [
+    -0.0457,
+    0.0,
+    -0.0457
+   ],
+   "bounds_max": [
+    0.0457,
+    0.1096,
+    0.0457
+   ],
+   "pass": true
+  },
+  {
+   "id": "toy_cheeseburger",
+   "path": "exports/non_food/toy_cheeseburger.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 71816,
+   "meshes": 8,
+   "materials": 7,
+   "nodes": 9,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [
+    "KHR_materials_clearcoat"
+   ],
+   "root_nodes": [
+    "toy_cheeseburger"
+   ],
+   "triangles": 3482,
+   "dims_m_xyz_yup": [
+    0.1403,
+    0.0884,
+    0.1403
+   ],
+   "bounds_min": [
+    -0.0701,
+    0.0,
+    -0.0701
+   ],
+   "bounds_max": [
+    0.0701,
+    0.0884,
+    0.0701
+   ],
+   "pass": true
+  },
+  {
+   "id": "vanilla_ice_cream_candle",
+   "path": "exports/non_food/vanilla_ice_cream_candle.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 70220,
+   "meshes": 3,
+   "materials": 5,
+   "nodes": 4,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_sheen"
+   ],
+   "root_nodes": [
+    "vanilla_ice_cream_candle"
+   ],
+   "triangles": 3492,
+   "dims_m_xyz_yup": [
+    0.0823,
+    0.1141,
+    0.0766
+   ],
+   "bounds_min": [
+    -0.0411,
+    -0.0,
+    -0.0383
+   ],
+   "bounds_max": [
+    0.0412,
+    0.1141,
+    0.0383
+   ],
+   "pass": true
+  },
+  {
+   "id": "cookies_cream_candle",
+   "path": "exports/non_food/cookies_cream_candle.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 85060,
+   "meshes": 8,
+   "materials": 9,
+   "nodes": 9,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [
+    "KHR_materials_clearcoat",
+    "KHR_materials_sheen"
+   ],
+   "root_nodes": [
+    "cookies_cream_candle"
+   ],
+   "triangles": 3830,
+   "dims_m_xyz_yup": [
+    0.0788,
+    0.0806,
+    0.0788
+   ],
+   "bounds_min": [
+    -0.0394,
+    -0.0,
+    -0.0394
+   ],
+   "bounds_max": [
+    0.0394,
+    0.0806,
+    0.0394
+   ],
+   "pass": true
+  },
+  {
+   "id": "chocolate_soap",
+   "path": "exports/non_food/chocolate_soap.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 19908,
+   "meshes": 3,
+   "materials": 1,
+   "nodes": 4,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [
+    "KHR_materials_clearcoat"
+   ],
+   "root_nodes": [
+    "chocolate_soap"
+   ],
+   "triangles": 918,
+   "dims_m_xyz_yup": [
+    0.1071,
+    0.0114,
+    0.0511
+   ],
+   "bounds_min": [
+    -0.0535,
+    0.0001,
+    -0.0255
+   ],
+   "bounds_max": [
+    0.0535,
+    0.0116,
+    0.0255
+   ],
+   "pass": true
+  },
+  {
+   "id": "cupcake_bath_bomb",
+   "path": "exports/non_food/cupcake_bath_bomb.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 67640,
+   "meshes": 3,
+   "materials": 4,
+   "nodes": 4,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [],
+   "root_nodes": [
+    "cupcake_bath_bomb"
+   ],
+   "triangles": 3490,
+   "dims_m_xyz_yup": [
+    0.0668,
+    0.0748,
+    0.0681
+   ],
+   "bounds_min": [
+    -0.0334,
+    0.0,
+    -0.0341
+   ],
+   "bounds_max": [
+    0.0334,
+    0.0748,
+    0.0341
+   ],
+   "pass": true
+  },
+  {
+   "id": "strawberry_slime",
+   "path": "exports/non_food/strawberry_slime.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 67276,
+   "meshes": 4,
+   "materials": 3,
+   "nodes": 5,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [
+    "KHR_materials_clearcoat"
+   ],
+   "root_nodes": [
+    "strawberry_slime"
+   ],
+   "triangles": 3488,
+   "dims_m_xyz_yup": [
+    0.11,
+    0.0468,
+    0.064
+   ],
+   "bounds_min": [
+    -0.0551,
+    0.0,
+    -0.0319
+   ],
+   "bounds_max": [
+    0.0549,
+    0.0468,
+    0.0321
+   ],
+   "pass": true
+  },
+  {
+   "id": "watermelon_sponge",
+   "path": "exports/non_food/watermelon_sponge.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 70600,
+   "meshes": 4,
+   "materials": 4,
+   "nodes": 5,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [],
+   "root_nodes": [
+    "watermelon_sponge"
+   ],
+   "triangles": 3488,
+   "dims_m_xyz_yup": [
+    0.1198,
+    0.0306,
+    0.1197
+   ],
+   "bounds_min": [
+    -0.0599,
+    -0.0,
+    -0.0598
+   ],
+   "bounds_max": [
+    0.0599,
+    0.0306,
+    0.0598
+   ],
+   "pass": true
+  },
+  {
+   "id": "candy_eraser",
+   "path": "exports/non_food/candy_eraser.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 62104,
+   "meshes": 4,
+   "materials": 3,
+   "nodes": 5,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [],
+   "root_nodes": [
+    "candy_eraser"
+   ],
+   "triangles": 3488,
+   "dims_m_xyz_yup": [
+    0.0859,
+    0.0289,
+    0.0322
+   ],
+   "bounds_min": [
+    -0.043,
+    0.0,
+    -0.0161
+   ],
+   "bounds_max": [
+    0.043,
+    0.0289,
+    0.0161
+   ],
+   "pass": true
+  },
+  {
+   "id": "lemon_soap",
+   "path": "exports/non_food/lemon_soap.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 67264,
+   "meshes": 4,
+   "materials": 4,
+   "nodes": 5,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [
+    "KHR_materials_clearcoat"
+   ],
+   "root_nodes": [
+    "lemon_soap"
+   ],
+   "triangles": 3488,
+   "dims_m_xyz_yup": [
+    0.1082,
+    0.0614,
+    0.0633
+   ],
+   "bounds_min": [
+    -0.0541,
+    0.0,
+    -0.0316
+   ],
+   "bounds_max": [
+    0.0541,
+    0.0614,
+    0.0316
+   ],
+   "pass": true
+  },
+  {
+   "id": "butter_candle",
+   "path": "exports/non_food/butter_candle.glb",
+   "checks": {
+    "exists": true,
+    "valid_glb": true,
+    "has_geometry": true,
+    "has_materials": true,
+    "no_animations": true,
+    "no_cameras": true,
+    "no_lights": true,
+    "no_textures": true,
+    "triangles_in_range": true,
+    "scale_plausible": true,
+    "origin_bottom": true,
+    "origin_centered": true,
+    "y_up_orientation": true,
+    "root_named_by_id": true,
+    "root_identity_transform": true,
+    "metadata_entry": true,
+    "filename_matches_id": true
+   },
+   "issues": [],
+   "bytes": 23684,
+   "meshes": 5,
+   "materials": 5,
+   "nodes": 6,
+   "textures": 0,
+   "images": 0,
+   "animations": 0,
+   "cameras": 0,
+   "lights": 0,
+   "extensionsUsed": [
+    "KHR_materials_sheen"
+   ],
+   "root_nodes": [
+    "butter_candle"
+   ],
+   "triangles": 918,
+   "dims_m_xyz_yup": [
+    0.1406,
+    0.044,
+    0.05
+   ],
+   "bounds_min": [
+    -0.0703,
+    -0.0,
+    -0.025
+   ],
+   "bounds_max": [
+    0.0703,
+    0.044,
+    0.025
+   ],
+   "pass": true
+  }
+ ],
+ "total_triangles": 86652,
+ "total_bytes": 1816592,
+ "count": 33,
+ "passed": 33,
+ "unlisted_glbs": []
+}

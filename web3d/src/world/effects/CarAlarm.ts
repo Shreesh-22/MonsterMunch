@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { gameAudio } from '../../audio/AudioManager';
 import { spatialAudio, type SpatialSoundSource } from '../../audio/SpatialAudioManager';
 import { radialTexture, type Effect } from './shared';
 
@@ -19,9 +20,9 @@ export const DEFAULT_ALARM: CarAlarmOptions = {
   headlightMaterial: 'M_LampGlow', taillightMaterial: 'M_Tomato',
 };
 
-export function setAudioVolume(volume:number):void{spatialAudio.setVolume(volume);}
+export function setAudioVolume(volume:number):void{gameAudio.setSettings({...gameAudio.settings,sfx:volume});}
 /** Reuses one context, created/resumed only in response to a user gesture. */
-export function unlockAudio():void{spatialAudio.unlock();}
+export function unlockAudio():void{void gameAudio.unlock();}
 export function audioState():string{return spatialAudio.diagnostics.contextState;}
 
 /**

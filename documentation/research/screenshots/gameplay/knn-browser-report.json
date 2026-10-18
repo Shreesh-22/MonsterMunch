@@ -1,0 +1,407 @@
+{
+  "results": [
+    {
+      "name": "33 catalog entries",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all 33 GLBs load",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "each GLB requested once",
+      "ok": true,
+      "detail": "33/0"
+    },
+    {
+      "name": "instances share geometry/materials",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all metadata ids resolve to the answer key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no missing materials",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "model URLs never encode the answer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Training opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no skip control in Training",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "3D item displays",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item name displays",
+      "ok": true,
+      "detail": "Chocolate Soap"
+    },
+    {
+      "name": "5 feature cards (smell, texture, softness, color, shape)",
+      "ok": true,
+      "detail": "smell,texture,softness,color,shape"
+    },
+    {
+      "name": "answer not revealed before choice",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "balanced selection (10 items, 5 food / 5 non-food)",
+      "ok": true,
+      "detail": "food=5"
+    },
+    {
+      "name": "includes confusing look-alike pairs",
+      "ok": true,
+      "detail": "pairs=4"
+    },
+    {
+      "name": "resume keeps order and continues at item 4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "double click records once",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "student responses recorded exactly as chosen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "responses keep order, ids and features shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "training completion saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "completion screen reports the example count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "student examples for KNN contain no ground truth",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "KNN fitted to the 10 student labels, K=3, versioned vectors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "23 unseen game items, 4 encounter locations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "walkable encounter locations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Munch default scale preserved at 1.5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Space begins Thinking without Feed/Leave choices",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pause freezes prediction and Munch animation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neighbor explanation uses three real training labels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic decision and full reaction complete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "prediction contains actual votes, vectors, evaluation and animation result",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "prediction follows the actual majority votes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neighbors come only from training, evaluated item was unseen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reaction corresponds to prediction and truth",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neighbor explanation reveals the actual outcome",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile explanation and Next button stay inside viewport without overlap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Next encounter advances without manual food choice",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movement keyboard works immediately after clicking Next",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "camera zoom-in keyboard works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "camera zoom-out keyboard works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "map and minimap still work",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "resume restores identical model and completed prediction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 2 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 3 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 4 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 5 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 6 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 7 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 8 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 9 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 10 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 11 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 12 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 13 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 14 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 15 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 16 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 17 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 18 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 19 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 20 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 21 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 22 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "automatic prediction 23 completes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "results use all 23 actual predictions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no unseen example silently retrains model",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "results show training count, accuracy, mistakes and KNN explanation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Eating attaches objects to hand.L",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "four reaction outcomes exercised by real encounters",
+      "ok": true,
+      "detail": "[\"incorrect-reject\",\"correct-eat\",\"incorrect-eat\",\"correct-reject\"]"
+    },
+    {
+      "name": "no application console errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "results resume with recorded statistics",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no unintended external gameplay requests or uploads",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "developer controls hidden in production build",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "research schema version and session associations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "research event IDs remain unique across refresh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all 10 actual training responses have activity events",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all 23 generated predictions and completed actions recorded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "completion and results events exist",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no feedback or retraining invented",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new response times use foreground active time",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "predictions": 23,
+  "correct": 12,
+  "accuracy": 52.17391304347826
+}

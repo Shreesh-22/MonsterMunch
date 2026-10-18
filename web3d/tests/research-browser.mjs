@@ -1,0 +1,40 @@
+const {chromium}=await import(process.env.MMC_PLAYWRIGHT_MODULE??'playwright');import assert from 'node:assert/strict';import {readFile,mkdtemp,rm,mkdir,writeFile} from 'node:fs/promises';import {join} from 'node:path';import {tmpdir} from 'node:os';import {unzipSync,strFromU8} from 'fflate';
+const base=process.env.MMC_RESEARCH_URL??'http://127.0.0.1:5174',anonURL=process.env.MMC_ANONYMOUS_URL??'http://127.0.0.1:5175';
+const fixture=JSON.parse(await readFile(process.env.MMC_RESEARCH_FIXTURE??'/tmp/mmc-research-browser-fixture.json','utf8'));
+const output=new URL('../../documentation/research/screenshots/exports/',import.meta.url);await mkdir(output,{recursive:true});
+const profile=await mkdtemp(join(tmpdir(),'mmc-research-profile-'));let context;const checks=[];const check=(name,ok)=>{checks.push({name,ok:!!ok});console.log((ok?'PASS ':'FAIL ')+name);assert.ok(ok,name)};
+const errors=[],outgoing=[];const watch=page=>{page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url())&&![new URL(base).origin,new URL(anonURL).origin].includes(new URL(r.url()).origin))outgoing.push(r.url())})};
+try{
+ context=await chromium.launchPersistentContext(profile,{headless:true,channel:'chrome',acceptDownloads:true,viewport:{width:1100,height:900}});let page=context.pages()[0];watch(page);
+ await page.goto(base+'/research.html');await page.evaluate(f=>{for(const [k,v]of Object.entries(f))localStorage.setItem(k,v)},fixture);await page.reload();await page.getByRole('button',{name:'Export JSON',exact:true}).waitFor();
+ check('separate localhost tool clearly states authentication limitation',await page.getByText('This utility has no authentication.',{exact:false}).isVisible());
+ check('nickname checkbox is unchecked by default',!(await page.locator('#include-identity').isChecked()));
+ check('sessions listed by stable ID, without nickname',!(await page.locator('#research-session').innerText()).includes('Item Tester'));
+ const jsonDownload=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Export JSON',exact:true}).click()]);const data=JSON.parse(await readFile(await jsonDownload[0].path(),'utf8'));
+ check('JSON download has schema v1 and complete actual research data',data.schemaVersion===1&&data.training.length===10&&data.explanations.length===23&&data.results.value.totalPredictions===23);
+ check('JSON excludes identity by default',data.identity.status==='not_collected'&&!JSON.stringify(data).includes('Item Tester'));
+ check('filename uses session ID, never nickname',jsonDownload[0].suggestedFilename()===`monster-munch-session_${data.session.id}.json`);
+ check('missing student predictions, priorities and feedback remain explicit',data.encounters.every(e=>e.studentPrediction.status==='not_collected')&&data.training.every(t=>t.featurePriorities.status==='not_collected')&&data.feedback.length===0&&data.retraining.length===0);
+ check('all 69 actual nearest neighbors are retained',data.explanations.reduce((n,p)=>n+p.neighbors.length,0)===69);
+ const csvDownload=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Export CSV ZIP',exact:true}).click()]);const files=unzipSync(await readFile(await csvDownload[0].path()));
+ check('CSV ZIP contains related tables and manifest',Object.keys(files).length===13&&['sessions.csv','training_responses.csv','encounters.csv','prediction_neighbors.csv','feedback.csv','retraining_events.csv','results.csv','manifest.json'].every(k=>k in files));
+ check('CSV neighbors are separate rows with session associations',strFromU8(files['prediction_neighbors.csv']).split('\r\n').filter(Boolean).length===70&&strFromU8(files['prediction_neighbors.csv']).includes(data.session.id));
+ check('CSV empty feedback does not fabricate records',strFromU8(files['feedback.csv']).split('\r\n').filter(Boolean).length===1);
+ await page.locator('#include-identity').check();const identified=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Export JSON',exact:true}).click()]);const withIdentity=JSON.parse(await readFile(await identified[0].path(),'utf8'));
+ check('first and last name included only after explicit selection',withIdentity.identity.value.firstName.value==='Item'&&withIdentity.identity.value.lastName.value==='Tester'&&withIdentity.identity.value.nickname.status==='not_applicable');
+ check('download request events recorded exactly once per click',withIdentity.activities.filter(e=>e.type==='session_exported').length===3);
+ await page.screenshot({path:new URL('local-export-tool.png',output).pathname,fullPage:true});
+ const id=data.session.id;await context.close();context=await chromium.launchPersistentContext(profile,{headless:true,channel:'chrome',acceptDownloads:true,viewport:{width:390,height:844},hasTouch:true});page=context.pages()[0];watch(page);await page.goto(base+'/research.html');
+ check('browser process restart preserves recorded sessions',await page.locator('#research-session').inputValue()===id);
+ const touch=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Export CSV ZIP',exact:true}).tap()]);check('touch export works',touch[0].suggestedFilename().endsWith('.zip'));
+ check('export buttons meet 44px touch target',await page.locator('#export-json').evaluate(el=>el.getBoundingClientRect().height>=44));
+ await page.keyboard.press('Tab');check('keyboard focus remains on an interactive element',await page.evaluate(()=>['BUTTON','INPUT','SELECT'].includes(document.activeElement.tagName)));
+ await page.screenshot({path:new URL('mobile-export-tool.png',output).pathname,fullPage:true});
+ // New origin/profile context uses the explicit nickname-disabled build flag; no legacy names are deleted.
+ const anonPage=await context.newPage();watch(anonPage);await anonPage.goto(anonURL);await anonPage.waitForFunction(()=>window.__mmc&&document.querySelector('#loading').hidden&&window.__mmcItems);await anonPage.evaluate(()=>window.__mmc.game.renderer.setAnimationLoop(null));
+ check('nickname-disabled setup hides name entry',!(await anonPage.locator('#mmc-first-name').isVisible()));await anonPage.locator('#mmc-play').click();await anonPage.waitForFunction(()=>document.querySelector('#ui').dataset.state==='TUTORIAL');const anonSession=await anonPage.evaluate(()=>window.__mmcUI.session);
+ check('anonymous session gets stable random ID without collecting nickname',anonSession.identityCollected===false&&anonSession.displayName==='Anonymous Explorer'&&anonSession.id.length===36);
+ await anonPage.reload();await anonPage.waitForFunction(()=>window.__mmc&&document.querySelector('#loading').hidden);await anonPage.getByRole('button',{name:'Continue Adventure',exact:false}).click();await anonPage.waitForFunction(()=>document.querySelector('#ui').dataset.state==='TUTORIAL');check('anonymous save/resume retains the same session ID',await anonPage.evaluate(id=>window.__mmcUI.session.id===id,anonSession.id));
+ check('no unexpected external requests or student uploads',outgoing.length===0);check('no browser application errors',errors.length===0);
+ await writeFile(new URL('research-browser-report.json',output),JSON.stringify({checks,errors,outgoing,deviceCoverage:'Headless Chrome desktop and emulated mobile/touch; no physical device or assistive-technology compliance testing.'},null,2));console.log(`${checks.length}/${checks.length} export/readiness checks passed`);
+}finally{await context?.close();await rm(profile,{recursive:true,force:true});}

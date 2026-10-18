@@ -1,0 +1,274 @@
+[
+  {
+    "file": "music/game_ready/music_01_main_gameplay_loop.ogg",
+    "seconds": 205.71428571428572,
+    "channels": 2,
+    "sampleRate": 44100,
+    "peak": 0.5518664717674255,
+    "ok": true
+  },
+  {
+    "file": "music/game_ready/music_02_main_menu_loop.ogg",
+    "seconds": 109.09090702947846,
+    "channels": 2,
+    "sampleRate": 44100,
+    "peak": 0.5960023999214172,
+    "ok": true
+  },
+  {
+    "file": "music/game_ready/music_03_training_lab_loop.ogg",
+    "seconds": 99.31034013605442,
+    "channels": 2,
+    "sampleRate": 44100,
+    "peak": 0.4899234175682068,
+    "ok": true
+  },
+  {
+    "file": "music/game_ready/music_05_results_loop.ogg",
+    "seconds": 71.11111111111111,
+    "channels": 2,
+    "sampleRate": 44100,
+    "peak": 0.4989234209060669,
+    "ok": true
+  },
+  {
+    "file": "music/game_ready/music_07_success_jingle.ogg",
+    "seconds": 2.7999773242630384,
+    "channels": 2,
+    "sampleRate": 44100,
+    "peak": 0.5906341075897217,
+    "ok": true
+  },
+  {
+    "file": "music/game_ready/music_08_incorrect_jingle.ogg",
+    "seconds": 2.6,
+    "channels": 2,
+    "sampleRate": 44100,
+    "peak": 0.5740765929222107,
+    "ok": true
+  },
+  {
+    "file": "music/game_ready/music_09_game_start.ogg",
+    "seconds": 3.2,
+    "channels": 2,
+    "sampleRate": 44100,
+    "peak": 0.5887412428855896,
+    "ok": true
+  },
+  {
+    "file": "music/game_ready/music_10_time_up.ogg",
+    "seconds": 3,
+    "channels": 2,
+    "sampleRate": 44100,
+    "peak": 0.6122313141822815,
+    "ok": true
+  },
+  {
+    "file": "ui/game_ready/ui_01_button_click.ogg",
+    "seconds": 0.17709750566893423,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.5606303811073303,
+    "ok": true
+  },
+  {
+    "file": "ui/game_ready/ui_02_button_confirm.ogg",
+    "seconds": 0.3178231292517007,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.4949595630168915,
+    "ok": true
+  },
+  {
+    "file": "ui/game_ready/ui_03_button_back.ogg",
+    "seconds": 0.27709750566893426,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.5095349550247192,
+    "ok": true
+  },
+  {
+    "file": "ui/game_ready/ui_09_item_select.ogg",
+    "seconds": 0.21709750566893424,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.4722427725791931,
+    "ok": true
+  },
+  {
+    "file": "ui/game_ready/ui_10_inspect.ogg",
+    "seconds": 0.6470975056689342,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.5862189531326294,
+    "ok": true
+  },
+  {
+    "file": "ui/game_ready/ui_11_countdown_tick.ogg",
+    "seconds": 0.15709750566893424,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.45485323667526245,
+    "ok": true
+  },
+  {
+    "file": "knn/game_ready/knn_01_look.ogg",
+    "seconds": 0.5470975056689342,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.5678806304931641,
+    "ok": true
+  },
+  {
+    "file": "knn/game_ready/knn_02_remember.ogg",
+    "seconds": 0.5970975056689343,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.5887713432312012,
+    "ok": true
+  },
+  {
+    "file": "knn/game_ready/knn_03_compare.ogg",
+    "seconds": 0.6470975056689342,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.5955455303192139,
+    "ok": true
+  },
+  {
+    "file": "knn/game_ready/knn_04_vote.ogg",
+    "seconds": 0.4770975056689342,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.5388587117195129,
+    "ok": true
+  },
+  {
+    "file": "knn/game_ready/knn_05_decide.ogg",
+    "seconds": 0.7183673469387755,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.6506634950637817,
+    "ok": true
+  },
+  {
+    "file": "knn/game_ready/knn_06_neighbor_appears.ogg",
+    "seconds": 0.21709750566893424,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.4329567551612854,
+    "ok": true
+  },
+  {
+    "file": "knn/game_ready/knn_07_vote_count.ogg",
+    "seconds": 0.1581859410430839,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.47801730036735535,
+    "ok": true
+  },
+  {
+    "file": "knn/game_ready/knn_08_clue_reveal.ogg",
+    "seconds": 0.6470975056689342,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.5859625935554504,
+    "ok": true
+  },
+  {
+    "file": "munch/game_ready/munch_01_walk_step_a.ogg",
+    "seconds": 0.17709750566893423,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.7956866025924683,
+    "ok": true
+  },
+  {
+    "file": "munch/game_ready/munch_02_walk_step_b.ogg",
+    "seconds": 0.18607709750566895,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.6993252635002136,
+    "ok": true
+  },
+  {
+    "file": "munch/game_ready/munch_03_walk_step_c.ogg",
+    "seconds": 0.19507936507936507,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.723914384841919,
+    "ok": true
+  },
+  {
+    "file": "munch/game_ready/munch_04_run_step_a.ogg",
+    "seconds": 0.20462585034013606,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.7139269113540649,
+    "ok": true
+  },
+  {
+    "file": "munch/game_ready/munch_05_run_step_b.ogg",
+    "seconds": 0.21308390022675738,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.766014575958252,
+    "ok": true
+  },
+  {
+    "file": "munch/game_ready/munch_06_run_step_c.ogg",
+    "seconds": 0.2220861678004535,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.8278276920318604,
+    "ok": true
+  },
+  {
+    "file": "munch/game_ready/munch_07_happy.ogg",
+    "seconds": 0.7970975056689342,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.3897812068462372,
+    "ok": true
+  },
+  {
+    "file": "munch/game_ready/munch_08_confused.ogg",
+    "seconds": 0.8489795918367347,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.38627126812934875,
+    "ok": true
+  },
+  {
+    "file": "munch/game_ready/munch_10_eating.ogg",
+    "seconds": 0.9470975056689342,
+    "channels": 1,
+    "sampleRate": 44100,
+    "peak": 0.5917971134185791,
+    "ok": true
+  },
+  {
+    "file": "ambience/game_ready/ambience_01_soft_wind_loop.ogg",
+    "seconds": 24,
+    "channels": 2,
+    "sampleRate": 44100,
+    "peak": 0.2976924180984497,
+    "ok": true
+  },
+  {
+    "file": "ambience/game_ready/ambience_02_tree_leaves_loop.ogg",
+    "seconds": 24,
+    "channels": 2,
+    "sampleRate": 44100,
+    "peak": 0.3270721137523651,
+    "ok": true
+  },
+  {
+    "file": "ambience/game_ready/ambience_03_water_loop.ogg",
+    "seconds": 24,
+    "channels": 2,
+    "sampleRate": 44100,
+    "peak": 0.3127986490726471,
+    "ok": true
+  }
+]

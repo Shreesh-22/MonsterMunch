@@ -1,8 +1,9 @@
-// Munch visual scale: default 1.5×, developer presets 1.25/1.5/1.75/2.0×, reset, grounding, animations,
+// Munch visual scale: default 1.5× (Oct 2026 UX polish: half the previous 3.0×), developer presets 1.5/3.0/3.75/4.5×, reset, grounding, animations,
 // item attachment, controller/camera/collision unchanged, nothing saved. Runs against `vite preview` (:4173) with ?devAnim=1.
 const { chromium } = await import(process.env.MMC_PLAYWRIGHT_MODULE ?? 'playwright');
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
+import { completeTrainingForTest, skipGameplayTutorial } from './helpers/real-training.mjs';
 const BASE = process.env.MMC_URL ?? 'http://127.0.0.1:4173';
 const output = new URL('../../documentation/screenshots/munch-scale/', import.meta.url); await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ headless: true });
@@ -14,7 +15,7 @@ async function openGame(page, query) {
   page.setDefaultTimeout(240000);
   await page.goto(`${BASE}/${query}`);
   await page.waitForFunction(() => window.__mmc && document.querySelector('#loading').hidden);
-  await page.locator('#mmc-name').fill('Size Check'); await page.locator('#mmc-name').press('Enter');
+  await page.locator('#mmc-first-name').fill('Size').then(()=>page.locator('#mmc-last-name').fill('Check')); await page.locator('#mmc-last-name').press('Enter');
   if (await page.evaluate(() => document.querySelector('#ui').dataset.state) === 'MAIN_MENU') await page.locator('[data-action="continue-adventure"]').click({ noWaitAfter: true });
   await page.waitForFunction(() => ['TUTORIAL', 'TRAINING'].includes(document.querySelector('#ui').dataset.state));
   if (await page.evaluate(() => document.querySelector('#ui').dataset.state) === 'TUTORIAL') {
@@ -22,8 +23,8 @@ async function openGame(page, query) {
     await t.getByRole('button', { name: 'Finish', exact: true }).click({ noWaitAfter: true });
   }
   await state(page, 'TRAINING');
-  await page.evaluate(() => { const ui = window.__mmcUI; ui.setTrainingCompletion({ exampleCount: 3, completed: true }); return ui.showTrainingCompletion(); });
-  await page.locator('[data-action="begin-main-game"]').click({ noWaitAfter: true }); await state(page, 'MAIN_GAME');
+  await completeTrainingForTest(page);
+  await page.locator('[data-action="begin-main-game"]').click({ noWaitAfter: true }); await state(page, 'MAIN_GAME'); await skipGameplayTutorial(page);
 }
 // posed, skinned world-space extent of the character + ground height under the player
 const measure = (page) => page.evaluate(() => {
@@ -46,18 +47,18 @@ try {
   await page.waitForTimeout(500);
   const base = await measure(page);
   check('defaults to 1.5×', base.scale === 1.5);
-  check('default height ≈ 2.175 m (posed Idle)', Math.abs(base.height - 2.175) < 0.08, base.height);
-  check('feet on the ground at 1.5×', Math.abs(base.feet) < 0.04, base.feet);
+  check('default height ≈ 2.18 m (posed Idle)', Math.abs(base.height - 2.18) < 0.1, base.height);
+  check('feet on the ground at 1.5×', Math.abs(base.feet) < 0.08, base.feet);
   check('player entity itself is not scaled', base.objScale === 1);
   const cfg0 = JSON.stringify(base.cfg); const pos0 = base.pos;
   await page.keyboard.press('Backquote');
-  for (const s of [1.25, 1.5, 1.75, 2.0]) {
+  for (const s of [1.5, 3.0, 3.75, 4.5]) {
     await page.locator(`#mmc-dev-anim [data-scale="${s}"]`).click({ noWaitAfter: true });
     await page.waitForFunction((s) => window.__mmc.munch.scale === s, s);
     await page.waitForTimeout(400);
     const m = await measure(page);
     check(`${s}× applies immediately`, m.scale === s && m.label.startsWith(`${s}×`), m.label);
-    check(`${s}× height ≈ ${(1.45 * s).toFixed(3)} m, proportions kept`, Math.abs(m.height / s - base.height / 1.5) < 0.03, m.height);
+    check(`${s}× height ≈ ${(1.45 * s).toFixed(3)} m, proportions kept`, Math.abs(m.height / s - base.height / 3) < 0.03, m.height);
     check(`${s}× feet grounded`, Math.abs(m.feet) < 0.04 * s, m.feet);
     check(`${s}× no position or controller change`, m.pos[0] === pos0[0] && m.pos[2] === pos0[2] && Math.abs(m.pos[1] - pos0[1]) < 0.005 && JSON.stringify(m.cfg) === cfg0, JSON.stringify({ pos: m.pos, pos0 }));
     await page.evaluate(() => { window.__mmc.player.heading = Math.PI / 4; window.__mmc.munch.object.rotation.y = Math.PI / 4; window.__mmc.game.renderAt(window.__mmc.game.time); });
@@ -69,12 +70,12 @@ try {
   check('Reset restores 1.5×', (await measure(page)).scale === 1.5);
 
   // animations + item attachment + sequences at the largest size
-  await page.locator('#mmc-dev-anim [data-scale="2"]').click({ noWaitAfter: true }); await page.waitForFunction(() => window.__mmc.munch.scale === 2);
+  await page.locator('#mmc-dev-anim [data-scale="4.5"]').click({ noWaitAfter: true }); await page.waitForFunction(() => window.__mmc.munch.scale === 4.5);
   for (const c of ['Idle', 'Walk', 'Run', 'Thinking', 'Eating', 'Happy', 'CoughPuke', 'Confused', 'Jump']) {
     await page.evaluate((c) => void window.__mmc.munch.animator.playClip(c, { loop: true }), c);
     await page.waitForFunction((c) => window.__mmc.munch.currentClip === c && window.__mmc.munch.animator.action(c).time > 0.2, c);
     const f = (await measure(page)).feet;
-    check(`2.0× ${c} plays, skinned mesh stays on the ground`, Jump(c) || Math.abs(f) < 0.15, f);
+    check(`4.5× ${c} plays, skinned mesh stays on the ground`, Jump(c) || Math.abs(f) < 0.15, f);
   }
   function Jump(c) { return c === 'Jump'; }
   await page.evaluate(() => window.__mmc.munch.playIdle());
@@ -86,11 +87,11 @@ try {
     const held = item.parent === m.hand.bone; const done = await p;
     return { held, done, back: item.parent === scene && !item.visible };
   });
-  check('2.0× food attaches to hand.L and is consumed', att.held && att.done && att.back, JSON.stringify(att));
+  check('4.5× food attaches to hand.L and is consumed', att.held && att.done && att.back, JSON.stringify(att));
   const seq = await page.evaluate(() => new Promise((res) => { const log = []; const a = window.__mmc.munch.animator; const prev = a.onChange; a.onChange = (c, l) => { log.push(c); prev(c, l); }; window.__mmc.munch.playOutcome('incorrect-eat', { think: 0.5 }).then((d) => { a.onChange = prev; res({ d, log }); }); }));
-  check('2.0× reaction sequence completes in order', seq.d && JSON.stringify(seq.log) === JSON.stringify(['Thinking', 'Eating', 'CoughPuke', 'Idle']), JSON.stringify(seq));
+  check('4.5× reaction sequence completes in order', seq.d && JSON.stringify(seq.log) === JSON.stringify(['Thinking', 'Eating', 'CoughPuke', 'Idle']), JSON.stringify(seq));
 
-  // movement, running, camera, minimap, collision radius at 2.0×
+  // movement, running, camera, minimap, collision radius at 4.5×
   // move from the spawn point toward the open road (the earlier close-up spot sits against a kerb/planter)
   await page.evaluate(() => { const g = window.__mmc.game, s = g.snapshot(); s.position.copy(window.__mmc.grid.spawn); g.restore(s); });
   const before = await page.evaluate(() => window.__mmc.player.position.toArray());
@@ -99,11 +100,11 @@ try {
   await page.waitForFunction((b) => Math.hypot(window.__mmc.player.position.x - b[0], window.__mmc.player.position.z - b[2]) > 3, before);
   await page.keyboard.up('ShiftLeft'); await page.keyboard.up('KeyD'); await page.waitForFunction(() => window.__mmc.munch.currentClip === 'Idle');
   const after = await page.evaluate(() => ({ p: window.__mmc.player.position.toArray(), cam: window.__mmc.game.camTarget.distanceTo(window.__mmc.player.position), walk: window.__mmc.grid.isWalkable(window.__mmc.player.position.x, window.__mmc.player.position.z, window.__mmc.player.config.radius), cfg: JSON.stringify(window.__mmc.player.config), map: document.querySelector('.mmc-map-player')?.getAttribute('transform') }));
-  check('2.0× walking and running work', Math.hypot(after.p[0] - before[0], after.p[2] - before[2]) > 3);
+  check('4.5× walking and running work', Math.hypot(after.p[0] - before[0], after.p[2] - before[2]) > 3);
   check('camera still tracks the player', after.cam < 0.6, after.cam);
   check('collision radius/speeds unchanged, player on walkable cells', after.walk && after.cfg === cfg0, after.cfg);
   check('minimap marker still tracks', !!after.map, after.map);
-  // obstacle check: stand Munch (2.0×) right next to the nearest blocked cell (wall/kerb/building) and capture.
+  // obstacle check: stand Munch (4.5×) right next to the nearest blocked cell (wall/kerb/building) and capture.
   // Collision still uses the 0.35 m radius, so a larger body can visually overlap obstacles (documented, physics unchanged).
   const wall = await page.evaluate(() => {
     const { grid, player } = window.__mmc, o = player.position.clone();

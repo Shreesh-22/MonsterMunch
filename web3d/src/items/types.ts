@@ -31,6 +31,9 @@ export type GroundTruthLabel = 'food' | 'not_food';
 
 /** One answered training item, stored exactly as presented and answered. */
 export interface TrainingResponse {
+  responseId?: string;
+  responseTimeBasis?: 'foreground-active' | 'legacy-wall';
+  featurePriorities?: Record<string, number>;
   itemId: ItemId;
   /** 0-based position in this session's training order. */
   order: number;
@@ -57,9 +60,10 @@ export interface TrainingRecord {
 export type EncounterState = 'spawning' | 'available' | 'noticed' | 'in-range' | 'interacting' | 'held' | 'consumed' | 'cleared';
 /** Persisted interaction action; historical manual decisions and new automatic decisions share these values. */
 export type InteractionOutcome = 'fed' | 'left' | 'cancelled';
-export type InteractionState = 'idle' | 'thinking' | 'predicting' | 'awaiting-choice' | 'eating' | 'leaving' | 'explaining';
+export type InteractionState = 'idle' | 'thinking' | 'predicting' | 'visualizing' | 'awaiting-choice' | 'eating' | 'leaving' | 'explaining';
 
 export interface EncounterLogEntry {
+  encounterId?: string;
   itemId: ItemId;
   slot: number;
   spawnedAt: string;
@@ -67,7 +71,20 @@ export interface EncounterLogEntry {
   interactedAt?: string;
   outcome?: InteractionOutcome;
   resolvedAt?: string;
+  /** Randomised placement (local save only; see documentation/NAVIGATION_SPAWNING.md). World x, y, z in metres. */
+  position?: [number, number, number];
+  spawnIndex?: number;
+  layoutSeed?: string;
+  relaxLevel?: number;
+  /** Walking distances at spawn time (m): from Munch, and to the nearest other active item (null = none). */
+  pathFromPlayer?: number;
+  separation?: number | null;
+  /** Munch's x, z when the spot was chosen (needed to reconstruct the choice). */
+  playerAt?: [number, number];
 }
+
+/** Per-session randomised layout state: a random seed fixed when the main game first starts. */
+export interface SpawnLayout { seed: string; nextIndex: number; createdAt: string }
 
 export interface ItemSessionData {
   sessionId: string;
@@ -75,6 +92,36 @@ export interface ItemSessionData {
   encounters: EncounterLogEntry[];
   knn?: import('./KNN').ModelSnapshot;
   predictions?: import('./PredictionResults').PredictionRecord[];
+  finalAccuracy?: number;
+  gameplayCompletedAt?: string;
+  spawnLayout?: SpawnLayout;
+  /** Thinking-bubble speed chosen by the student for this session. */
+  knnMode?: 'learning' | 'fast';
+  /** Two-minute active-play challenge for the current round. */
+  challenge?: ChallengeState;
+  /** Current round (0 = first challenge). Play Again archives the round and starts the next one. */
+  round?: number;
+  /** The post-training gameplay tutorial has been finished or skipped (shown once per session). */
+  tutorial?: { endedAt: string; how: 'completed' | 'skipped' | 'unavailable' };
+  /** Earlier rounds of this session, kept intact for research (never shown on the leaderboard twice). */
+  pastRounds?: ArchivedRound[];
+}
+
+/** Active-play timer state. Only time with normal control of Munch counts; saved so a reload never resets it. */
+export interface ChallengeState {
+  version: 1;
+  limitSeconds: number;
+  activeSeconds: number;
+  startedAt: string;
+  endedAt?: string;
+  endReason?: 'time' | 'all-items';
+}
+export interface ArchivedRound {
+  round: number;
+  encounters: EncounterLogEntry[];
+  predictions: import('./PredictionResults').PredictionRecord[];
+  spawnLayout?: SpawnLayout;
+  challenge?: ChallengeState;
   finalAccuracy?: number;
   gameplayCompletedAt?: string;
 }

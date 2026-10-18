@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
+import { completeTrainingForTest, skipGameplayTutorial } from './helpers/real-training.mjs';
 const {chromium}=await import(process.env.MMC_PLAYWRIGHT_MODULE??'playwright');
 const output=new URL('../../documentation/screenshots/floating-navigation/',import.meta.url);
 await mkdir(output,{recursive:true});
@@ -11,10 +12,11 @@ try{
  await page.goto(process.env.MMC_TEST_URL??'http://127.0.0.1:4173');
  await page.waitForFunction(()=>window.__mmc&&document.querySelector('#loading').hidden);
  await page.evaluate(()=>window.__mmc.game.renderAt(2));
- await page.locator('#mmc-name').fill('Floating Touch Explorer');await page.locator('#mmc-name').press('Enter');
+ await page.locator('#mmc-first-name').fill('Floating').then(()=>page.locator('#mmc-last-name').fill('Touch Explorer'));await page.locator('#mmc-last-name').press('Enter');
  for(let i=0;i<4;i++)await page.locator('[data-screen="TUTORIAL"] [data-action="next"]').click();
- await page.evaluate(async()=>{window.__mmcUI.setTrainingCompletion({completed:true,exampleCount:3});await window.__mmcUI.showTrainingCompletion();});
+ await completeTrainingForTest(page);
  await page.locator('[data-action="begin-main-game"]').click();
+ await page.waitForFunction(()=>document.querySelector('#ui').dataset.state==='MAIN_GAME'); await skipGameplayTutorial(page);
  const snapshot=()=>page.evaluate(()=>({player:window.__mmc.player.position.toArray(),camera:window.__mmc.game.camera.position.toArray(),session:localStorage.getItem('mmc.sessions.v1')}));
  const before=await snapshot();
  await page.locator('.mmc-minimap__badge').tap();

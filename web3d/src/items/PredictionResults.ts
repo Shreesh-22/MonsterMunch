@@ -2,6 +2,7 @@ import type { GroundTruthLabel, StudentLabel } from './types';
 import type { KNNPrediction } from './KNN';
 export type AnimationOutcome = 'correct-eat' | 'incorrect-eat' | 'correct-reject' | 'incorrect-reject';
 export interface PredictionRecord extends KNNPrediction {
+  encounterId?: string;
   features: import('./types').ItemFeatures; numeric: Record<string, number>; groundTruthLabel: GroundTruthLabel;
   correct: boolean; animationOutcome: AnimationOutcome; animationCompleted: boolean; trainedItem: boolean; recordedAt: string;
 }

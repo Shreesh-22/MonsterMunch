@@ -27,31 +27,36 @@ export function createTemplates(root: HTMLElement): Record<string, HTMLElement> 
   const play=menu.querySelector<HTMLButtonElement>('[data-action="play"]')!;
   play.removeAttribute('data-action');play.type='submit';play.id='mmc-play';
   const form=document.createElement('form');form.id='mmc-session';form.noValidate=true;
-  form.innerHTML='<label class="mmc-field">Student Name<input id="mmc-name" autocomplete="off" maxlength="32" placeholder="Enter your name..." required aria-describedby="mmc-validation mmc-local-note"></label><p id="mmc-validation" class="mmc-body" role="status" aria-live="polite"></p>';
+  form.innerHTML='<div class="mmc-name-row" id="mmc-name-fields"><label class="mmc-field">First Name<input id="mmc-first-name" name="given-name" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="30" placeholder="First name" required aria-describedby="mmc-validation mmc-local-note"></label><label class="mmc-field">Last Name<input id="mmc-last-name" name="family-name" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="30" placeholder="Last name" required aria-describedby="mmc-validation mmc-local-note"></label></div><p id="mmc-validation" class="mmc-body" role="status" aria-live="polite"></p>';
   play.before(form);form.append(play);
   form.insertAdjacentHTML('beforeend',`<div id="mmc-resume" hidden><p class="mmc-menu-welcome mmc-body" id="mmc-resume-message" role="status"></p><div id="mmc-continue-wrap"><button type="button" class="mmc-btn mmc-btn--primary mmc-btn--lg mmc-btn--block" data-action="continue-adventure"><i data-mmc-icon="play"></i><span>Continue Adventure</span></button></div><button type="button" class="mmc-btn mmc-btn--secondary mmc-btn--lg mmc-btn--block" data-action="new-adventure"><span aria-hidden="true">＋</span><span>New Adventure</span></button></div>`);
-  menu.querySelector('.mmc-menu')!.insertAdjacentHTML('beforeend','<p id="mmc-local-note" class="mmc-body mmc-muted mmc-local-note">Use a nickname. Your adventure is saved on this browser.</p>');
+  menu.querySelector('.mmc-menu')!.insertAdjacentHTML('beforeend','<p id="mmc-local-note" class="mmc-body mmc-muted mmc-local-note">Enter your first and last name. Your adventure is saved on this browser only.</p>');
   menu.querySelectorAll('.mmc-btn').forEach(button=>button.classList.add('mmc-btn--lg'));
   mount('MAIN_MENU',menu);
-  mount('LEADERBOARD',panel('Leaderboard',`<p class="mmc-body mmc-muted">Coming Soon — rankings will appear when the real leaderboard is connected.</p>${button('Back','back-menu')}`));
+  mount('LEADERBOARD',panel('This Device’s Leaderboard',`<p class="mmc-body mmc-muted">Results from this device only. Players appear under a fun nickname, never their real name.</p><div class="mmc-lb-host"></div>${button('Back','back-menu')}`));
   const tutorial = component('tutorial/tutorial-card');
   tutorial.removeAttribute('data-mmc');
   tutorial.querySelector('.mmc-icon-btn--close')!.remove();
-  const texts = ['Use WASD or the arrow keys to explore this local city preview. Hold Shift to run.','You will teach Munch to tell food from things we cannot eat. Some objects only look like food — look closely!','Munch learns from the examples you label as Food or Non-Food. Training examples help it notice patterns.','In the city, Munch will use your labels and the three nearest examples to decide about new items. Finish this tutorial to enter the Training Lab.'];
+  // Four short steps, each with a visual demonstration (TutorialAnimation fills .mmc-tutorial__media per step)
+  const titles = ['Explore the City','Find Items','Teach Munch','Watch Munch Decide'];
+  const texts = ['Move Munch with W A S D or the arrow keys. Hold Shift to run.','Follow the glowing arrows to an item. Press Space when you’re close.','Look at the clues, then choose Food or Not Food. Some things only look like food!','Munch compares a new item with the 3 closest examples you taught. They vote, and Munch decides! Finish to enter the Training Lab.'];
   tutorial.querySelectorAll('[data-tutorial-pane] p').forEach((p,i)=>p.textContent=texts[i]);
-  tutorial.querySelector('.mmc-tutorial__media')!.innerHTML = '<div class="mmc-portrait mmc-portrait--lg" aria-label="Character portrait placeholder"><span class="mmc-portrait__label">Character portrait</span></div>';
+  tutorial.querySelectorAll('[data-tutorial-pane] h3').forEach((h,i)=>h.textContent=titles[i]);
+  tutorial.querySelectorAll('.mmc-step').forEach((s,i)=>{ const n=s.querySelector('.mmc-step__num'); s.replaceChildren(...(n?[n]:[]), titles[i]); });
+  tutorial.querySelector('.mmc-tutorial__media')!.replaceChildren();
   mount('TUTORIAL',tutorial);
   mount('PAUSED',component('pause-menu/pause-menu'),true);
   const settings = component('settings/settings-panel'); settings.removeAttribute('data-static');
-  for (const key of ['music','textSpeed']) {
+  for (const key of ['textSpeed']) {
     const control=settings.querySelector<HTMLElement>(`[data-setting="${key}"]`)!;
     if (control instanceof HTMLInputElement) control.disabled=true; else control.querySelectorAll('button').forEach(b=>b.disabled=true);
-    const hint=document.createElement('span'); hint.className='mmc-setting__hint'; hint.textContent=key==='music'?'Unavailable — no music system exists yet.':'Unavailable — dialogue currently displays complete text.'; control.closest('.mmc-setting')!.append(hint);
+    const hint=document.createElement('span'); hint.className='mmc-setting__hint'; hint.textContent='Unavailable — dialogue currently displays complete text.'; control.closest('.mmc-setting')!.append(hint);
   }
+  settings.querySelector('#sp-pane-audio')!.insertAdjacentHTML('beforeend', `<div class="mmc-setting mmc-setting--stack"><div><span class="mmc-setting__label">Ambience</span><span class="mmc-setting__hint">Wind, nearby water and leaves.</span></div><div class="mmc-slider"><input class="mmc-range" type="range" min="0" max="100" step="5" value="20" data-setting="ambience" aria-label="Ambience volume"><output class="mmc-slider__value">20%</output></div></div>`);
   settings.querySelector('[data-setting="reduceMotion"]')!.closest('.mmc-setting')!.querySelector('.mmc-setting__hint')!.textContent='Reduces interface animations. City effects remain unchanged.';
   settings.querySelector('#sp-pane-gameplay')!.insertAdjacentHTML('beforeend', `<div class="mmc-setting mmc-setting--stack"><span class="mmc-setting__label">Minimap Size</span><span class="mmc-setting__hint">Change the map's display size. Nearby map coverage stays the same.</span><div class="mmc-seg" data-setting="minimapSize" role="radiogroup" aria-label="Minimap Size">${['small','default','large'].map(size=>`<button type="button" class="mmc-seg__opt" role="radio" data-value="${size}" aria-checked="${size==='default'}">${size[0].toUpperCase()+size.slice(1)}</button>`).join('')}</div></div>`);
   settings.querySelector('[data-setting="hints"]')!.closest('.mmc-setting')!.querySelector('.mmc-setting__hint')!.textContent='Show preview controls and gameplay hints.';
-  settings.querySelector('#sp-pane-controls .mmc-keylist')!.innerHTML = [['Move','W A S D / Arrow keys'],['Run','Shift'],['Zoom in / out','Q / E'],['City map','M'],['Inspect nearby item','Space'],['Label training item: Food / Not Food','1 / 2'],['Next encounter','Space'],['Day / night','N'],['Collision debug','G'],['Pause / back','Escape']].map(([label,keys])=>`<div class="mmc-keylist__row"><span class="mmc-setting__label">${label}</span><span class="mmc-keylist__keys"><kbd class="mmc-kbd">${keys}</kbd></span></div>`).join('');
+  settings.querySelector('#sp-pane-controls .mmc-keylist')!.innerHTML = [['Move','W A S D / Arrow keys'],['Run','Shift'],['Zoom in / out','Q / E'],['City map','M'],['Inspect nearby item','Space'],['Label training item: Food / Not Food','1 / 2'],['Next item','Space'],['Replay Munch’s thinking','R'],['Day / night','N'],['Collision debug','G'],['Pause / back','Escape']].map(([label,keys])=>`<div class="mmc-keylist__row"><span class="mmc-setting__label">${label}</span><span class="mmc-keylist__keys"><kbd class="mmc-kbd">${keys}</kbd></span></div>`).join('');
   settings.querySelector('.mmc-settings__actions')!.insertAdjacentHTML('afterbegin',button('Cancel','close'));
   mount('SETTINGS',settings,true);
   const training = panel('Training Lab', '<p class="mmc-body mmc-muted mmc-training-intro">Teach Munch! Look at each item, read its clues, then choose Food or Not Food. Munch learns from your choices.</p>');
@@ -71,16 +76,16 @@ export function createTemplates(root: HTMLElement): Record<string, HTMLElement> 
   training.insertAdjacentHTML('beforeend',button('Settings','settings')+button('Main Menu','back-menu')); mount('TRAINING',training);
   const complete=component('training/training-complete'); complete.querySelector('.mmc-stars')?.remove(); complete.querySelector('p')!.textContent='No training completion data yet.'; complete.querySelector('button')!.disabled=true; complete.querySelector('button')!.setAttribute('data-action','begin-main-game'); mount('TRAINING_COMPLETE',complete);
   const results=component('results/results-card'); results.querySelector('.mmc-achievement')?.remove(); results.querySelector('.mmc-progress')?.remove(); results.querySelector('.mmc-inventory')?.remove(); results.querySelector('.mmc-celebrate__text')!.textContent='No results yet'; results.querySelector('.mmc-celebrate__text')!.setAttribute('data-text','No results yet'); results.querySelector<HTMLElement>('.mmc-stars')!.hidden=true; results.querySelector<HTMLElement>('.mmc-ring')!.hidden=true; results.querySelectorAll('.mmc-tally__num').forEach(el=>el.textContent='—');
-  results.querySelector('.mmc-results__actions')!.innerHTML=button('Main Menu','back-menu'); results.insertAdjacentHTML('beforeend','<p class="mmc-body mmc-muted">Results will appear when real gameplay supplies them.</p>'); mount('RESULTS',results);
+  results.querySelector('.mmc-results__actions')!.innerHTML=button('Play Again','play-again')+button('Main Menu','back-menu'); results.insertAdjacentHTML('beforeend','<p class="mmc-body mmc-muted">Results will appear when real gameplay supplies them.</p>'); mount('RESULTS',results);
   mount('ASSESSMENT',panel('Assessment · Coming Soon',`<p class="mmc-body mmc-muted">Educational assessment content will be added in a later milestone.</p>${button('Main Menu','back-menu')}`));
   mount('STUDENT_DASHBOARD',panel('Student Dashboard · Coming Soon',`<p class="mmc-body mmc-muted">Student progress is not connected yet. No account or student records are created in this preview.</p>${button('Main Menu','back-menu')}`));
   const dialogue=component('dialogue/dialogue-box'); dialogue.querySelector('.mmc-dialogue__choices')?.remove(); dialogue.querySelector('button')!.setAttribute('data-action','dialogue-continue'); mount('DIALOGUE',dialogue,true);
   const hud=document.createElement('div'); hud.className='mmc-hud'; hud.hidden=true; hud.dataset.screen='HUD';
   hud.innerHTML='<div class="mmc-hud__tl"></div><div class="mmc-hud__tr"></div><div class="mmc-hud__bl"></div><div class="mmc-hud__br"></div>';
   const objective=component('gameplay-hud/objective-card'); objective.querySelector('.mmc-chip')?.remove(); objective.querySelector('.mmc-objective__title')!.textContent='Explore the city'; objective.querySelector('.mmc-objective__text')!.textContent='Teach Munch, then discover how your examples guide its decisions.'; hud.querySelector('.mmc-hud__tl')!.append(objective);
-  hud.querySelector('.mmc-hud__tr')!.innerHTML='<span id="mmc-timer" class="mmc-chip mmc-chip--timer" hidden></span><span id="mmc-score" class="mmc-chip mmc-chip--score" hidden></span>';
-  const actions=component('gameplay-hud/hud-actions'); actions.style.gap='10px'; actions.querySelectorAll('.mmc-keyhint').forEach(el=>el.remove()); actions.querySelectorAll('button').forEach((el,i)=>el.dataset.action=['how-to-play','pause','settings'][i]); hud.querySelector('.mmc-hud__tr')!.append(actions);
-  hud.querySelector('.mmc-hud__bl')!.innerHTML='<span class="mmc-keyhint">WASD / Arrows · Shift run · Space inspect item · Q/E zoom · M map · N day/night</span>';
+  // timer, score, tally and Help/Pause/Settings now come from the Warm Arcade GameHUD (src/ui/ArcadeScreens.ts)
+  // Help / Pause / Settings: the Warm Arcade GameHUD controls (bottom-right) replace the old top-right hud-actions.
+  // the bottom key help is the interactive KeyboardGuide (src/ui/KeyboardGuide.ts), mounted by Application
   // Main-game item encounter prompt (driven by src/items/ItemEncounterSystem.ts through Application.setEncounterPrompt).
   hud.insertAdjacentHTML('beforeend','<div class="mmc-encounter" hidden role="group" aria-label="Nearby item"><div class="mmc-encounter__name"></div><div class="mmc-encounter__text" aria-live="polite"></div><div class="mmc-encounter__actions"></div></div>');
    root.append(hud); layers.HUD=hud;

@@ -1,0 +1,665 @@
+{
+ "items": [
+  {
+   "id": "apple",
+   "ok": true,
+   "rootName": [
+    "apple"
+   ],
+   "meshes": 4,
+   "materials": 4,
+   "triangles": 3488,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.092,
+    0.1122,
+    0.0918
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "banana",
+   "ok": true,
+   "rootName": [
+    "banana"
+   ],
+   "meshes": 3,
+   "materials": 3,
+   "triangles": 922,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.159,
+    0.0383,
+    0.0814
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "cheeseburger",
+   "ok": true,
+   "rootName": [
+    "cheeseburger"
+   ],
+   "meshes": 7,
+   "materials": 7,
+   "triangles": 3486,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.1403,
+    0.093,
+    0.1403
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "pepperoni_pizza",
+   "ok": true,
+   "rootName": [
+    "pepperoni_pizza"
+   ],
+   "meshes": 6,
+   "materials": 5,
+   "triangles": 3488,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.1555,
+    0.0202,
+    0.1013
+   ],
+   "minY": 0,
+   "centerX": 0.0001,
+   "centerZ": 0
+  },
+  {
+   "id": "chocolate_chip_cookie",
+   "ok": true,
+   "rootName": [
+    "chocolate_chip_cookie"
+   ],
+   "meshes": 3,
+   "materials": 3,
+   "triangles": 918,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.0838,
+    0.0181,
+    0.0822
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "vanilla_ice_cream",
+   "ok": true,
+   "rootName": [
+    "vanilla_ice_cream"
+   ],
+   "meshes": 3,
+   "materials": 3,
+   "triangles": 3490,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.0837,
+    0.1049,
+    0.0779
+   ],
+   "minY": 0,
+   "centerX": 0.0001,
+   "centerZ": 0
+  },
+  {
+   "id": "strawberry_cupcake",
+   "ok": true,
+   "rootName": [
+    "strawberry_cupcake"
+   ],
+   "meshes": 9,
+   "materials": 9,
+   "triangles": 3488,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.0769,
+    0.0961,
+    0.0736
+   ],
+   "minY": 0,
+   "centerX": 0.0001,
+   "centerZ": 0
+  },
+  {
+   "id": "chocolate_bar",
+   "ok": true,
+   "rootName": [
+    "chocolate_bar"
+   ],
+   "meshes": 4,
+   "materials": 3,
+   "triangles": 1838,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.1138,
+    0.0228,
+    0.0575
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "potato",
+   "ok": true,
+   "rootName": [
+    "potato"
+   ],
+   "meshes": 2,
+   "materials": 2,
+   "triangles": 1842,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.1036,
+    0.0552,
+    0.0699
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "coconut",
+   "ok": true,
+   "rootName": [
+    "coconut"
+   ],
+   "meshes": 6,
+   "materials": 3,
+   "triangles": 3488,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.1739,
+    0.0778,
+    0.1044
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0.0001
+  },
+  {
+   "id": "carrot",
+   "ok": true,
+   "rootName": [
+    "carrot"
+   ],
+   "meshes": 3,
+   "materials": 3,
+   "triangles": 3490,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.2346,
+    0.065,
+    0.0906
+   ],
+   "minY": 0.0001,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "blue_cheese",
+   "ok": true,
+   "rootName": [
+    "blue_cheese"
+   ],
+   "meshes": 3,
+   "materials": 3,
+   "triangles": 1842,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.0901,
+    0.0459,
+    0.0646
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "edible_mushroom",
+   "ok": true,
+   "rootName": [
+    "edible_mushroom"
+   ],
+   "meshes": 3,
+   "materials": 3,
+   "triangles": 1840,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.0653,
+    0.0574,
+    0.0654
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "strawberry",
+   "ok": true,
+   "rootName": [
+    "strawberry"
+   ],
+   "meshes": 3,
+   "materials": 3,
+   "triangles": 1838,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.0461,
+    0.0472,
+    0.0527
+   ],
+   "minY": 0.0001,
+   "centerX": -0.0001,
+   "centerZ": 0
+  },
+  {
+   "id": "lemon",
+   "ok": true,
+   "rootName": [
+    "lemon"
+   ],
+   "meshes": 4,
+   "materials": 4,
+   "triangles": 3492,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.1163,
+    0.0572,
+    0.0583
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "watermelon_slice",
+   "ok": true,
+   "rootName": [
+    "watermelon_slice"
+   ],
+   "meshes": 4,
+   "materials": 4,
+   "triangles": 3490,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.1197,
+    0.0277,
+    0.1196
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "wrapped_candy",
+   "ok": true,
+   "rootName": [
+    "wrapped_candy"
+   ],
+   "meshes": 5,
+   "materials": 3,
+   "triangles": 3488,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.0867,
+    0.0397,
+    0.0414
+   ],
+   "minY": 0.0007,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "butter",
+   "ok": true,
+   "rootName": [
+    "butter"
+   ],
+   "meshes": 4,
+   "materials": 3,
+   "triangles": 916,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.1406,
+    0.0326,
+    0.05
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "gray_rock",
+   "ok": true,
+   "rootName": [
+    "gray_rock"
+   ],
+   "meshes": 3,
+   "materials": 3,
+   "triangles": 920,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.0923,
+    0.05,
+    0.0668
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "pencil",
+   "ok": true,
+   "rootName": [
+    "pencil"
+   ],
+   "meshes": 5,
+   "materials": 5,
+   "triangles": 918,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.1545,
+    0.0095,
+    0.0912
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "kitchen_sponge",
+   "ok": true,
+   "rootName": [
+    "kitchen_sponge"
+   ],
+   "meshes": 2,
+   "materials": 2,
+   "triangles": 920,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.0921,
+    0.03,
+    0.0621
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "teddy_bear",
+   "ok": true,
+   "rootName": [
+    "teddy_bear"
+   ],
+   "meshes": 18,
+   "materials": 4,
+   "triangles": 3480,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.0705,
+    0.1154,
+    0.0659
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": -0.0001
+  },
+  {
+   "id": "plastic_apple",
+   "ok": true,
+   "rootName": [
+    "plastic_apple"
+   ],
+   "meshes": 4,
+   "materials": 4,
+   "triangles": 3488,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.0914,
+    0.1096,
+    0.0915
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "toy_cheeseburger",
+   "ok": true,
+   "rootName": [
+    "toy_cheeseburger"
+   ],
+   "meshes": 8,
+   "materials": 7,
+   "triangles": 3482,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.1403,
+    0.0884,
+    0.1403
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "vanilla_ice_cream_candle",
+   "ok": true,
+   "rootName": [
+    "vanilla_ice_cream_candle"
+   ],
+   "meshes": 5,
+   "materials": 5,
+   "triangles": 3492,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.0823,
+    0.1141,
+    0.0766
+   ],
+   "minY": 0,
+   "centerX": 0.0001,
+   "centerZ": 0
+  },
+  {
+   "id": "cookies_cream_candle",
+   "ok": true,
+   "rootName": [
+    "cookies_cream_candle"
+   ],
+   "meshes": 10,
+   "materials": 9,
+   "triangles": 3830,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.0788,
+    0.0806,
+    0.0788
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "chocolate_soap",
+   "ok": true,
+   "rootName": [
+    "chocolate_soap"
+   ],
+   "meshes": 3,
+   "materials": 1,
+   "triangles": 918,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.1071,
+    0.0114,
+    0.0511
+   ],
+   "minY": 0.0001,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "cupcake_bath_bomb",
+   "ok": true,
+   "rootName": [
+    "cupcake_bath_bomb"
+   ],
+   "meshes": 4,
+   "materials": 4,
+   "triangles": 3490,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.0668,
+    0.0748,
+    0.0681
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "strawberry_slime",
+   "ok": true,
+   "rootName": [
+    "strawberry_slime"
+   ],
+   "meshes": 4,
+   "materials": 3,
+   "triangles": 3488,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.11,
+    0.0468,
+    0.064
+   ],
+   "minY": 0,
+   "centerX": -0.0001,
+   "centerZ": 0.0001
+  },
+  {
+   "id": "watermelon_sponge",
+   "ok": true,
+   "rootName": [
+    "watermelon_sponge"
+   ],
+   "meshes": 6,
+   "materials": 4,
+   "triangles": 3488,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.1198,
+    0.0306,
+    0.1197
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "candy_eraser",
+   "ok": true,
+   "rootName": [
+    "candy_eraser"
+   ],
+   "meshes": 4,
+   "materials": 3,
+   "triangles": 3488,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.0859,
+    0.0289,
+    0.0322
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "lemon_soap",
+   "ok": true,
+   "rootName": [
+    "lemon_soap"
+   ],
+   "meshes": 4,
+   "materials": 4,
+   "triangles": 3488,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.1082,
+    0.0614,
+    0.0633
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  },
+  {
+   "id": "butter_candle",
+   "ok": true,
+   "rootName": [
+    "butter_candle"
+   ],
+   "meshes": 7,
+   "materials": 5,
+   "triangles": 918,
+   "animations": 0,
+   "cameras": 0,
+   "size": [
+    0.1406,
+    0.044,
+    0.05
+   ],
+   "minY": 0,
+   "centerX": 0,
+   "centerZ": 0
+  }
+ ],
+ "consoleErrors": []
+}
