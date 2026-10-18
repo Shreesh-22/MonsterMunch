@@ -6,6 +6,7 @@ import { validateSubmission, type LeaderboardSubmission } from './rules.ts';
 export interface SubmitRow { entry_id: string; rank: number | string; duplicate: boolean }
 export interface HandlerDeps {
   configured?:boolean;
+  pseudonymsOnly?:boolean;
   /** Calls public.mmc_leaderboard_submit with the service role (server side only). Parameterised RPC, no SQL text. */
   submit(args: { p_display_name: string; p_score: number; p_correct: number; p_wrong: number; p_items: number; p_duration: number; p_submission_key_hash: string; p_client_hash: string }): Promise<{ data: SubmitRow[] | SubmitRow | null; error: { code?: string; message?: string } | null }>;
   /** Server-only secret used to HMAC the caller's IP for rate limiting (raw IPs are never stored). */
@@ -57,6 +58,7 @@ export function createHandler(deps: HandlerDeps): (req: Request) => Promise<Resp
     const v = validateSubmission(body);
     if (!v.ok) { deps.log?.('rejected', { reason: v.error }); return json(422, { error: 'invalid', reason: v.error }, origin); }
     const s: LeaderboardSubmission = v.value;
+    if(deps.pseudonymsOnly&&!/^Player [A-P]{6} [A-P]\.$/.test(s.displayName))return json(422,{error:'invalid',reason:'display_name'},origin);
     let keyHash:string,clientHash:string;
     try{[keyHash,clientHash]=await Promise.all([sha256Hex(`mmc-leaderboard:${s.submissionKey}`),hmacHex(deps.rateLimitSalt,clientIp(req))]);}catch{return json(503,{error:'unavailable'},origin);}
     let res;

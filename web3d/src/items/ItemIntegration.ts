@@ -13,7 +13,6 @@ import { GameplayTutorial } from './GameplayTutorial';
 import { scoreFromPredictions, formatClock } from './Challenge';
 import { LocalLeaderboard, entryIdFor } from './Leaderboard';
 import { GlobalLeaderboard } from '../leaderboard/GlobalLeaderboard';
-import { publicDisplayName } from '../leaderboard/rules';
 import type { GlobalBoardView } from '../ui/contracts';
 
 /**
@@ -29,7 +28,7 @@ export class ItemIntegration {
   challenge: ChallengeController | null = null;
   tutorial: GameplayTutorial | null = null;
   readonly leaderboard = new LocalLeaderboard();
-  /** Cross-device leaderboard (separate from research; uploads only "First L." and the round's score). */
+  /** Cross-device leaderboard (separate from research; uploads a generated per-round pseudonym and the score). */
   readonly global = new GlobalLeaderboard();
   private game: Game | null = null;
   private encounterSession: string | null = null;
@@ -112,7 +111,7 @@ export class ItemIntegration {
   private renderResults(sessionId:string) {
     const {data,r,sc,ch,reason,round}=this.resultsFor(sessionId);
     // a finished challenge is added to this device's leaderboard exactly once (keyed by session + round)
-    // this device's board shows the name the player entered (local only; the global board keeps its own "First L." rule)
+    // this device's board shows the name the player entered (local only; the global board uses generated pseudonyms)
     const me=this.ui.session?.id===sessionId?this.ui.session:null;const localName=me?`${me.firstName??''} ${me.lastName??''}`:null;
     if(data.gameplayCompletedAt)this.leaderboard.submit(sessionId,round,{score:sc.score,correct:sc.correct,completed:sc.completed,finishedAt:data.gameplayCompletedAt},localName);
     // ...and queued once for the global leaderboard (idempotent per round; uploaded in the background, retried later if offline)
@@ -138,9 +137,9 @@ export class ItemIntegration {
   }
   /** What the student sees about the global board and their own upload; queued results are never shown as global rows. */
   private globalView(localId:string|undefined,status:GlobalBoardView['status'],rows:GlobalBoardView['rows']):GlobalBoardView{
-    const rec=localId?this.global.record(localId):undefined;const s=this.ui.session;
+    const rec=localId?this.global.record(localId):undefined;
     const mine:GlobalBoardView['mine']=rec?{state:rec.state,score:rec.payload.score,displayName:rec.payload.displayName}
-      :localId&&this.global.enabled?{state:publicDisplayName(s?.firstName,s?.lastName)?'rejected':'no-name',score:this.leaderboard.view(localId).rows.find(r=>r.you)?.score??0}:undefined;
+      :localId&&this.global.enabled?{state:'rejected',score:this.leaderboard.view(localId).rows.find(r=>r.you)?.score??0}:undefined;
     return {status,rows,mine};
   }
   private globalRefresh=0;

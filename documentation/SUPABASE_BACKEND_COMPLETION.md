@@ -1,5 +1,43 @@
 # Supabase backend completion — local preparation, 2026-10-17
 
+## Production integration — 2026-10-18
+
+This section supersedes the earlier local-only deployment status below. Project identity was freshly verified as `rkuwptrqfxgatnhyrnih`, ACTIVE_HEALTHY, US East 1, PostgreSQL 17.11. MCP OAuth still fails; the authenticated CLI credential was used securely with the official Management API. MCP configuration remains read-only. No participant records were retrieved.
+
+Hosted inventory: the original 11 `mmc_research` tables and `mmc_identity.session_identity` remain; 35 original research/identity policies are unchanged. Added `mmc_leaderboard.entries`, `mmc_leaderboard.rate_events`, and operational `mmc_ingestion.capability_budgets`. All 15 tables have enabled and forced RLS; browser roles have no direct table grants. The four RPCs are `mmc_leaderboard_top`, `mmc_leaderboard_submit`, `mmc_research_deliver`, and `mmc_research_budget`. Only the bounded ranking RPC is public. Delivery is owned by the restricted NOLOGIN/NOBYPASSRLS ingestion role, with session-scoped RLS and no identity access. The shared budget permits at most 12 attempts per short-lived capability. There are 45 indexes total.
+
+Original research migrations were not replayed or renamed. Official migration application recorded these mappings:
+
+| Local migration suffix | Hosted version |
+|---|---|
+| research_foundation (original) | 20261016025536 |
+| research_access_design (original) | 20261016025537 |
+| global_leaderboard | 20261018223103 |
+| research_delivery_receipts | 20261018223104 |
+| global_leaderboard_hardening | 20261018223106 |
+| leaderboard_three_minute_rounds | 20261018223108 |
+| research_ingestion_rpc | 20261018223156 |
+| research_rpc_permissions | 20261018223806 |
+
+Do not blindly run `supabase db push`: local historical filenames differ from hosted versions. The initial ingestion migration attempt rolled back on restricted-role ownership transfer. Its corrected transaction temporarily self-grants SET permission and removes that grant afterward; the original postgres membership remains ADMIN=true, INHERIT=false, SET=false. Hosted verification caught Supabase default function grants surviving ownership transfer; the follow-up permission migration revokes them while acting as the restricted owner. Fresh catalog and public HTTP checks confirm private delivery is denied.
+
+Both `mmc-leaderboard-submit` and `mmc-research-ingest` were deployed. The research import map is supplied explicitly (`--import-map supabase/functions/deno.json`). JWT gateway verification is off because the research handler verifies its own HMAC-signed capability: audience, approval ID, session, scope, expiry (maximum 15 minutes), and explicit collection approval. Capability signing is server/research-authority-only; there is no public capability issuer. SQL RPCs are server-only. Secrets are never bundled in the browser.
+
+The leaderboard client now generates random per-round pseudonyms independent of student names or research session IDs, including conversion of older pending named submissions before transmission. Actual 180-second durations are retained; both rule copies and the additive database constraint accept 1–180 seconds. Existing scores and local leaderboard behavior are preserved.
+
+The existing Vercel project has production-only `VITE_GLOBAL_LEADERBOARD`, `VITE_SUPABASE_URL`, and `VITE_SUPABASE_PUBLISHABLE_KEY` configured for the verified project. Server-only origin/salt settings are configured in Supabase. No privileged credential was added to frontend variables.
+
+**Research collection remains disabled by the user's explicit choice.** `MMC_RESEARCH_COLLECTION_ENABLED=false`; no approval ID or signing key has been provisioned, no gameplay upload hook is attached, and the default outbox transport remains disabled. A separately constructed authorized transport exists, rejects identity uploads, uses bounded requests, and relies on durable outbox receipt validation. The backend accepts only finalized schema-v1 identity-excluded bundles; local recorder/CSV/JSON behavior is preserved. No student data was uploaded and no synthetic production score was created.
+
+Before any research activation: document the specific fields, consent/assent, US East hosting approval, access and retention/deletion plan; establish the trusted capability issuing/delivery workflow; account explicitly for replay/round snapshot boundaries before attaching any upload hook; then verify it in isolated staging. Anonymous play and existing local sessions require no accounts. Identity ingestion remains intentionally unsupported.
+
+Hosted smoke checks: public ranking RPC HTTP 200 (empty board), private research RPC denied, research Edge handler HTTP 503 `collection_disabled`. Supabase security advisor reports two expected WARNs for public SECURITY DEFINER ranking reads and one INFO for the deny-all operational budget table. There are no other advisor findings at verification time. Public ranking exposes only rank/pseudonym/score/correct/items/is-you fields; table and research reads remain inaccessible.
+
+Validation: TypeScript + Vite build; focused leaderboard/research/database/export/capability tests; Deno check of both Edge entrypoints; one isolated two-browser test covering an actual 180-second submission through the real handler/database, second-profile ranking read, duplicate prevention, pseudonyms, offline queue and local fallback. No unrelated browser suites were run. Production deployment outcome is recorded in the task's final report.
+
+---
+
+
 The backend is substantially implemented and locally tested. **Hosted deployment and research activation are not complete or authorized by this task.** Research ingestion remains hard-disabled, the game has no research upload hook, and no hosted database/Edge Function/resource was modified. No student records were read or uploaded.
 
 See [audit](SUPABASE_BACKEND_AUDIT.md) and [deployment checklist](SUPABASE_DEPLOYMENT_CHECKLIST.md).

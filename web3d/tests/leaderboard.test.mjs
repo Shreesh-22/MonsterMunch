@@ -33,9 +33,10 @@ test('public name is first name + last initial only; full last names never appea
 
 test('submission validation: scoring rule, counts, duration, plausibility, no extra fields', () => {
   assert.ok(C.validateSubmission(good()).ok);
+  assert.ok(C.validateSubmission(good({ durationSeconds: 180 })).ok);
   const bad = { score: 999, correct: 2, items: 9, wrong: -1, durationSeconds: 0, submissionKey: 'short', displayName: 'Maya Lopez' };
   for (const [k, v] of Object.entries(bad)) assert.ok(!C.validateSubmission(good({ [k]: v })).ok, k);
-  assert.ok(!C.validateSubmission(good({ durationSeconds: 126 })).ok);
+  assert.ok(!C.validateSubmission(good({ durationSeconds: 181 })).ok);
   assert.ok(!C.validateSubmission(good({ correct: 20, wrong: 0, items: 20, score: 2000, durationSeconds: 20 })).ok, 'implausibly fast');
   assert.ok(C.validateSubmission(good({ correct: 20, wrong: 0, items: 20, score: 2000, durationSeconds: 80 })).ok);
   assert.ok(!C.validateSubmission({ ...good(), sessionId: 'x' }).ok, 'research ids are not accepted');
@@ -62,9 +63,13 @@ test('offline queue: one entry per round, same key on every retry, never lost, n
   };
   const g = new C.GlobalLeaderboard(cfg, s, fetchImpl, () => t);
   const r = { score: 250, correct: 3, wrong: 1, items: 4, durationSeconds: 80 };
+  const longRound=g.enqueue('long#0','Maya','Lopez',{...r,durationSeconds:180});
+  assert.equal(longRound.payload.durationSeconds,180);
+  assert.equal(g.enqueue('invalid-duration#0','Maya','Lopez',{...r,durationSeconds:181}),null);
+  s.m.clear();
   const a = g.enqueue('sess#0', 'Maya', 'Lopez', r); const again = g.enqueue('sess#0', 'Maya', 'Lopez', r);
   assert.equal(a.submissionKey, again.submissionKey); assert.equal(g.pending.length, 1);
-  assert.equal(a.payload.displayName, 'Maya L.'); assert.ok(!JSON.stringify(a).includes('Lopez'), 'full last name never stored in the queue');
+  assert.match(a.payload.displayName, /^Player [A-P]{6} [A-P]\.$/); assert.ok(!JSON.stringify(a).includes('Lopez'), 'full last name never stored in the queue');
   await g.flush(); assert.equal(g.record('sess#0').state, 'pending'); assert.equal(g.record('sess#0').reason, 'offline');
   await g.flush(); assert.equal(sent.length, 1, 'back-off: no immediate re-send');
   t += 20_000; mode = 'busy'; await g.flush(); assert.equal(g.record('sess#0').state, 'pending'); assert.equal(sent.length, 2);
@@ -76,7 +81,7 @@ test('offline queue: one entry per round, same key on every retry, never lost, n
   mode = 'invalid'; g.enqueue('sess#1', 'Maya', 'Lopez', r); await g.flush(true); await g.flush(true);
   assert.equal(g.record('sess#1').state, 'rejected'); assert.equal(sent.length, 4);
   // no name → not queued; impossible result → not queued
-  assert.equal(g.enqueue('sess#2', undefined, undefined, r), null);
+  assert.ok(g.enqueue('sess#2', undefined, undefined, r));
   assert.equal(g.enqueue('sess#3', 'Maya', 'Lopez', { ...r, score: 9999 }), null);
   // a fresh client on the same device sees the same queue (survives reloads)
   assert.equal(new C.GlobalLeaderboard(cfg, s, fetchImpl, () => t).record('sess#0').state, 'submitted');
@@ -228,4 +233,18 @@ test('ranking is deterministic and matches the game: score, then correct, then i
     assert.equal((await db.query('select count(*)::int n from public.mmc_leaderboard_top(1000)')).rows[0].n, 17 > 50 ? 50 : 17, 'limit is clamped to 50');
     assert.equal((await db.query('select count(*)::int n from public.mmc_leaderboard_top(-5)')).rows[0].n, 1);
   } finally { await db.close(); }
+});
+
+test('Old named pending results are converted to generated pseudonyms before transmission',async()=>{
+ const s=storage();s.setItem(C.GLOBAL_QUEUE_KEY,JSON.stringify([{localEntryId:'old#0',submissionKey:good().submissionKey,payload:good(),state:'pending',attempts:0,createdAt:new Date().toISOString()}]));let sent;
+ const g=new C.GlobalLeaderboard(cfg,s,async(_url,init)=>{sent=JSON.parse(init.body);return new Response(JSON.stringify({entryId:'e1',rank:1}),{status:201});});
+ await g.flush(true);assert.match(sent.displayName,/^Player [A-P]{6} [A-P]\.$/);assert.ok(!JSON.stringify(sent).includes('Maya'));assert.equal(g.record('old#0').payload.displayName,sent.displayName);
+});
+
+
+test('Production handler rejects identifying display names and accepts generated pseudonyms',async()=>{
+ let writes=0;const handler=H.createHandler({pseudonymsOnly:true,configured:true,allowedOrigins:['https://game.example'],rateLimitSalt:'isolated-salt-'.repeat(4),submit:async()=>{writes++;return {data:[{entry_id:'e1',rank:1,duplicate:false}],error:null};}});
+ const req=b=>new Request('https://local.example',{method:'POST',headers:{origin:'https://game.example','content-type':'application/json'},body:JSON.stringify(b)});
+ assert.equal((await handler(req(good()))).status,422);assert.equal(writes,0);
+ assert.equal((await handler(req(good({displayName:C.generatedDisplayName(good().submissionKey),durationSeconds:180})))).status,201);assert.equal(writes,1);
 });

@@ -19,6 +19,7 @@ const admin=adminClient();
 
 Deno.serve(createHandler({
   configured:!!admin,
+  pseudonymsOnly:true,
   submit: async (args) => {
     if(!admin)return {data:null,error:{code:'not_configured'}};
     const { data, error } = await admin.rpc('mmc_leaderboard_submit', args);

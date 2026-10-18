@@ -1,15 +1,15 @@
-import { publicDisplayName, isValidDisplayName, validateSubmission, type LeaderboardSubmission } from './rules';
+import { isValidDisplayName, validateSubmission, type LeaderboardSubmission } from './rules';
 
 /**
  * Global (cross-device) leaderboard client.
  *
- * - Reads: public RPC `mmc_leaderboard_top` (rank, "First L." name, score, correct, items only).
+ * - Reads: public RPC `mmc_leaderboard_top` (rank, generated pseudonym, score, correct, items only).
  * - Writes: the `mmc-leaderboard-submit` Edge Function, which validates and stores the result server-side.
  *   The browser only ever holds the PUBLIC publishable key; it cannot write to the table itself.
  * - Offline-first: every finished round is queued on this device with a random submission key and retried
  *   later with the SAME key, so a result is never lost and never counted twice. Queued results are shown as
  *   "not uploaded yet", never as global entries.
- * - Privacy: only "First L." leaves the device; the full name, research session id and research data never do.
+ * - Privacy: only a generated per-round pseudonym leaves the device; the full name, research session id and research data never do.
  *   Nothing here touches research collection (which stays disabled).
  */
 export interface GlobalConfig { url: string; key: string; enabled: boolean }
@@ -60,13 +60,12 @@ export class GlobalLeaderboard {
   record(localEntryId: string): QueuedResult | undefined { return this.read().find((r) => r.localEntryId === localEntryId); }
   get pending(): QueuedResult[] { return this.read().filter((r) => r.state === 'pending'); }
 
-  /** Queue a finished round once (idempotent per local entry). Returns null if it cannot be published
-   *  (no name collected, or it fails the shared rules — e.g. an impossible result from a damaged save). */
-  enqueue(localEntryId: string, firstName: string | undefined, lastName: string | undefined, r: RoundResult): QueuedResult | null {
+  /** Queue a finished round once; reject malformed results without changing the local leaderboard. */
+  enqueue(localEntryId: string, _firstName: string | undefined, _lastName: string | undefined, r: RoundResult): QueuedResult | null {
     const q = this.read(); const existing = q.find((x) => x.localEntryId === localEntryId); if (existing) return existing;
-    const displayName = publicDisplayName(firstName, lastName); if (!displayName) return null;
     const submissionKey = randomKey();
-    const v = validateSubmission({ displayName, score: r.score, correct: r.correct, wrong: r.wrong, items: r.items, durationSeconds: Math.max(1, Math.min(125, Math.round(r.durationSeconds))), submissionKey });
+    const displayName = generatedDisplayName(submissionKey);
+    const v = validateSubmission({ displayName, score: r.score, correct: r.correct, wrong: r.wrong, items: r.items, durationSeconds: Math.round(r.durationSeconds), submissionKey });
     if (!v.ok) return null;
     const rec: QueuedResult = { localEntryId, submissionKey, payload: v.value, state: 'pending', attempts: 0, createdAt: new Date(this.now()).toISOString() };
     q.push(rec); return this.write(q)?rec:null;
@@ -96,7 +95,10 @@ export class GlobalLeaderboard {
   private async send(rec: QueuedResult): Promise<void> {
     this.update(rec.localEntryId, { attempts: rec.attempts + 1, lastTriedAt: this.now() });
     try {
-      const res = await this.request(`${this.config.url}/functions/v1/mmc-leaderboard-submit`, rec.payload);
+      // Replace names in any older pending queue before sending. No identity leaves this device.
+      const payload = { ...rec.payload, displayName: generatedDisplayName(rec.submissionKey) };
+      this.update(rec.localEntryId, { payload });
+      const res = await this.request(`${this.config.url}/functions/v1/mmc-leaderboard-submit`, payload);
       if (res.status === 200 || res.status === 201) {
         const body = await res.json() as { entryId?: string; rank?: number };
         if (typeof body.entryId==='string'&&body.entryId.length>0&&typeof body.rank==='number'&&Number.isSafeInteger(body.rank)&&body.rank>0) this.update(rec.localEntryId, { state: 'submitted', entryId: body.entryId, rank: body.rank, reason: undefined });
@@ -131,4 +133,10 @@ export class GlobalLeaderboard {
 
 function randomKey(): string {
   try { return crypto.randomUUID(); } catch { return Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join(''); }
+}
+
+/** Random per-round public pseudonym; independent of names and research/session IDs. */
+export function generatedDisplayName(key: string): string {
+  const letters = [...key.replace(/-/g, '').slice(0, 7)].map(c => String.fromCharCode(65 + (parseInt(c, 16) || 0))).join('').padEnd(7, 'A');
+  return `Player ${letters.slice(0, 6)} ${letters[6]}.`;
 }

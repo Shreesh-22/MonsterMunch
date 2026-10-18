@@ -18,11 +18,12 @@ export async function startLocalSupabase({ port = 54400, key = 'sb_publishable_L
   const db = new PGlite();
   await db.exec(`CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE ROLE service_role NOLOGIN BYPASSRLS;
     ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON FUNCTIONS TO anon, authenticated, service_role; GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;`);
-  for (const f of ['202610150001_research_foundation.sql', '202610150002_research_access_design.sql', '202610180001_global_leaderboard.sql','202610180002_research_delivery_receipts.sql','202610180003_global_leaderboard_hardening.sql']) await db.exec(await readFile(join(ROOT, 'supabase/migrations', f), 'utf8'));
+  for (const f of ['202610150001_research_foundation.sql', '202610150002_research_access_design.sql', '202610180001_global_leaderboard.sql','202610180002_research_delivery_receipts.sql','202610180003_global_leaderboard_hardening.sql','202610180004_leaderboard_three_minute_rounds.sql']) await db.exec(await readFile(join(ROOT, 'supabase/migrations', f), 'utf8'));
   let lock = Promise.resolve();
   const asRole = (role, fn) => { const run = lock.then(async () => { await db.exec(`SET ROLE ${role}`); try { return await fn(); } finally { await db.exec('RESET ROLE'); } }); lock = run.catch(() => {}); return run; };
   const state = { offline: false, requests: [] };
   const handler = createHandler({
+    pseudonymsOnly:true,
     submit: (a) => asRole('service_role', async () => {
       try { const r = await db.query('select * from public.mmc_leaderboard_submit($1,$2,$3,$4,$5,$6,$7,$8)', [a.p_display_name, a.p_score, a.p_correct, a.p_wrong, a.p_items, a.p_duration, a.p_submission_key_hash, a.p_client_hash]); return { data: r.rows, error: null }; }
       catch (e) { return { data: null, error: { code: e.code, message: e.message } }; }
