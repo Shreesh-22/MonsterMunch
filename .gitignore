@@ -28,3 +28,6 @@ supabase/.branches/
 /characters/items/renders/_raw/
 /characters/items/_to_delete/
 /characters/items/renders/_wip*.png
+
+# Blender backup files
+*.blend1
