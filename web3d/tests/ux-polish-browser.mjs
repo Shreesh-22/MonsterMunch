@@ -113,27 +113,27 @@ try {
   for (let k = 0; k < 10 && (await tut()).step !== 'ready'; k++) { await step(0.2); await page.waitForTimeout(80); }
   for (const [v, w, h] of VIEWPORTS) { await page.setViewportSize({ width: w, height: h }); await settle(); const x = await tut(); check(`YOU'RE READY! @${v}: "Press Space to start!", one compact card, clear of minimap/HUD/explanation/prompt`, x.n === 1 && x.step === 'ready' && x.sub === 'Press Space to start!' && x.left && !x.overlaps.length, JSON.stringify(x)); await page.screenshot({ path: new URL(`tutorial-ready-${v}.png`, OUT).pathname }); }
   await page.setViewportSize({ width: 1440, height: 900 });
-  check('practice still saved nothing (no encounter, no prediction) and the 80-second clock has not started', await page.evaluate(() => { const d = window.__mmcItems.store.get(window.__mmcUI.session.id); return d.encounters.length === 0 && !(d.predictions ?? []).length && window.__mmcItems.challenge.clock.remaining === 80; }));
+  check('practice still saved nothing (no encounter, no prediction) and the 3-minute clock has not started', await page.evaluate(() => { const d = window.__mmcItems.store.get(window.__mmcUI.session.id); return d.encounters.length === 0 && !(d.predictions ?? []).length && window.__mmcItems.challenge.clock.remaining === 180; }));
   await page.keyboard.press('Space'); await step(0.5);
   for (let k = 0; k < 30 && (await page.evaluate(() => window.__mmcItems.encounters.activeInstances)) < 4; k++) await step(0.3);
 
   // ============================================================ 8. timer: 80 s, Fast Mode, runs while Munch thinks
   const h0 = await page.evaluate(() => ({ text: document.querySelector('#mmc-timer .mm-pill__value')?.textContent ?? document.querySelector('#mmc-timer').textContent, left: window.__mmcItems.challenge.clock.remaining, limit: window.__mmcItems.challenge.clock.limit, mode: window.__mmcItems.encounters.knnMode }));
-  check('challenge clock is 80 s (1:20) and starts right after the tutorial; Fast Mode is the challenge default', h0.limit === 80 && h0.left <= 80 && h0.left > 76 && /1:[12]\d/.test(h0.text) && h0.mode === 'fast', JSON.stringify(h0));
+  check('challenge clock is 180 s (3:00) and starts right after the tutorial; Fast Mode is the challenge default', h0.limit === 180 && h0.left <= 180 && h0.left > 176 && /(3:00|2:5\d)/.test(h0.text) && h0.mode === 'fast', JSON.stringify(h0));
   await goTo(await nearestItem()); await page.keyboard.press('Space'); await step(0.2);
   for (let k = 0; k < 30 && (await ist()) !== 'visualizing'; k++) await step(0.1);
   const before = await page.evaluate(() => window.__mmcItems.challenge.clock.remaining);
   // title cards: record what is on screen while the real decision plays
   const seen = []; let titleMax = 0, cur = null, curT = 0;
-  for (let k = 0; k < 160 && (await ist()) === 'visualizing'; k++) {
-    const s = await page.evaluate(() => { const b = window.__mmcItems.encounters.thoughtBubble; return b ? { t: b.titleCard, mode: b.currentMode, stage: b.currentStage, word: document.querySelector('.mmc-kb__title:not([hidden]) .mmc-kb__title-word')?.textContent ?? null, sub: document.querySelector('.mmc-kb__title:not([hidden]) .mmc-kb__title-sub')?.textContent ?? null } : null; });
+  for (let k = 0; k < 900 && (await ist()) === 'visualizing'; k++) {
+    const s = await page.evaluate(() => { const b = window.__mmcItems.encounters.thoughtBubble, tt = document.querySelector('.kbt-title:not([hidden])'); return b ? { t: tt?.dataset.pos === 'center' || tt?.dataset.pos === undefined ? (tt?.dataset.stage ?? null) : (tt ? 'header:' + tt.dataset.stage : null), stage: b.currentStage, tut: b.isTutorial, word: tt?.querySelector('.kbt-title__word')?.textContent ?? null, sub: tt?.querySelector('.kbt-title__line')?.textContent ?? null } : null; });
     if (s?.t && s.t !== cur) { seen.push(s); cur = s.t; curT = 0; } else if (s?.t) { curT += 1 / 30; titleMax = Math.max(titleMax, curT); } else cur = null;
     if (k === 20) await shot('thinking-title-1440x900');
     await page.evaluate(() => { const g = window.__mmc.game; g.step(g.time + 1 / 30, 1 / 30, false); });
   }
   const during = await page.evaluate(() => window.__mmcItems.challenge.clock.remaining);
-  check('KNN: a big title card opens each of the 5 stages in order, with the brief\'s words', seen.map((s) => s.t).join() === 'observe,remember,compare,vote,decide' && seen.map((s) => s.word).join() === 'LOOK,REMEMBER,COMPARE,VOTE,DECIDE' && seen[3].sub === 'The three examples vote!', JSON.stringify(seen));
-  check('KNN: each title card stays up ≤ 1.2 s (Fast Mode 0.7 s, phase 2) and the challenge bubble runs in Fast Mode', titleMax <= 0.75 && seen.every((s) => s.mode === 'fast'), String(titleMax));
+  check('KNN: every game decision opens each of the 5 stages with the same animated title card as the tutorial', seen.filter((s) => !String(s.t).startsWith('header:')).map((s) => s.t).join() === 'observe,remember,compare,vote,decide' && seen.filter((s) => !String(s.t).startsWith('header:')).map((s) => s.word).join() === 'LOOK,REMEMBER,COMPARE,VOTE,DECIDE' && seen.every((s) => s.tut), JSON.stringify(seen));
+  check('KNN: tutorial title timing reused unchanged (centred title ≈1.7 s before it rises)', titleMax > 1.4 && titleMax < 2.4, String(titleMax));
   check('timer keeps running while Munch thinks (real elapsed time)', before - during > 3, JSON.stringify({ before, during }));
   for (let k = 0; k < 160 && (await ist()) !== 'explaining'; k++) await step(0.1);
 

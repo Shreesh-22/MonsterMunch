@@ -67,7 +67,7 @@ export class ArcadeScreens {
     this.complete.root.querySelector('.mm-complete')!.append(retry);
 
     // ---- Gameplay HUD (minimap stays top-left; score/tally top-right, timer top-centre, controls bottom-right)
-    this.hud = new GameHUD({ timeRemainingMs: 80_000, totalTimeMs: 80_000, score: 0, correct: 0, wrong: 0, minimapCorner: 'top-left',
+    this.hud = new GameHUD({ timeRemainingMs: 180_000, totalTimeMs: 180_000, score: 0, correct: 0, wrong: 0, minimapCorner: 'top-left',
       onHelp: () => host.action('how-to-play'), onPause: () => host.action('pause'), onResume: () => host.action('resume'), onSettings: () => host.action('settings') });
     this.hud.mount(layers.HUD); this.hud.root.hidden = true;
     this.hud.root.querySelector('.mm-timer')!.id = 'mmc-timer';

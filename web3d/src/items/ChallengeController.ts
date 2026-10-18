@@ -13,7 +13,7 @@ export interface ChallengeUi {
 }
 
 /**
- * Runs the 80-second challenge for one round: one game updater (so it can never double-count), counting real
+ * Runs the 3-minute (180 s) challenge for one round: one game updater (so it can never double-count), counting real
  * elapsed play — including Munch's decisions — and stopping only for an explicit pause, a menu or a hidden tab.
  * If time runs out mid-decision, that decision finishes and is saved before the round ends; no new one can start. Score is always re-derived from the saved
  * predictions. Ends once — on time-out or when every item is done — through `onEnd`.
@@ -59,7 +59,7 @@ export class ChallengeController {
     if (typeof document !== 'undefined' && document.hidden) return 'hidden';
     if (!s.gameplayEnabled || !this.game.isGameplayEnabled) return 'paused';
     if (this.encounters.practiceActive) return 'tutorial';   // the challenge clock starts only after the tutorial
-    // Munch's decisions count as play: the displayed 1:20 is the real length of the round
+    // Munch's decisions count as play: the displayed 3:00 is the real length of the round
     return 'play';
   }
 

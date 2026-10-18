@@ -20,7 +20,7 @@ const MOVE_METRES = 1.5;
 const PRACTICE_LOAD_TIMEOUT_S = 12;
 
 /**
- * Interactive gameplay tutorial shown once, after the Training Lab and before the 80-second challenge.
+ * Interactive gameplay tutorial shown once, after the Training Lab and before the 3-minute challenge.
  * Every step advances from a REAL event: Munch actually moves, the student reaches the practice item by following
  * the cyan guide, presses Space, and watches the real KNN visualization of a real prediction.
  *

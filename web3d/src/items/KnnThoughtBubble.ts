@@ -330,7 +330,10 @@ export class KnnThoughtBubble {
     const t = TUTORIAL_TITLES[stage]; const tt = this.tTitle!;
     tt.dataset.stage = stage; tt.dataset.pos = 'center'; tt.hidden = true;
     tt.innerHTML = `<span class="kbt-title__icon">${arcadeIcon(t.icon)}</span><span class="kbt-title__step">STEP ${idx + 1}</span><span class="kbt-title__word">${t.word}</span><span class="kbt-title__line">${t.line}</span>`;
-    this.tBuild = buildStage(stage, this.catalog, this.item, this.prediction, this.tutorial!, { draw: (a, b, i) => this.tutorialLink(a, b, i) });
+    this.tBuild = buildStage(stage, this.catalog, this.item, this.prediction, this.tutorial!, { draw: (a, b, i) => this.tutorialLink(a, b, i),
+      // the same neighbour / vote sound events as the regular presentation (Codex audio system)
+      neighbor: (i) => emitAudio({ type: 'knn-neighbor', scope: this.soundScope, index: i, skipped: this.root.dataset.skipped === 'true' }),
+      vote: (i) => emitAudio({ type: 'knn-vote', scope: this.soundScope, index: i, skipped: this.root.dataset.skipped === 'true' }) });
     if (stage === 'vote') this.tVoteCounts = this.tBuild.counts ?? null;
     this.tRevealed = 0; this.setPhase('clear');
     if (this.reduceMotion() ) this.tutorialTick();

@@ -3,8 +3,8 @@ import type { ChallengeState } from './types';
 
 /** Points for Munch's decisions: his actual KNN prediction compared with the item's real (answer-key) label. */
 export const SCORE_RULES = { correct: 100, incorrect: -50 } as const;
-/** 1:20 of real elapsed play (Oct 2026 UX polish; was 120 s that paused while Munch was thinking). */
-export const CHALLENGE_SECONDS = 80;
+/** 3:00 of real elapsed play (Oct 2026: was 1:20). The clock keeps running while Munch thinks and during clue review. */
+export const CHALLENGE_SECONDS = 180;
 export const TIMER_WARNINGS = { soft: 30, urgent: 10 } as const;
 
 export interface ScoreSummary { score: number; correct: number; incorrect: number; completed: number }

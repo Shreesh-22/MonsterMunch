@@ -65,7 +65,7 @@ export interface StageBuild { nodes: HTMLElement[]; reveals: Reveal[]; /** Votes
 const show = (e: HTMLElement) => () => e.classList.add('is-in');
 
 /** Build one stage's DOM (all pieces hidden) and its reveal schedule. Nothing is invented. */
-export function buildStage(stage: TutorialStage, catalog: ItemCatalog, item: ItemRecord, p: KNNPrediction, data: TutorialData, linkHost: { draw(from: HTMLElement, to: HTMLElement, level: number): void }): StageBuild {
+export function buildStage(stage: TutorialStage, catalog: ItemCatalog, item: ItemRecord, p: KNNPrediction, data: TutorialData, linkHost: { draw(from: HTMLElement, to: HTMLElement, level: number): void; neighbor?(i: number): void; vote?(i: number): void }): StageBuild {
   const reveals: Reveal[] = []; const nodes: HTMLElement[] = [];
   if (stage === 'observe') {
     const head = el('div', 'kbt-look__item kbt-r'); head.append(thumb(catalog, item.id, 'lg'), el('span', 'kbt-look__name', item.displayName));
@@ -100,7 +100,7 @@ export function buildStage(stage: TutorialStage, catalog: ItemCatalog, item: Ite
       const tag = c.top[0] ? `Similar ${SIMILAR_WORD[c.top[0].group]}` : 'Closest overall';
       li.append(el('span', 'kbt-nb__rank', String(i + 1)), thumb(catalog, n.itemId, 'sm'), el('span', 'kbt-nb__name', rec?.displayName ?? n.itemId), chip(n.studentLabel), el('span', `kbt-nb__tag${c.top[0] ? '' : ' is-overall'}`, tag));
       row.append(li);
-      reveals.push({ at: 0.25 + 0.4 * i, run: () => { li.classList.add('is-in'); linkHost.draw(cur, li, i); } });
+      reveals.push({ at: 0.25 + 0.4 * i, run: () => { li.classList.add('is-in'); linkHost.draw(cur, li, i); linkHost.neighbor?.(i); } });
     });
     nodes.push(cur, row); reveals.unshift({ at: 0, run: show(cur) });
   } else if (stage === 'vote') {
@@ -116,7 +116,7 @@ export function buildStage(stage: TutorialStage, catalog: ItemCatalog, item: Ite
     nodes.push(row, ballot);
     reveals.push({ at: 0, run: () => { lis.forEach((l) => l.classList.add('is-in')); ballot.classList.add('is-in'); } });
     p.neighbors.forEach((n, i) => reveals.push({ at: 0.2 + 0.4 * i, run: () => {
-      lis.forEach((l) => l.classList.remove('is-voting')); lis[i].classList.add('is-voting', 'has-voted');
+      lis.forEach((l) => l.classList.remove('is-voting')); lis[i].classList.add('is-voting', 'has-voted'); linkHost.vote?.(i);
       counts[n.studentLabel]++; const t = n.studentLabel === 'food' ? tf : tn;
       t.querySelector('.kbt-tally__count')!.textContent = String(counts[n.studentLabel]); t.classList.remove('is-bump'); void t.offsetWidth; t.classList.add('is-bump');
     } }));

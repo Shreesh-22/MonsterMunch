@@ -105,9 +105,9 @@ export class ItemSessionStore {
   nextSpawnIndex(sessionId: string): number {
     let index = 0; this.update(sessionId, (s) => { if (!s.spawnLayout) throw new Error('No spawn layout.'); index = s.spawnLayout.nextIndex++; }); return index;
   }
-  /** The current round's challenge timer, created on first use (80 s of real play). A round saved with an older
+  /** The current round's challenge timer, created on first use (180 s of real play). A round saved with an older
    *  limit keeps it, so resuming never changes the rules mid-round. */
-  challenge(sessionId: string, limitSeconds = 80): import('./types').ChallengeState {
+  challenge(sessionId: string, limitSeconds = 180): import('./types').ChallengeState {
     const existing = this.get(sessionId).challenge; if (existing) return existing;
     return this.update(sessionId, (s) => { s.challenge ??= { version: 1, limitSeconds, activeSeconds: 0, startedAt: new Date().toISOString() }; }).challenge!;
   }
@@ -121,7 +121,7 @@ export class ItemSessionStore {
   /** End the challenge once; later calls keep the first reason and time. */
   endChallenge(sessionId: string, reason: 'time' | 'all-items', activeSeconds: number): import('./types').ChallengeState {
     const c = this.update(sessionId, (s) => {
-      const ch = s.challenge ?? (s.challenge = { version: 1, limitSeconds: 80, activeSeconds: 0, startedAt: new Date().toISOString() });
+      const ch = s.challenge ?? (s.challenge = { version: 1, limitSeconds: 180, activeSeconds: 0, startedAt: new Date().toISOString() });
       if (ch.endedAt) return;
       ch.activeSeconds = Math.min(ch.limitSeconds, Math.max(ch.activeSeconds, activeSeconds)); if (reason === 'time') ch.activeSeconds = ch.limitSeconds;
       ch.endedAt = new Date().toISOString(); ch.endReason = reason;

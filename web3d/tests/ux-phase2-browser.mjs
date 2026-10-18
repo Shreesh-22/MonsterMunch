@@ -45,7 +45,7 @@ async function timeBubble(shotAt) {
   // time the bubble had already played before we started sampling (always within the first stage)
   const pre = await page.evaluate(() => { const b = window.__mmcItems.encounters.thoughtBubble; return b ? { played: b.playedSeconds, stage: b.currentStage } : null; });
   if (pre && pre.stage in t) t[pre.stage] += pre.played;
-  for (; k < 600 && (await ist()) === 'visualizing'; k++) {
+  for (; k < 900 && (await ist()) === 'visualizing'; k++) {
     const s = await page.evaluate(() => { const b = window.__mmcItems.encounters.thoughtBubble; if (!b) return null; const w = document.querySelector('.mmc-kb__title:not([hidden])');
       return { stage: b.currentStage, title: b.titleCard, mode: b.currentMode, word: w?.querySelector('.mmc-kb__title-word')?.textContent ?? null, sub: w?.querySelector('.mmc-kb__title-sub')?.textContent ?? null,
         current: document.querySelector('.mmc-kb__stage.is-current')?.dataset.stage ?? null, currentScale: (() => { const c = document.querySelector('.mmc-kb__stage.is-current'); return c ? getComputedStyle(c).transform : null; })() }; });
@@ -110,7 +110,7 @@ try {
   C = await card();
   check("YOU'RE READY!: \"Press Space to start!\", 6 of 6 dots", C.step === 'ready' && C.title === "YOU'RE READY!" && C.sub === 'Press Space to start!' && C.on === 6, JSON.stringify(C));
   await atSizes('tutorial-ready', async (v) => { const x = await card(); check(`YOU'RE READY! @${v}: lower centre-left, clear of minimap/HUD/explanation/prompt/controls and Munch`, x.n === 1 && x.inView && placement(x, v) && !x.overlaps.length && x.munch === false, JSON.stringify(x)); });
-  check('tutorial still saved nothing and the 80-second clock has not started', await page.evaluate(() => { const d = window.__mmcItems.store.get(window.__mmcUI.session.id); return d.encounters.length === 0 && !(d.predictions ?? []).length && window.__mmcItems.challenge.clock.remaining === 80; }));
+  check('tutorial still saved nothing and the 3-minute clock has not started', await page.evaluate(() => { const d = window.__mmcItems.store.get(window.__mmcUI.session.id); return d.encounters.length === 0 && !(d.predictions ?? []).length && window.__mmcItems.challenge.clock.remaining === 180; }));
   await page.keyboard.press('Space'); await step(0.5);
   for (let k = 0; k < 30 && (await page.evaluate(() => window.__mmcItems.encounters.activeInstances)) < 4; k++) await step(0.3);
 
@@ -120,9 +120,8 @@ try {
   const before = await page.evaluate(() => window.__mmcItems.challenge.clock.remaining);
   const F = await timeBubble([12, 'knn-title-fast-1440x900.png']);
   const during = await page.evaluate(() => window.__mmcItems.challenge.clock.remaining);
-  check('challenge decision uses Fast Mode by default with all five stages', F.words.map((w) => w.t).join() === 'observe,remember,compare,vote,decide' && F.words.every((w) => w.mode === 'fast'), JSON.stringify(F.words));
-  check('Fast Mode ≈ 5 s total, still clearly shorter than Learning', Math.abs(F.total - 5) < 0.35 && L.total - F.total > 3, JSON.stringify(F.t));
-  check('the active stage chip is highlighted and enlarged (challenge bubble)', F.words.every((w) => w.current === w.t) && Object.keys(F.scales).length === 5 && Object.values(F.scales).every((x) => x >= 1.15), JSON.stringify(F.scales));
+  check('challenge decision plays all five stages with the tutorial title-card presentation', Object.values(F.t).every((x) => x > 0.5), JSON.stringify(F.t));
+  check('challenge decision reuses the tutorial presentation at its unchanged length (≈19.8 s)', Math.abs(F.total - 19.8) < 0.6, JSON.stringify(F.t));
   check('Fast Mode title cards are readable (≥ 0.6 s each, no flashing)', Object.values(F.titles).every((s) => s >= 0.6), JSON.stringify(F.titles));
   check('the 80-second timer keeps running during the decision', before - during > 4, JSON.stringify({ before, during }));
   for (let k = 0; k < 160 && (await ist()) !== 'explaining'; k++) await step(0.1);
@@ -177,7 +176,7 @@ try {
   // Space opens it, Space during the 3-second lock does nothing, then Space continues
   for (let k = 0; k < 20 && (await page.evaluate(() => window.__mmcItems.encounters.activeInstances)) < 1; k++) await step(0.3);
   await goTo(await nearestItem()); await page.keyboard.press('Space');
-  for (let k = 0; k < 200 && (await ist()) !== 'explaining'; k++) await step(0.1);
+  for (let k = 0; k < 320 && (await ist()) !== 'explaining'; k++) await step(0.1);
   await page.keyboard.press('Space'); await step(0.4); await page.keyboard.press('Space'); await step(0.3);
   check('phase 3: Space cannot skip the explanation (summary → clue review; Space during the lock does nothing)', (await ist()) === 'explaining' && await page.evaluate(() => document.querySelector('.mmc-knn-panel').dataset.view === 'clues'));
   await step(3); await page.keyboard.press('Space'); await step(0.3);

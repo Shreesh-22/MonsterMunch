@@ -36,7 +36,7 @@ try{
  check('resume retains the same gameplay loop',(await diag()).started.filter(x=>x==='music_01_main_gameplay_loop').length===musicStarts);
  await step(1);const index=await page.evaluate(()=>window.__mmcItems.encounters.slots.findIndex(s=>s.item));assert.ok(index>=0);
  await page.evaluate(i=>{const s=window.__mmcItems.encounters.slots[i],g=window.__mmc.grid,p=g.nearestWalkable(s.position.x+1.2,s.position.z,.35,6)??s.position;window.__mmc.player.position.set(p.x,g.heightAt(p.x,p.z),p.z);},index);await step(.25);await page.keyboard.press('Space');
- for(let elapsed=0;elapsed<18;elapsed+=.1){await step(.1);await page.waitForTimeout(35);if(await page.evaluate(()=>window.__mmcItems.encounters.interactionState==='explaining'))break;}
+ for(let elapsed=0;elapsed<32;elapsed+=.1){await step(.1);await page.waitForTimeout(35);if(await page.evaluate(()=>window.__mmcItems.encounters.interactionState==='explaining'))break;}
  check('real KNN prediction reaches explanation without audio driving gameplay',await page.evaluate(()=>window.__mmcItems.encounters.interactionState==='explaining'));
  const names=['knn_01_look','knn_02_remember','knn_03_compare','knn_04_vote','knn_05_decide'],played=(await diag()).started;
  check('each of the five real visual stages plays its matching cue exactly once',names.every(id=>played.filter(x=>x===id).length===1),names.map(id=>[id,played.filter(x=>x===id).length]));
@@ -45,7 +45,7 @@ try{
  await page.locator('.mmc-ps__next').click();await page.waitForTimeout(120);check('actual clue view opening plays clue reveal once',(await diag()).started.filter(x=>x==='knn_08_clue_reveal').length===1);
  await page.locator('.mmc-ps__cluesview button').first().click();
  await page.getByRole('button',{name:'Replay Munch’s thinking',exact:true}).click();
- for(let elapsed=0;elapsed<9;elapsed+=.1){await step(.1);await page.waitForTimeout(35);if(await page.evaluate(()=>!window.__mmcItems.encounters.interaction?.replaying))break;}
+ for(let elapsed=0;elapsed<32;elapsed+=.1){await step(.1);await page.waitForTimeout(35);if(await page.evaluate(()=>!window.__mmcItems.encounters.interaction?.replaying))break;}
  check('replay replays cues and never creates another prediction',await page.evaluate(n=>window.__mmcItems.store.get(window.__mmcUI.session.id).predictions.length===n,saved));
  const replayPlayed=(await diag()).started;
  check('replay uses a new cue scope',names.every(id=>replayPlayed.filter(x=>x===id).length===2));

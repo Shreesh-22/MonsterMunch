@@ -168,7 +168,7 @@ export class ItemIntegration {
       this.ui.onEncounterAction=id=>{if(id==='results')void this.finishGame(sessionId);};
     }finally{this.completing=false;}
   }
-  /** Play Again: archive the finished round, keep the trained model, start a fresh 80-second challenge. */
+  /** Play Again: archive the finished round, keep the trained model, start a fresh 3-minute challenge. */
   private async playAgain():Promise<void>{
     const session=this.ui.session;if(!session||this.ui.state.snapshot.screen!=='RESULTS')return;
     try{this.disposeRound();this.store.startNewRound(session.id);await this.ui.playAgain();}

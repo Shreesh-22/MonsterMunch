@@ -121,7 +121,7 @@ try {
   const vs = [...new Set(voteSeq)]; const vsum = vs.map((v) => v.split('-').map(Number).reduce((a, b) => a + b, 0));
   check('VOTE: counted one by one (0 → 1 → 2 → 3) to exactly the real votes', vsum.join() === '1,2,3' || vsum.join() === '0,1,2,3', JSON.stringify(vs));
   check('VOTE: final totals equal the KNN votes', vs.at(-1) === cmp.pred.v.join('-'), JSON.stringify([vs, cmp.pred.v]));
-  check('first tutorial explanation ≈ 16–20 s and it did not use challenge time', total >= 16 && total <= 20.5 && (await page.evaluate(() => window.__mmcItems.challenge.clock.remaining)) === clockAt && clockAt === 80, JSON.stringify({ total, clockAt }));
+  check('first tutorial explanation ≈ 16–20 s and it did not use challenge time', total >= 16 && total <= 20.5 && (await page.evaluate(() => window.__mmcItems.challenge.clock.remaining)) === clockAt && clockAt === 180, JSON.stringify({ total, clockAt }));
   check('during the KNN explanation only the "WATCH MUNCH THINK" card shows (never "YOU\'RE READY!")', [...cards].every((c) => c === 'think'), JSON.stringify([...cards]));
   check('during the decision the practice panel sits bottom-left with the card above it, nothing overlapping (1440×900)', layouts.every((l) => !l.over.length && l.inView && (!l.panel || (l.panel.practice && l.panel.l <= 20))), JSON.stringify(layouts.filter((l) => l.over.length || !l.inView)[0] ?? layouts[0]));
 
@@ -130,6 +130,10 @@ try {
   await step(0.6); await page.waitForTimeout(500);   // the tutorial shows the step's success state for 350 ms (real time) before the next card
   let E = await enc(); check('after the decision: the prediction summary (not the clues yet)', E.st === 'explaining' && E.view === 'decision', JSON.stringify(E));
   check('the summary\'s main button reads "See the clues" with a Space keycap', await page.evaluate(() => /^See the clues\s*Space$/.test(document.querySelector('.mmc-ps__next').textContent.trim())));
+  { const fits = []; for (const [w, h] of [[1440, 900], [1024, 768], [768, 1024], [390, 844]]) { await page.setViewportSize({ width: w, height: h }); await frames(4);
+      fits.push(await page.evaluate((w) => { const b = document.querySelector('.mmc-ps__next'), s = b.querySelector('span'), r = b.getBoundingClientRect(); return { w, ok: b.textContent.startsWith('See the clues') && b.scrollWidth <= b.clientWidth + 1 && s.getClientRects().length === 1 && r.right <= innerWidth && r.left >= 0 }; }, w)); }
+    await page.setViewportSize({ width: 1440, height: 900 }); await frames(4);
+    check('"See the clues" fits on one line without overflow at desktop, laptop, tablet and phone widths', fits.every((f) => f.ok), JSON.stringify(fits)); }
   check('tutorial card: "SEE THE CLUES" (not "YOU\'RE READY!")', (await card()).join() === 'clues', JSON.stringify(await card()));
   G = await guide(); check('Space reads SEE CLUES', G.label === 'See clues' && G.state === 'ready', JSON.stringify(G));
   await shot('prediction-summary-1440x900');
@@ -162,7 +166,7 @@ try {
   check('during the replay "YOU\'RE READY!" is hidden (only "WATCH MUNCH THINK")', [...replayCards].every((c) => c === 'think') && (await enc()).replay, JSON.stringify([...replayCards]));
   await page.keyboard.press('Space'); for (let k = 0; k < 60 && (await enc()).replay; k++) await step(0.2);
   check('after the replay: "YOU\'RE READY!" again', (await card()).join() === 'ready');
-  check('the practice saved nothing (no encounter, no prediction) and the clock never started', await page.evaluate(() => { const d = window.__mmcItems.store.get(window.__mmcUI.session.id); return d.encounters.length === 0 && !(d.predictions ?? []).length && window.__mmcItems.challenge.clock.remaining === 80; }));
+  check('the practice saved nothing (no encounter, no prediction) and the clock never started', await page.evaluate(() => { const d = window.__mmcItems.store.get(window.__mmcUI.session.id); return d.encounters.length === 0 && !(d.predictions ?? []).length && window.__mmcItems.challenge.clock.remaining === 180; }));
   await page.keyboard.press('Space'); await step(0.6);
   check('Start challenge ends the tutorial', await page.evaluate(() => !document.querySelector('.mmc-gameplay-tutorial')));
   for (let k = 0; k < 30 && (await page.evaluate(() => window.__mmcItems.encounters.activeInstances)) < 4; k++) await step(0.3);
@@ -171,8 +175,19 @@ try {
   await goTo(await nearestItem()); await page.keyboard.press('Space');
   for (let k = 0; k < 60 && (await ist()) !== 'visualizing'; k++) await frames(3);
   const fast = await page.evaluate(() => { const b = window.__mmcItems.encounters.thoughtBubble; return { tut: b.isTutorial, mode: b.currentMode, pane: !!document.querySelector('.kbt-pane') }; });
-  let played = 0; for (let k = 0; k < 400 && (await ist()) === 'visualizing'; k++) { played = await page.evaluate(() => window.__mmcItems.encounters.thoughtBubble?.playedSeconds ?? 0) || played; await frames(3); }
-  check('regular challenge decisions keep the fast presentation (Fast ≈ 5 s, no tutorial stages)', !fast.tut && !fast.pane && fast.mode === 'fast' && played < 6, JSON.stringify({ fast, played }));
+  // every game decision reuses the tutorial title-card presentation; re-renders (prompt refresh, resize) must not restart it
+  await page.evaluate(() => { window.__b0 = window.__mmcItems.encounters.thoughtBubble; window.__titles = []; });
+  let played = 0, sameBubble = true, monotonic = true, lastIdx = -1;
+  for (let k = 0; k < 900 && (await ist()) === 'visualizing'; k++) {
+    if (k === 20) await page.setViewportSize({ width: 1300, height: 820 });
+    if (k === 40) await page.setViewportSize({ width: 1280, height: 800 });
+    const s = await page.evaluate(() => { const e = window.__mmcItems.encounters, b = e.thoughtBubble; e.refreshPrompt?.(); const t = document.querySelector('.kbt-title'); const st = b?.currentStage; if (st && window.__titles.at(-1) !== st) window.__titles.push(st); return { same: !b || b === window.__b0, p: b?.playedSeconds ?? 0, idx: ['observe','remember','compare','vote','decide'].indexOf(st ?? '') }; });
+    sameBubble &&= s.same; if (s.idx >= 0) { monotonic &&= s.idx >= lastIdx; lastIdx = s.idx; } played = s.p || played; await frames(3);
+  }
+  const titles = await page.evaluate(() => window.__titles);
+  check('decision 1 (timed game): the same animated title-card presentation as the tutorial', fast.tut && fast.pane, JSON.stringify(fast));
+  check('animation timing unchanged: plays the full tutorial length (≈19.8 s)', played > 19 && played < 21, String(played));
+  check('no duplicate animation on rerender: one bubble, each title shown once, in order', sameBubble && monotonic && titles.filter((t) => t !== 'exit' && t !== 'done').join() === 'observe,remember,compare,vote,decide', JSON.stringify(titles));
   for (let k = 0; k < 160 && (await ist()) !== 'explaining'; k++) await step(0.1);
   const recBefore = await data(); const r1 = recBefore.predictions.at(-1); const snap = JSON.stringify(r1);
   const gen0 = (await research()).filter((t) => t === 'prediction_generated').length;
@@ -190,7 +205,7 @@ try {
   await page.locator('.mmc-ps__cv-back').click(); await frames(12);
   const sc0 = await page.evaluate(() => window.__mmcItems.challenge.score.score);
   await page.keyboard.press('KeyR'); await frames(3); check('R replays the saved decision', (await enc()).replay);
-  for (let k = 0; k < 80 && (await enc()).replay; k++) await step(0.2);
+  for (let k = 0; k < 140 && (await enc()).replay; k++) await step(0.2);
   check('replay + clue navigation: no new prediction, no duplicate research record, same score, unchanged saved values', JSON.stringify((await data()).predictions.at(-1)) === snap && (await data()).predictions.length === recBefore.predictions.length && (await research()).filter((t) => t === 'prediction_generated').length === gen0 && (await page.evaluate(() => window.__mmcItems.challenge.score.score)) === sc0);
   await page.keyboard.press('Space'); await frames(4);
   await page.keyboard.press('Space'); await frames(2);
@@ -201,7 +216,10 @@ try {
   // ============================================================ time runs out while reviewing the clues
   for (let k = 0; k < 20 && (await page.evaluate(() => window.__mmcItems.encounters.activeInstances)) < 1; k++) await step(0.3);
   await goTo(await nearestItem()); await page.keyboard.press('Space');
-  for (let k = 0; k < 200 && (await ist()) !== 'explaining'; k++) await step(0.1);
+  for (let k = 0; k < 60 && (await ist()) !== 'visualizing'; k++) await frames(3);
+  check('decision 2: a new decision plays the animated title card again', await page.evaluate(() => { const b = window.__mmcItems.encounters.thoughtBubble; return !!b && b !== window.__b0 && b.isTutorial && !!document.querySelector('.kbt-title'); }));
+  for (let k = 0; k < 320 && (await ist()) !== 'explaining'; k++) await step(0.1);
+  check('decision 2: explanation matches the saved KNN prediction for that object', await page.evaluate(() => { const e = window.__mmcItems.encounters, p = e.interaction?.prediction ?? e.interaction?.saved; const d = window.__mmcItems.store.get(window.__mmcUI.session.id).predictions.at(-1); return !!d && (!p || p.predictedLabel === undefined || p.predictedLabel === d.predictedLabel); }));
   const nPred = (await data()).predictions.length;
   await page.keyboard.press('Space'); await frames(2);
   await page.evaluate(() => { const c = window.__mmcItems.challenge.clock; c.active = c.limit - 0.4; }); await step(1.0);
