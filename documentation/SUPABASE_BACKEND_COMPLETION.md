@@ -1,5 +1,20 @@
 # Supabase backend completion — local preparation, 2026-10-17
 
+## Simplified student experience — 2026-10-19 (America/Chicago)
+
+Normal gameplay requires no researcher login or student account. Existing local-first recording, CSV export, durable retry queue, signed-capability ingestion, validation, rate limits and receipt-based duplicate prevention remain unchanged. No research upload is attempted without an eligible session capability. The approved classroom participation process is still missing: confirm the pre-game consent/assent content, eligibility evidence and trusted issuance mechanism with Professor Martin. A public checkbox alone must not mint authorization. Classroom collection remains blocked by the server's administrator-self-test-only enforcement. Names remain local, outside the identity-excluded research upload.
+
+The separate researcher page is replaced with optional own-test access at `https://monster-munch-six.vercel.app/?research-test=1`. The normal `/` game renders unchanged. `/research-access.html` forwards outstanding invitations to the same game origin, preserving the Auth fragment only until consumption; the callback removes it immediately. Existing invitation and callback allowlists are preserved. Only the designated verified administrator must sign in for this temporary self-test route. Students are not sent there. No dashboard or new backend/table was added. Eligible gameplay uploads automatically after enrollment; there is no authorization per event.
+
+Read-only hosted verification of the user's own authorized test found: 1 research session, 1 training plan, 10 training responses, 1 KNN model, 4 encounters and 54 activity events. The session reached MAIN_GAME with status incomplete; its eight committed synchronization receipts correspond to sync sequence 8. No predictions, neighbors, feedback, retraining or final results were present. This is partial live verification, not a completed-round claim. Its 14-minute capability is now expired; renew that test authorization to resume its queued records, or authorize a new test and start a new adventure. The agent did not generate production gameplay records.
+
+All 12 research/identity tables retain forced RLS and zero direct anon/authenticated table grants. Public leaderboard read returned HTTP 200. Use `documentation/research/SUPABASE_RESEARCH_INSPECTION.sql` in the existing project's SQL Editor, scoped to your authorized session ID. No migration, identity upload, privileged browser credential, classroom activation or collection approval was introduced.
+
+Focused checks: six synchronization/authorization tests; isolated callback browser test covering legacy redirect, same-origin test entry, fragment removal and explicit own-test consent; TypeScript; production build. Prediction/neighbor/result delivery still requires an actual completed authorized round. Optional feedback/retraining remain absent unless actually produced by supported gameplay; no measurements are fabricated.
+
+---
+
+
 ## Administrator self-test access — 2026-10-18 (America/Chicago)
 
 The user explicitly authorized inviting the email on their authenticated Supabase account as the sole research administrator, and authorized their own gameplay tests. Classroom participation is **not approved for activation**: the proposed after-game survey/consent workflow must first be confirmed with Professor Martin. No new institutional approval is claimed.

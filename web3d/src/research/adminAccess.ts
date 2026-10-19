@@ -31,11 +31,11 @@ async function action(kind:'issue'|'renew'|'revoke'){
   message('Test session '+data.sessionId+' is authorized for 14 minutes. Open the game and make your own choices. Classroom collection remains disabled.');
  }catch(e){message(e instanceof Error?e.message:'Research access failed.');}finally{busy=false;}
 }
-form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;busy=true;try{await api('/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+'/research-access.html'),{email:document.querySelector<HTMLInputElement>('#email')!.value.trim(),create_user:false});message('If this email has an invited account, check its sign-in link.');}catch{message('Sign-in email could not be sent. Please check the address or try later.');}finally{busy=false;}});
+form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;busy=true;try{await api('/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+'/?research-test=1'),{email:document.querySelector<HTMLInputElement>('#email')!.value.trim(),create_user:false});message('If this email has an invited account, check its sign-in link.');}catch{message('Sign-in email could not be sent. Please check the address or try later.');}finally{busy=false;}});
 for(const kind of ['issue','renew','revoke'] as const)document.getElementById(kind)!.addEventListener('click',()=>void action(kind));
 document.getElementById('logout')!.addEventListener('click',async()=>{const prior=auth;auth=null;store();section.hidden=true;form.hidden=false;game.hidden=true;game.removeAttribute('href');if(prior)try{await api('/auth/v1/logout',{},prior.accessToken);}catch{}message('Signed out.');});
 async function start(){
- const fragment=new URLSearchParams(location.hash.slice(1));history.replaceState(null,'',location.pathname);
+ const fragment=new URLSearchParams(location.hash.slice(1));history.replaceState(null,'',location.pathname+location.search);
  try{if(fragment.has('error'))throw Error('This sign-in link is invalid or expired. Request a new one.');
   if(fragment.has('access_token')){auth={accessToken:fragment.get('access_token')!,refreshToken:fragment.get('refresh_token')??'',expiresAt:Date.now()+Number(fragment.get('expires_in')??3600)*1000};store();}
   else auth=JSON.parse(sessionStorage.getItem(AUTH)??'null');
