@@ -12,7 +12,7 @@ export class NormalResearch {
    history.replaceState(null,'',location.pathname);
    try{localStorage.setItem(AUTH,JSON.stringify({accessToken:fragment.get('access_token'),refreshToken:fragment.get('refresh_token')??'',expiresAt:Date.now()+Number(fragment.get('expires_in')??3600)*1000}));}catch{}
   }
-  if(localStorage.getItem(CONSENT)!=='true')this.sync.stopAll();
+  if(localStorage.getItem(CONSENT)!=='true'){this.sync.stopAll();localStorage.removeItem(TEST);}
   window.addEventListener('storage',event=>{if(event.key===CONSENT&&event.newValue!=='true'){if(this.consent)this.consent.checked=false;this.sync.stopAll();}});
   this.ready=this.offer();setInterval(()=>void this.renew(),5*60_000);
   window.addEventListener('online',async()=>{if(!this.consent)await this.offer();void this.renew();});
@@ -60,6 +60,6 @@ export class NormalResearch {
   });
  }
  private async revoke(){
-  try{const previous=JSON.parse(localStorage.getItem(TEST)??'null');if(previous){this.sync.stopSession(previous.sessionId);await this.issue('revoke',previous);localStorage.removeItem(TEST);}}catch{this.warn('Local uploads are stopped. Server revocation could not be confirmed; its short authorization still expires.');}
+  try{const previous=JSON.parse(localStorage.getItem(TEST)??'null');if(previous){localStorage.removeItem(TEST);this.sync.stopSession(previous.sessionId);await this.issue('revoke',previous);}}catch{this.warn('Local uploads are stopped. Server revocation could not be confirmed; its short authorization still expires.');}
  }
 }
