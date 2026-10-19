@@ -1,5 +1,22 @@
 # Supabase backend completion — local preparation, 2026-10-17
 
+## Normal-URL automatic own-test collection — 2026-10-19
+
+This section supersedes the separate self-test launcher described below. Every game URL now loads normal gameplay, including outstanding invitation callbacks and former `research-test` URLs. The old sign-in/issue/renew dashboard client has been removed. No student account, special game URL, administrator event-by-event approval or capability-copy step is part of gameplay.
+
+`NormalResearch` reuses the designated administrator's existing verified browser Auth session. A previous tab-scoped login is migrated on opening the normal game in that tab; subsequent visits in that browser can reuse the remembered identity. Auth credentials remain browser-managed user credentials, never service-role credentials. An unrecognized browser cannot securely be inferred to belong to the owner from its entered name: it remains local-only. A closed former tab's sessionStorage cannot be recovered by the website. This implementation does not silently authenticate new browsers or issue anonymous classroom grants.
+
+The normal name-entry menu offers explicit own-test participation only after verifying the existing Auth session. The choice is remembered in this browser. Starting a new adventure automatically calls the existing authorized issuer, enrolls its new signed session ID before recording starts, and uses the existing local-first checkpoint/outbox pipeline. A five-minute renewal timer, page-load renewal and online renewal replace manual grant renewal. Expired user sessions refresh through Supabase Auth. Network/authorization failures preserve gameplay locally; they do not authorize retrospective upload of an unenrolled adventure. Browser concurrency and refresh-token lifetime can still require recovering the verified user session; no authentication bypass is added.
+
+Declining participation stops locally enrolled sessions, clears pending enrollment, persists their stopped state and attempts server revocation of the current own-test grant. Other tabs observe the choice through storage events. Already transmitted requests cannot be recalled; existing hosted records require the separately approved withdrawal/deletion procedure. Offline revocation cannot be confirmed until the server is reachable; grants retain their short expiry. No source records or CSV exports are deleted.
+
+Hosted architecture remains unchanged: existing project `rkuwptrqfxgatnhyrnih`, twelve forced-RLS research/identity tables, zero browser table grants, existing signed-capability validation, rate limits, receipts and duplicate prevention. Server enforcement remains administrator-self-test-only. Classroom collection is OFF until Professor Martin confirms the approved eligibility and consent/assent process and its trusted issuing mechanism. Entering a name and an anonymous checkbox alone confer no upload authority. Names are not in research uploads; leaderboard pseudonyms remain unchanged.
+
+Verification: focused anonymous/participation/automatic-issuance/renewal/revocation checks plus existing synchronization, offline, acknowledgement and duplicate-prevention tests; TypeScript and production build. Earlier actual owner-test records prove partial production ingestion (session, training plan, 10 responses, KNN model, 4 encounters, 54 activity events). A complete new round from the normal URL still requires the user to play with their remembered identity and participation enabled. Predictions, neighbors and final results must not be claimed verified until observed in that actual round. No agent-generated production records were inserted.
+
+---
+
+
 ## Simplified student experience — 2026-10-19 (America/Chicago)
 
 Normal gameplay requires no researcher login or student account. Existing local-first recording, CSV export, durable retry queue, signed-capability ingestion, validation, rate limits and receipt-based duplicate prevention remain unchanged. No research upload is attempted without an eligible session capability. The approved classroom participation process is still missing: confirm the pre-game consent/assent content, eligibility evidence and trusted issuance mechanism with Professor Martin. A public checkbox alone must not mint authorization. Classroom collection remains blocked by the server's administrator-self-test-only enforcement. Names remain local, outside the identity-excluded research upload.

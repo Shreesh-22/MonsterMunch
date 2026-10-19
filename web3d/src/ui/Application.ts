@@ -1,3 +1,4 @@
+import {NormalResearch} from '../research/NormalResearch';
 import { ResearchRecorder } from '../research/ResearchRecorder';
 import { ResearchSync } from '../research/ResearchSync';
 import { CENTRALIZED_COLLECTION_ENABLED } from '../research/upload';
@@ -21,6 +22,7 @@ export class Application {
   readonly state = new StateManager();
   readonly research = new ResearchRecorder({getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)});
   readonly researchSync:ResearchSync;
+  private normalResearch:NormalResearch;
   readonly collectNicknames = import.meta.env.VITE_COLLECT_NICKNAMES !== 'false';
   /** On-screen keyboard guide (driven by this class's own key handlers). */
   keyGuide!: KeyboardGuide;
@@ -66,7 +68,8 @@ export class Application {
     this.researchSync=new ResearchSync({enabled:CENTRALIZED_COLLECTION_ENABLED,url:import.meta.env.VITE_SUPABASE_URL??'',publishableKey:import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY??'',storage:localStorage,recorder:this.research,
       session:async sid=>this.session?.id===sid?this.session:(await new LocalSessionRepository().list()).find(s=>s.id===sid),data:sid=>new ItemSessionStore().get(sid),warn:message=>this.notify(message,'warning')});
     const researchFragment=location.hash;if(new URLSearchParams(researchFragment.slice(1)).has('research'))history.replaceState(null,'',location.pathname+location.search);
-    this.researchSync.acceptLink(researchFragment);this.research.onSaved=sid=>this.researchSync.saved(sid);this.researchSync.start();window.addEventListener('online',()=>this.researchSync.online());
+    this.research.onSaved=sid=>this.researchSync.saved(sid);window.addEventListener('online',()=>this.researchSync.online());
+    this.normalResearch=new NormalResearch(this.researchSync,message=>this.notify(message,'warning'),CENTRALIZED_COLLECTION_ENABLED);this.researchSync.start();
     const settingsEl = this.layers.SETTINGS.querySelector<HTMLElement>('[data-mmc="settings"]')!;
     this.settings = createSettings(settingsEl, { defaults: defaults(), initial: this.preferences, onApply: s => void this.applySettings(s), onClose: () => { if(this.state.snapshot.current === 'SETTINGS') this.state.close(); } });
     this.tutorial=new TutorialController(this.layers.TUTORIAL,()=>void this.finishTutorial());
@@ -218,6 +221,7 @@ export class Application {
   }
   private async newSession():Promise<void>{
     const name=this.sessionDraft.displayName.trim();if(!name||name.length>2*NAME_PART_MAX+1)return;
+    await this.normalResearch.prepareNew();
     const names=this.collectNicknames?{firstName:cleanNamePart(this.sessionDraft.firstName),lastName:cleanNamePart(this.sessionDraft.lastName)}:{};
     const session:SessionContext={id:this.researchSync.newSessionId()??crypto.randomUUID(),displayName:name,...names,identityCollected:this.collectNicknames,checkpoint:'TUTORIAL',tutorialComplete:false,trainingComplete:false,lastSavedAt:new Date().toISOString()};
     try{await this.repository.save(session);await this.begin(session,true);}catch{this.notify('Your progress could not be saved. Check browser storage and try again.','warning');}

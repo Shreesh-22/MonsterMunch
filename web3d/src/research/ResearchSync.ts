@@ -76,5 +76,7 @@ export class ResearchSync {
   };
   try{if(typeof navigator!=='undefined'&&navigator.locks)await navigator.locks.request('mmc-research-sync',work);else await work();}catch{this.fail();}
  }
+ stopAll(){this.pending=null;for(const sid of Object.keys(this.enrollments))this.stopSession(sid);}
+ stopSession(sid:string){if(this.pending?.grant.sessionId===sid)this.pending=null;const e=this.enrollments[sid];if(e){e.revoked=true;try{this.persist();}catch{this.fail();}}this.dirty.delete(sid);}
  dispose(){if(this.timer)clearInterval(this.timer);this.timer=null;}
 }

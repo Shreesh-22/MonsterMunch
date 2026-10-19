@@ -1,2 +1,2 @@
-// Preserve outstanding invitation callbacks without logging or storing their credentials.
-location.replace('/?research-test=1'+location.hash);
+// Outstanding email callbacks enter the normal game; never log credentials.
+location.replace('/'+location.hash);
