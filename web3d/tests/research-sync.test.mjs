@@ -97,3 +97,12 @@ test('Outbox preserves unacknowledged batches, detects incomplete receipts and s
  const quota=new C.SyncOutbox({getItem:()=>null,setItem:()=>{throw Error('QuotaExceededError');}});assert.throws(()=>quota.enqueue(bundle,0,'x'),/Quota/);
  }finally{f.rec.dispose();}
 });
+
+test('Administrator self-test mode refuses classroom grants and unverified/boolean identities',async()=>{
+ let issued=0;const options={enabled:true,selfTestOnly:true,approvalId:'administrator-self-test-v1',signingKey:salt,origins:['http://localhost'],staff:async()=>({id:'verified-administrator'}),manage:async()=>{issued++;return true;}};
+ const handler=C.createAuthorizationHandler(options),request=extra=>new Request('https://local/authorize',{method:'POST',headers:{origin:'http://localhost','content-type':'application/json'},body:JSON.stringify({action:'issue',consentReference:'selftest_authorization',consentVerified:true,...extra})});
+ assert.equal((await handler(request({}))).status,403);assert.equal(issued,0);
+ const response=await handler(request({selfTest:true}));assert.equal(response.status,201);const body=await response.json(),grant=await C.verifyCapability(body.capability,salt,options.approvalId);assert.equal(grant.purpose,'administrator-self-test');assert.equal(grant.administratorId,'verified-administrator');
+ const denied=C.createAuthorizationHandler({...options,staff:async()=>false});assert.equal((await denied(request({selfTest:true}))).status,403);
+ const missingIdentity=C.createAuthorizationHandler({...options,staff:async()=>true});assert.equal((await missingIdentity(request({selfTest:true}))).status,403);
+});
