@@ -1,4 +1,4 @@
-/** Explicitly unconnected to gameplay. Default transport is disabled; no timers or HTTP calls here. */
+/** Legacy final-snapshot queue. Automatic checkpoints use SyncOutbox/ResearchSync; default transport stays disabled. */
 import {parseResearchBundle,type ResearchBundle} from './schema';
 import {deliveryRecordIds} from './deliveryIds';
 import {DisabledResearchTransport,type FutureResearchTransport} from './upload';

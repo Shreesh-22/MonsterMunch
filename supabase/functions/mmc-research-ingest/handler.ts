@@ -1,13 +1,13 @@
 import {boundedJson,BodyError} from '../_shared/http.ts';
 import {normalizeResearch} from '../../backend/research.ts';
 import {DeliveryConflict,type Receipt} from '../../backend/store.ts';
-export interface Capability {sessionId:string;expiresAt:number;collectionApproved:boolean;scope:'research:write'}
+export interface Capability {sessionId:string;expiresAt:number;collectionApproved:boolean;scope:'research:write';authorizationHash?:string}
 export interface ResearchDeps {
  enabled:boolean;allowedOrigins:readonly string[];
  /** Must verify an institution-approved signed/opaque capability, never trust browser JSON/session IDs. */
  authorize(req:Request):Promise<Capability|null>;
  consumeBudget(capability:Capability):Promise<boolean>;
- persist(bundle:unknown,key:string,authorizedSessionId:string):Promise<Receipt>;
+ persist(bundle:unknown,key:string,authorizedSessionId:string,sequence?:number,capability?:Capability):Promise<Receipt>;
  now?:()=>number;
 }
 export function createResearchHandler(deps:ResearchDeps):(req:Request)=>Promise<Response>{return async req=>{
@@ -25,12 +25,13 @@ export function createResearchHandler(deps:ResearchDeps):(req:Request)=>Promise<
   if(!await deps.consumeBudget(cap))return reply(429,'rate_limited');
   if(!/^application\/json(?:\s*;|$)/i.test(req.headers.get('content-type')??''))return reply(415,'content_type');
   const body=await boundedJson(req,1024*1024);
-  if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['bundle','idempotencyKey'].includes(k)))return reply(422,'invalid');
-  const {bundle,idempotencyKey}=body as {bundle:unknown;idempotencyKey:unknown};
-  let normalized;try{normalized=normalizeResearch(bundle);}catch{return reply(422,'invalid');}
+  if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['bundle','idempotencyKey','sequence'].includes(k)))return reply(422,'invalid');
+  const {bundle,idempotencyKey,sequence}=body as {bundle:unknown;idempotencyKey:unknown;sequence?:number};
+  if(sequence!==undefined&&(!Number.isInteger(sequence)||sequence<1||sequence>256))return reply(422,'invalid_sequence');
+  let normalized;try{normalized=normalizeResearch(bundle,{checkpoint:sequence!==undefined});}catch{return reply(422,'invalid');}
   if(normalized.sessionId!==cap.sessionId)return reply(403,'session_not_authorized');
   if(typeof idempotencyKey!=='string'||!/^[A-Za-z0-9_-]{16,128}$/.test(idempotencyKey))return reply(422,'invalid');
-  const receipt=await deps.persist(bundle,idempotencyKey,cap.sessionId);
+  const receipt=await deps.persist(bundle,idempotencyKey,cap.sessionId,sequence,cap);
   return new Response(JSON.stringify(receipt),{status:200,headers});
- }catch(error){if(error instanceof BodyError)return reply(error.status,'invalid_body');if(error instanceof DeliveryConflict||(error as {code?:string})?.code==='23505')return reply(409,'delivery_conflict');if(['23503','23514','22001','22P02'].includes((error as {code?:string})?.code??''))return reply(422,'invalid');return reply(503,'unavailable');}
+ }catch(error){if(error instanceof BodyError)return reply(error.status,'invalid_body');if(error instanceof DeliveryConflict||(error as {code?:string})?.code==='23505')return reply(409,'delivery_conflict');if((error as {code?:string})?.code==='42501')return reply(403,'session_not_authorized');if(['23503','23514','22001','22P02'].includes((error as {code?:string})?.code??''))return reply(422,'invalid');return reply(503,'unavailable');}
 };}

@@ -6,6 +6,7 @@ type Metadata=ActivityEvent['metadata'];
 export class ResearchRecorder {
  private journals=new Map<string,ResearchJournal>();private dirty=new Set<string>();private unreadable=new Set<string>();private timer:ReturnType<typeof setTimeout>|null=null;
  private current:string|null=null;private screen='MAIN_MENU';private active=false;private since=0;private visitActiveStart=0;
+ onSaved:((sessionId:string)=>void)|null=null;
  lastError:string|null=null;onError:((message:string)=>void)|null=null;
  constructor(private storage:Pick<Storage,'getItem'|'setItem'>,private clock:ResearchClock=realClock,private makeId:()=>string=randomRecordId){}
  private fail(error:unknown):void{this.lastError=error instanceof Error?error.message:String(error);this.onError?.(this.lastError);}
@@ -60,7 +61,7 @@ export class ResearchRecorder {
   if(this.timer!==null){clearTimeout(this.timer);this.timer=null;}this.accrue();let ok=true;
   for(const id of [...this.dirty]){
    if(this.unreadable.has(id)){ok=false;continue;}
-   try{let j=JournalSchema.parse(this.journal(id));const raw=this.storage.getItem(RESEARCH_KEY_PREFIX+id);if(raw){const disk=JournalSchema.parse(JSON.parse(raw));if(disk.sessionId!==id)throw new Error('Stored journal belongs to a different session.');const merge=<T extends {id:string}>(remote:T[],local:T[])=>[...new Map([...remote,...local].map(x=>[x.id,x])).values()];j={...j,events:merge(disk.events,j.events),feedback:merge(disk.feedback,j.feedback),retraining:merge(disk.retraining,j.retraining),activeMs:Math.max(disk.activeMs,j.activeMs),screenActiveMs:Object.fromEntries([...new Set([...Object.keys(disk.screenActiveMs),...Object.keys(j.screenActiveMs)])].map(k=>[k,Math.max(disk.screenActiveMs[k]??0,j.screenActiveMs[k]??0)]))};this.journals.set(id,j);}this.storage.setItem(RESEARCH_KEY_PREFIX+id,JSON.stringify(j));this.dirty.delete(id);}
+   try{let j=JournalSchema.parse(this.journal(id));const raw=this.storage.getItem(RESEARCH_KEY_PREFIX+id);if(raw){const disk=JournalSchema.parse(JSON.parse(raw));if(disk.sessionId!==id)throw new Error('Stored journal belongs to a different session.');const merge=<T extends {id:string}>(remote:T[],local:T[])=>[...new Map([...remote,...local].map(x=>[x.id,x])).values()];j={...j,events:merge(disk.events,j.events),feedback:merge(disk.feedback,j.feedback),retraining:merge(disk.retraining,j.retraining),activeMs:Math.max(disk.activeMs,j.activeMs),screenActiveMs:Object.fromEntries([...new Set([...Object.keys(disk.screenActiveMs),...Object.keys(j.screenActiveMs)])].map(k=>[k,Math.max(disk.screenActiveMs[k]??0,j.screenActiveMs[k]??0)]))};this.journals.set(id,j);}this.storage.setItem(RESEARCH_KEY_PREFIX+id,JSON.stringify(j));this.dirty.delete(id);try{this.onSaved?.(id);}catch{/* Delivery errors cannot corrupt the saved journal. */}}
    catch(e){ok=false;this.fail(new Error('Research events remain in memory; local save failed. '+String(e)));}
   }
   if(ok)this.lastError=null;return ok;

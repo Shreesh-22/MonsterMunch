@@ -1,25 +1,33 @@
-// Infrastructure is deployed disabled until the specific collection/consent/access/retention plan is approved.
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts';
 import {createClient} from 'npm:@supabase/supabase-js@2.45.4';
 import {createResearchHandler} from './handler.ts';
+import {createAuthorizationHandler} from './authorization.ts';
 import {verifyCapability} from './capability.ts';
 import {normalizeResearch,canonical,digest} from '../../backend/research.ts';
 import {DeliveryConflict} from '../../backend/store.ts';
 const url=Deno.env.get('SUPABASE_URL')??'',secret=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')??'';
 const approvalId=Deno.env.get('MMC_RESEARCH_APPROVAL_ID')??'',signingKey=Deno.env.get('MMC_RESEARCH_CAPABILITY_KEY')??'';
+const origins=(Deno.env.get('MMC_RESEARCH_ALLOWED_ORIGINS')??'').split(',').map(s=>s.trim()).filter(Boolean);
+const staffIds=(Deno.env.get('MMC_RESEARCH_STAFF_IDS')??'').split(',').map(s=>s.trim()).filter(Boolean);
 const admin=url&&secret?createClient(url,secret,{auth:{persistSession:false,autoRefreshToken:false}}):null;
-// Explicit opt-in requires an approval-specific issuer and a configured signing key; defaults fail closed.
 const enabled=Deno.env.get('MMC_RESEARCH_COLLECTION_ENABLED')==='true'&&!!approvalId&&signingKey.length>=32&&!!admin;
-Deno.serve(createResearchHandler({
- enabled,
- allowedOrigins:(Deno.env.get('MMC_RESEARCH_ALLOWED_ORIGINS')??'').split(',').map(s=>s.trim()).filter(Boolean),
- authorize:async req=>verifyCapability((req.headers.get('authorization')??'').replace(/^Bearer /,''),signingKey,approvalId),
- // Shared per-capability budget is enforced by the server-only database RPC below.
- consumeBudget:async cap=>{if(!admin)return false;const {data,error}=await admin.rpc('mmc_research_budget',{p_token_hash:await digest(cap.sessionId+':'+cap.expiresAt),p_expires_at:new Date(cap.expiresAt).toISOString()});return !error&&data===true;},
- persist:async(bundle,key,sessionId)=>{
-  if(!admin)throw Error('not_configured');const n=normalizeResearch(bundle);if(n.sessionId!==sessionId)throw Error('unauthorized_session');
-  const {data,error}=await admin.rpc('mmc_research_deliver',{p_session_id:sessionId,p_key_hash:await digest(key),p_payload_hash:await digest(canonical(bundle)),p_tables:n.tables});
+const authorization=createAuthorizationHandler({enabled:enabled&&Deno.env.get('MMC_RESEARCH_ISSUANCE_ENABLED')==='true',approvalId,signingKey,origins,
+ staff:async req=>{const token=(req.headers.get('authorization')??'').replace(/^Bearer /,'');if(!admin||!token||!staffIds.length)return false;const {data,error}=await admin.auth.getUser(token);return !error&&!!data.user&&staffIds.includes(data.user.id);},
+ manage:async args=>{if(!admin)return false;const {data,error}=await admin.rpc('mmc_research_manage_grant',args);return !error&&data===true;},
+});
+const ingest=createResearchHandler({enabled,allowedOrigins:origins,
+ authorize:async req=>{
+  const token=(req.headers.get('authorization')??'').replace(/^Bearer /,''),grant=await verifyCapability(token,signingKey,approvalId);if(!grant||!admin)return null;
+  const authorizationHash=await digest(token);const {data,error}=await admin.rpc('mmc_research_check_grant',{p_token_hash:authorizationHash,p_session_id:grant.sessionId,p_consume:false});
+  return !error&&data===true?{...grant,authorizationHash}:null;
+ },
+ consumeBudget:async cap=>{if(!admin||!cap.authorizationHash)return false;const {data,error}=await admin.rpc('mmc_research_check_grant',{p_token_hash:cap.authorizationHash,p_session_id:cap.sessionId,p_consume:true});return !error&&data===true;},
+ persist:async(bundle,key,sessionId,sequence,cap)=>{
+  if(!admin||!cap?.authorizationHash)throw {code:'42501'};if(sequence===undefined)throw {code:'22023'};const n=normalizeResearch(bundle,{checkpoint:sequence!==undefined});if(n.sessionId!==sessionId)throw {code:'42501'};
+  const args={p_session_id:sessionId,p_key_hash:await digest(key),p_payload_hash:await digest(canonical(bundle)),p_tables:n.tables};
+  const {data,error}=await admin.rpc('mmc_research_sync',{...args,p_sequence:sequence,p_token_hash:cap.authorizationHash});
   if(error){if(error.code==='23505')throw new DeliveryConflict();throw {code:error.code};}
   return {sessionId,acceptedRecordIds:n.recordIds,receivedAt:String(data),idempotencyKey:key};
  },
-}));
+});
+Deno.serve(req=>new URL(req.url).pathname.endsWith('/authorize')?authorization(req):ingest(req));

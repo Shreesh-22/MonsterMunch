@@ -5,20 +5,20 @@ export interface ResearchRows {sessionId:string;tables:Record<string,Row[]>;reco
 const value=<T>(v:Observed<T>):T|null=>v.status==='recorded'?v.value:null;
 const status=(v:Observed<unknown>)=>v.status==='recorded'?{status:v.status}:{status:v.status,reason:v.reason};
 const statuses=(row:object)=>Object.fromEntries(Object.entries(row).filter(([,v])=>v&&typeof v==='object'&&'status'in v).map(([k,v])=>[k,status(v)]));
-export function normalizeResearch(input:unknown):ResearchRows {
+export function normalizeResearch(input:unknown,options:{checkpoint?:boolean}={}):ResearchRows {
  const b:ResearchBundle=parseResearchBundle(input),sid=b.session.id;
  if(!sid.trim()||/[\x00-\x1f]/.test(sid))throw Error('invalid_session');
- if(b.session.status!=='completed')throw Error('finalized_bundle_required');
+ if(!options.checkpoint&&b.session.status!=='completed')throw Error('finalized_bundle_required');
  if(b.identity.status==='recorded')throw Error('identity_upload_not_approved');
  const encounters=new Map(b.encounters.map(e=>[e.id,e]));
  const explanations=new Map(b.explanations.map(p=>[p.id,p]));
  for(const e of b.encounters)if(e.explanationId.status==='recorded'){const p=explanations.get(e.explanationId.value)!;if(p.encounterId.status!=='recorded'||p.encounterId.value!==e.id||p.itemId!==e.itemId)throw Error('inconsistent_association');}
  for(const p of b.explanations){if(p.encounterId.status==='recorded'){const e=encounters.get(p.encounterId.value)!;if(e.itemId!==p.itemId||e.explanationId.status!=='recorded'||e.explanationId.value!==p.id)throw Error('inconsistent_association');}if(p.neighbors.some(n=>n.vector.length!==p.vector.length))throw Error('inconsistent_vectors');}
  const resultIds=new Set(b.results.status==='recorded'?[b.results.value.id]:[]);
- for(const row of [...b.feedback,...b.retraining])for(const ref of [row.resultsBeforeId,row.resultsAfterId])if(ref.status==='recorded'&&!resultIds.has(ref.value))throw Error('unavailable_result_version');
+ for(const row of [...b.feedback,...b.retraining])for(const ref of [row.resultsBeforeId,row.resultsAfterId])if(!options.checkpoint&&ref.status==='recorded'&&!resultIds.has(ref.value))throw Error('unavailable_result_version');
  const tables:Record<string,Row[]>={
  research_sessions:[{id:sid,schema_version:1,checkpoint:b.session.checkpoint,status:b.session.status,started_at:value(b.session.startedAt),started_at_status:b.session.startedAt.status,first_observed_at:value(b.session.firstObservedAt),last_saved_at:b.session.lastSavedAt,completed_at:value(b.session.completedAt),active_ms:value(b.session.activeMs),screen_active_ms:b.session.screenActiveMs,activity_coverage:b.session.activityCoverage,field_status:{...statuses(b.session),identity:status(b.identity),trainingPlan:status(b.trainingPlan),knn:status(b.knn),results:status(b.results)}}],
- activity_events:b.activities.map(e=>({id:e.id,session_id:sid,event_type:e.type,occurred_at:e.at,screen:e.screen,item_id:value(e.itemId),metadata:e.metadata,dedupe_key:value(e.dedupeKey),field_status:statuses(e)})),
+ activity_events:b.activities.map((e,sourceSequence)=>({...(options.checkpoint?{source_sequence:sourceSequence}:{}),id:e.id,session_id:sid,event_type:e.type,occurred_at:e.at,screen:e.screen,item_id:value(e.itemId),metadata:e.metadata,dedupe_key:value(e.dedupeKey),field_status:statuses(e)})),
  training_plans:b.trainingPlan.status==='recorded'?[{session_id:sid,item_order:b.trainingPlan.value.order,selection_strategy:b.trainingPlan.value.selectionStrategy,started_at:b.trainingPlan.value.startedAt,completed_at:value(b.trainingPlan.value.completedAt),completed:b.trainingPlan.value.completed,field_status:statuses(b.trainingPlan.value)}]:[],
  training_responses:b.training.map(r=>({id:r.id,session_id:sid,item_id:r.itemId,presentation_order:r.order,features_displayed:r.featuresDisplayed,student_label:r.studentLabel,presented_at:r.presentedAt,responded_at:r.respondedAt,response_seconds:r.responseSeconds,response_time_basis:r.responseTimeBasis,feature_priorities:value(r.featurePriorities),feature_priorities_status:r.featurePriorities.status,field_status:statuses(r)})),
  knn_models:b.knn.status==='recorded'?[{id:stableRecordId(sid,'model','initial'),session_id:sid,k:b.knn.value.k,feature_encoding_version:b.knn.value.encodingVersion,encoder:b.knn.value.encoder,training_examples:b.knn.value.examples,training_vectors:b.knn.value.vectors}]:[],

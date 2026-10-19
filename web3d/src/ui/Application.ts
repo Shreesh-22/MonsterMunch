@@ -1,4 +1,7 @@
 import { ResearchRecorder } from '../research/ResearchRecorder';
+import { ResearchSync } from '../research/ResearchSync';
+import { CENTRALIZED_COLLECTION_ENABLED } from '../research/upload';
+import { ItemSessionStore } from '../items/ItemSessionStore';
 import type { Game } from '../core/Game';
 import { StateManager, type StateSnapshot } from './StateManager';
 import { createTemplates } from './templates';
@@ -17,6 +20,7 @@ import { devFlag } from '../core/devFlags';
 export class Application {
   readonly state = new StateManager();
   readonly research = new ResearchRecorder({getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)});
+  readonly researchSync:ResearchSync;
   readonly collectNicknames = import.meta.env.VITE_COLLECT_NICKNAMES !== 'false';
   /** On-screen keyboard guide (driven by this class's own key handlers). */
   keyGuide!: KeyboardGuide;
@@ -59,6 +63,10 @@ export class Application {
   constructor(private root: HTMLElement, private getGame: () => Game, private changeQuality: (quality: SettingsState['quality']) => Promise<void>, private repository:SessionRepository=new LocalSessionRepository()) {
     this.layers = createTemplates(root);
     let researchWarningShown=false;this.research.onError=()=>{if(!researchWarningShown){researchWarningShown=true;this.notify('Research records could not be saved locally. Keep this tab open and tell the researcher.','warning');}};
+    this.researchSync=new ResearchSync({enabled:CENTRALIZED_COLLECTION_ENABLED,url:import.meta.env.VITE_SUPABASE_URL??'',publishableKey:import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY??'',storage:localStorage,recorder:this.research,
+      session:async sid=>this.session?.id===sid?this.session:(await new LocalSessionRepository().list()).find(s=>s.id===sid),data:sid=>new ItemSessionStore().get(sid),warn:message=>this.notify(message,'warning')});
+    const researchFragment=location.hash;if(new URLSearchParams(researchFragment.slice(1)).has('research'))history.replaceState(null,'',location.pathname+location.search);
+    this.researchSync.acceptLink(researchFragment);this.research.onSaved=sid=>this.researchSync.saved(sid);this.researchSync.start();window.addEventListener('online',()=>this.researchSync.online());
     const settingsEl = this.layers.SETTINGS.querySelector<HTMLElement>('[data-mmc="settings"]')!;
     this.settings = createSettings(settingsEl, { defaults: defaults(), initial: this.preferences, onApply: s => void this.applySettings(s), onClose: () => { if(this.state.snapshot.current === 'SETTINGS') this.state.close(); } });
     this.tutorial=new TutorialController(this.layers.TUTORIAL,()=>void this.finishTutorial());
@@ -211,10 +219,11 @@ export class Application {
   private async newSession():Promise<void>{
     const name=this.sessionDraft.displayName.trim();if(!name||name.length>2*NAME_PART_MAX+1)return;
     const names=this.collectNicknames?{firstName:cleanNamePart(this.sessionDraft.firstName),lastName:cleanNamePart(this.sessionDraft.lastName)}:{};
-    const session:SessionContext={id:crypto.randomUUID(),displayName:name,...names,identityCollected:this.collectNicknames,checkpoint:'TUTORIAL',tutorialComplete:false,trainingComplete:false,lastSavedAt:new Date().toISOString()};
+    const session:SessionContext={id:this.researchSync.newSessionId()??crypto.randomUUID(),displayName:name,...names,identityCollected:this.collectNicknames,checkpoint:'TUTORIAL',tutorialComplete:false,trainingComplete:false,lastSavedAt:new Date().toISOString()};
     try{await this.repository.save(session);await this.begin(session,true);}catch{this.notify('Your progress could not be saved. Check browser storage and try again.','warning');}
   }
   private async begin(session:SessionContext,isNew=false):Promise<void>{
+    this.researchSync.begin(session.id,isNew);
     this.research.begin(session.id,isNew);
     this.session={...session};this.state.setProgress(session.tutorialComplete,session.trainingComplete);this.tutorial.reset();
     this.layers.TRAINING_COMPLETE.querySelector<HTMLButtonElement>('button')!.disabled=!session.trainingComplete;
