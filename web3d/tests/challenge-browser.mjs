@@ -27,12 +27,12 @@ try {
   const t = page.locator('[data-screen="TUTORIAL"]'); for (let i = 0; i < 3; i++) await t.locator('[data-action="next"]').click({ noWaitAfter: true });
   await t.getByRole('button', { name: 'Finish', exact: true }).click({ noWaitAfter: true }); await state('TRAINING');
   await page.waitForFunction(() => window.__mmcItems.training.currentItemId);
-  const order = await page.evaluate(() => window.__mmcItems.training.trainingRecord.order);
+  const order = await page.evaluate(() => window.__mmcItems.training.firstPassItems);
   const truth = await page.evaluate(() => fetch('assets/items/ground_truth.json').then((r) => r.json()));
   const clearFood = ['apple', 'banana', 'carrot', 'strawberry', 'watermelon_slice', 'cheeseburger', 'pepperoni_pizza', 'chocolate_chip_cookie'], clearNon = ['teddy_bear', 'pencil', 'gray_rock', 'kitchen_sponge'];
-  check('training: 10 items, 5 food / 5 not food', order.length === 10 && order.filter((id) => truth.labels[id] === 'food').length === 5);
+  check('training: balanced first pass of 10 items, 5 food / 5 not food', order.length === 10 && order.filter((id) => truth.labels[id] === 'food').length === 5);
   check('training: clear examples first (4 + 4), then 1 tricky food + 1 tricky not-food', order.slice(0, 8).filter((id) => clearFood.includes(id)).length === 4 && order.slice(0, 8).filter((id) => clearNon.includes(id)).length === 4 && order.slice(8).every((id) => !clearFood.includes(id) && !clearNon.includes(id)), order.join());
-  check('training strategy recorded as simple-v2', await page.evaluate(() => window.__mmcItems.training.trainingRecord.selectionStrategy === 'simple-v2'));
+  check('training strategy recorded as simple-v2-timed (30-second lab)', await page.evaluate(() => window.__mmcItems.training.trainingRecord.selectionStrategy === 'simple-v2-timed' && window.__mmcItems.training.trainingRecord.timeLimitSeconds === 30));
   await completeTrainingForTest(page, { choose: (i) => (truth.labels[order[i]] === 'food' ? 'Digit1' : 'Digit2') });
   check('KNN trained on the 10 real student labels, K=3', await page.evaluate(() => { const d = window.__mmcItems.store.get(window.__mmcUI.session.id); return d.knn.k === 3 && d.knn.examples.length === 10; }));
   await page.locator('[data-action="begin-main-game"]').click(); await state('MAIN_GAME'); await skipGameplayTutorial(page); await step(0.1);

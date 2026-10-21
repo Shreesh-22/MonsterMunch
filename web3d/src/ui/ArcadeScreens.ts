@@ -106,12 +106,14 @@ export class ArcadeScreens {
     const clues: ClueValues = { smell: '—', texture: '—', firmness: '—', color: '—', shape: '—' };
     for (const f of data.item?.features ?? []) { const k = FEATURE_TO_CLUE[f.key]; if (k) clues[k] = f.value; }
     const p = data.progress;
-    this.lab.update({ itemName: data.item?.displayName ?? '', question: 'LOOK AT THE CLUES!', clues, progress: p?.completed ?? 0, total: p?.total ?? 10, locked: !data.item, feedback: '' });
+    this.lab.update({ itemName: data.item?.displayName ?? '', question: 'LOOK AT THE CLUES!', clues, progress: p?.completed ?? 0, total: p?.total ?? 10, timeLeft: p?.timeLeft ?? null, locked: !data.item || p?.timeLeft === 0, feedback: '' });
     this.lab.root.querySelector('.mm-train__item-tag')?.classList.add('mmc-item-name');
     const sz = this.lab.root.querySelector<HTMLElement>('.mm-train__size-value'); if (sz) sz.textContent = data.item?.size ?? '—';
   }
-  acknowledgeChoice(message: string): void {
-    this.lab.update({ locked: true, feedback: message });
+  /** Timed training: update only the countdown (and lock the buttons at 0). */
+  setTrainingTime(timeLeft: number | null): void { this.lab.update({ timeLeft, ...(timeLeft === 0 ? { locked: true } : {}) }); }
+  acknowledgeChoice(message: string, lock = true): void {
+    this.lab.update({ ...(lock ? { locked: true } : {}), feedback: message });
     clearTimeout(this.feedbackTimer); this.feedbackTimer = window.setTimeout(() => this.lab.update({ feedback: '' }), 1600);
   }
 

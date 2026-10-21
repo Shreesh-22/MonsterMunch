@@ -41,22 +41,49 @@ export class ItemSessionStore {
     fn(s); file.sessions[sessionId] = s; this.writeAll(file); return s;
   }
 
-  startTraining(sessionId: string, order: ItemId[], strategy: string): TrainingRecord {
-    const record=this.update(sessionId, (s) => { s.training = { order: [...order], selectionStrategy: strategy, responses: [], completed: false, startedAt: new Date().toISOString() }; }).training!;
-    this.research?.record(sessionId,'training_started',{at:record.startedAt,metadata:{count:order.length,strategy},dedupeKey:'training_started:'+record.startedAt});return record;
+  /** Start training. With `timeLimitSeconds` the lab is timed: `order` holds only the first item, later items are
+   *  appended one at a time as they are shown (see appendTrainingItem), so the plan is exactly what was presented. */
+  startTraining(sessionId: string, order: ItemId[], strategy: string, timed?: { timeLimitSeconds: number; baseCount: number }): TrainingRecord {
+    const record=this.update(sessionId, (s) => { s.training = { order: [...order], selectionStrategy: strategy, responses: [], completed: false, startedAt: new Date().toISOString(), ...(timed ? { timeLimitSeconds: timed.timeLimitSeconds, activeSeconds: 0, baseCount: timed.baseCount } : {}) }; }).training!;
+    this.research?.record(sessionId,'training_started',{at:record.startedAt,metadata:{count:timed?timed.baseCount:order.length,strategy,...(timed?{timeLimitSeconds:timed.timeLimitSeconds,timed:true}:{})},dedupeKey:'training_started:'+record.startedAt});return record;
+  }
+  /** Timed training: add the next presented item to the plan (repeats of the first-pass set are allowed). */
+  appendTrainingItem(sessionId: string, itemId: ItemId, expectedLength: number): TrainingRecord {
+    return this.update(sessionId, (s) => {
+      const t = s.training; if (!t || t.completed) throw new Error('Training is not active.');
+      if (t.order.length === expectedLength) t.order.push(itemId);   // idempotent: a second call for the same slot does nothing
+    }).training!;
+  }
+  /** Timed training: persist active seconds (monotonic, capped at the limit, frozen once completed). */
+  saveTrainingTime(sessionId: string, activeSeconds: number): TrainingRecord | null {
+    return this.update(sessionId, (s) => {
+      const t = s.training; if (!t || t.completed || t.timeLimitSeconds === undefined) return;
+      t.activeSeconds = Math.min(t.timeLimitSeconds, Math.max(t.activeSeconds ?? 0, Math.round(activeSeconds * 1000) / 1000));
+    }).training;
+  }
+  /** Timed training that ended with no answers: start a fresh 30 s attempt (nothing is discarded — there was nothing). */
+  restartEmptyTraining(sessionId: string, firstItem: ItemId): TrainingRecord {
+    const record = this.update(sessionId, (s) => {
+      const t = s.training; if (!t || t.completed || t.responses.length) throw new Error('Only an empty training attempt can be restarted.');
+      t.order = [firstItem]; t.activeSeconds = 0; t.startedAt = new Date().toISOString();
+    }).training!;
+    this.research?.record(sessionId,'training_started',{at:record.startedAt,metadata:{count:record.baseCount??0,strategy:record.selectionStrategy,timeLimitSeconds:record.timeLimitSeconds??null,timed:true,retryAfterNoResponses:true},dedupeKey:'training_started:'+record.startedAt});
+    return record;
   }
   /** Append the student's answer. Rejects duplicates for the same position (double clicks). */
   recordResponse(sessionId: string, response: TrainingResponse): TrainingRecord {
     const record=this.update(sessionId, (s) => {
       const t = s.training; if (!t) throw new Error('Training has not started for this session.');
       if (t.completed || t.order[response.order] !== response.itemId || t.responses.some((r) => r.order === response.order)) throw new Error('Response does not match the next training item.');
-      t.responses.push({ ...response, responseId:response.responseId??stableRecordId(sessionId,'training',String(response.order)), featuresShown: { ...response.featuresShown } });
+      const attempt = t.responses.filter((r) => r.itemId === response.itemId).length + 1;
+      t.responses.push({ ...response, attempt, responseId:response.responseId??stableRecordId(sessionId,'training',String(response.order)), featuresShown: { ...response.featuresShown } });
     }).training!;
-    this.research?.record(sessionId,'training_label_submitted',{itemId:response.itemId,at:response.answeredAt,metadata:{responseId:stableRecordId(sessionId,'training',String(response.order)),order:response.order,studentLabel:response.studentLabel,responseSeconds:response.responseSeconds},dedupeKey:'training-label:'+response.order});return record;
+    this.research?.record(sessionId,'training_label_submitted',{itemId:response.itemId,at:response.answeredAt,metadata:{responseId:stableRecordId(sessionId,'training',String(response.order)),order:response.order,studentLabel:response.studentLabel,responseSeconds:response.responseSeconds,attempt:record.responses[record.responses.length-1]?.attempt??1,repeat:(record.responses[record.responses.length-1]?.attempt??1)>1},dedupeKey:'training-label:'+response.order});return record;
   }
-  completeTraining(sessionId: string): TrainingRecord {
-    const record=this.update(sessionId, (s) => { if (s.training) { s.training.completed = true; s.training.completedAt ??= new Date().toISOString(); } }).training!;
-    this.research?.record(sessionId,'training_completed',{metadata:{count:record.responses.length},dedupeKey:'training_completed'});return record;
+  completeTraining(sessionId: string, endReason?: 'time' | 'all-items'): TrainingRecord {
+    const record=this.update(sessionId, (s) => { if (s.training) { s.training.completed = true; s.training.completedAt ??= new Date().toISOString(); if (endReason) s.training.endReason ??= endReason; if (endReason === 'time' && s.training.timeLimitSeconds !== undefined) s.training.activeSeconds = s.training.timeLimitSeconds; } }).training!;
+    const distinct = new Set(record.responses.map((r) => r.itemId)).size;
+    this.research?.record(sessionId,'training_completed',{metadata:{count:record.responses.length,distinctItems:distinct,repeatResponses:record.responses.length-distinct,modelExamples:distinct,...(record.timeLimitSeconds!==undefined?{timeLimitSeconds:record.timeLimitSeconds,activeSeconds:record.activeSeconds??null,endReason:record.endReason??null}:{})},dedupeKey:'training_completed'});return record;
   }
 
   logEncounter(sessionId: string, entry: EncounterLogEntry): number {
@@ -154,8 +181,13 @@ export class ItemSessionStore {
   knnMode(sessionId: string): 'learning' | 'fast' { return this.get(sessionId).knnMode ?? 'fast'; }
   setKnnMode(sessionId: string, mode: 'learning' | 'fast'): void { this.update(sessionId, (s) => { s.knnMode = mode; }); }
 
-  /** Student-taught examples for KNN — student labels only, no ground truth. */
+  /** Student-taught examples for KNN — student labels only, no ground truth.
+   *  Timed training can show an item more than once: the model gets ONE example per item, carrying the student's
+   *  most recent label for it (every answer, including earlier ones, stays in `training.responses` for research).
+   *  Examples keep presentation order (by that latest answer). Without repeats this is exactly every response. */
   studentExamples(sessionId: string): StudentTrainingExample[] {
-    return (this.get(sessionId).training?.responses ?? []).map((r) => ({ itemId: r.itemId, features: { ...r.featuresShown }, studentLabel: r.studentLabel, order: r.order }));
+    const latest = new Map<ItemId, TrainingResponse>();
+    for (const r of this.get(sessionId).training?.responses ?? []) { const prev = latest.get(r.itemId); if (!prev || r.order > prev.order) latest.set(r.itemId, r); }
+    return [...latest.values()].sort((a, b) => a.order - b.order).map((r) => ({ itemId: r.itemId, features: { ...r.featuresShown }, studentLabel: r.studentLabel, order: r.order }));
   }
 }

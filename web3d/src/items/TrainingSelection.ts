@@ -93,3 +93,24 @@ export function selectTrainingItems(truth: GroundTruth, available: ReadonlySet<I
   }
   return order;
 }
+
+/** Timed Training Lab (Oct 2026): 30 seconds; students label as many items as they can. */
+export const TRAINING_TIME_LIMIT_SECONDS = 30;
+export const TIMED_SELECTION_STRATEGY = 'simple-v2-timed';
+/**
+ * Item for presentation `index` in timed training. The first pass is the session's balanced set (`base`, the usual
+ * 10 simple-v2 items). After that the SAME set repeats — no new items are introduced and the 23 challenge items stay
+ * untouched — each further pass reshuffled deterministically per session, never showing one item twice in a row.
+ */
+export function timedTrainingItem(base: readonly ItemId[], index: number, seed: string): ItemId {
+  const n = base.length; if (!n) throw new Error('No training items.');
+  if (index < n) return base[index];
+  return timedCycle(base, Math.floor(index / n), seed)[index % n];
+}
+function timedCycle(base: readonly ItemId[], k: number, seed: string): ItemId[] {
+  if (k === 0) return [...base];
+  const list = shuffle([...base], rng(`${seed}:timed-repeat:${k}`));
+  const prevLast = timedCycle(base, k - 1, seed)[base.length - 1];
+  if (list.length > 1 && list[0] === prevLast) list.push(list.shift()!);
+  return list;
+}

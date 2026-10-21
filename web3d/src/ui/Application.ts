@@ -334,7 +334,9 @@ export class Application {
     box.classList.toggle('is-message',!loading&&!!message);
   }
   /** Briefly confirm the student's own choice (it never says whether the choice was "right"). */
-  acknowledgeTrainingChoice(message:string):void{ this.arcade.acknowledgeChoice(message); }
+  /** Timed Training Lab: whole seconds left on the countdown (null hides it). */
+  setTrainingTime(timeLeft:number|null):void{ this.arcade.setTrainingTime(timeLeft); }
+  acknowledgeTrainingChoice(message:string,lock=true):void{ this.arcade.acknowledgeChoice(message,lock); }
   /** Show / hide the main-game encounter prompt (HUD). */
   setEncounterPrompt(view:EncounterPromptView|null):void{
     this.encounterPrompt=view; const box=this.layers.HUD.querySelector<HTMLElement>('.mmc-encounter')!;

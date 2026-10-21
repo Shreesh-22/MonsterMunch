@@ -2,7 +2,7 @@ export type { LocalSession as SessionContext } from './SessionRepository';
 export type ClassificationChoice = 'food' | 'non-food';
 export interface TrainingFeature { key: string; label: string; icon?: string; value: string }
 export interface TrainingItem { id: string; displayName: string; imageUrl?: string; features?: readonly TrainingFeature[]; /** Real KNN size input, e.g. "8 × 9 × 8 cm" (width × height × depth). */ size?: string }
-export interface TrainingProgress { completed: number; total: number; food: number; nonFood: number }
+export interface TrainingProgress { completed: number; total: number; food: number; nonFood: number; /** Timed training: whole seconds left (null/undefined = untimed). */ timeLeft?: number | null }
 export interface TrainingView { item: TrainingItem | null; progress: TrainingProgress | null; instruction?: string; loading?: boolean }
 export interface ClassificationEvent { itemId: string; choice: ClassificationChoice }
 export interface FeedbackEvent { correct: boolean; message: string }

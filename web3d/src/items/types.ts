@@ -35,8 +35,10 @@ export interface TrainingResponse {
   responseTimeBasis?: 'foreground-active' | 'legacy-wall';
   featurePriorities?: Record<string, number>;
   itemId: ItemId;
-  /** 0-based position in this session's training order. */
+  /** 0-based position in this session's training order (presentation order; unique per response). */
   order: number;
+  /** Timed training: 1 for the first time this item was answered, 2+ for a repeat of the same item. */
+  attempt?: number;
   studentLabel: StudentLabel;
   /** Feature values that were on screen when the student answered. */
   featuresShown: ItemFeatures;
@@ -54,6 +56,14 @@ export interface TrainingRecord {
   completed: boolean;
   startedAt: string;
   completedAt?: string;
+  /** Timed Training Lab (Oct 2026): seconds allowed (30). Absent on older 10-item sessions, which stay untimed. */
+  timeLimitSeconds?: number;
+  /** Active (foreground, unpaused) training seconds used so far; monotonic, never above the limit. */
+  activeSeconds?: number;
+  /** Number of distinct items in the first pass; later presentations repeat this same set. */
+  baseCount?: number;
+  /** Why training ended. */
+  endReason?: 'time' | 'all-items';
 }
 
 /** Main-game encounter lifecycle. */

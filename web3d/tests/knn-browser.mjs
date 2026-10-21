@@ -54,7 +54,7 @@ try {
   const view = await page.evaluate(() => {
     const el = document.querySelector('[data-screen="TRAINING"]'); const canvas = el.querySelector('.mmc-item-preview__canvas');
     return { name: el.querySelector('.mmc-item-name').textContent, cards: [...el.querySelectorAll('.mm-clue')].map((c) => [...c.classList].find((x) => x.startsWith('mm-clue--')).slice(9)), canvas: !!canvas && canvas.getClientRects().length > 0 && canvas.width > 50,
-      order: window.__mmcItems.training.trainingRecord.order, text: el.innerText, html: el.innerHTML };
+      order: window.__mmcItems.training.firstPassItems, text: el.innerText, html: el.innerHTML };
   });
   check('3D item displays', view.canvas);
   check('item name displays', view.name.length > 0, view.name);
@@ -62,15 +62,16 @@ try {
   check('answer not revealed before choice', !/not_food|non_food|isFood|ground.?truth|correct/i.test(view.html) && !/\b(is|=)\s*(a )?(food|not food)\b/i.test(view.text.replace(/Food or Not Food/g, '')));
   const truth = await page.evaluate(() => fetch('assets/items/ground_truth.json').then((r) => r.json()));
   const order = view.order; const food = order.filter((id) => truth.labels[id] === 'food').length;
-  check('balanced selection (10 items, 5 food / 5 non-food)', order.length === 10 && food === 5 && new Set(order).size === 10, `food=${food}`);
+  check('balanced first pass (10 items, 5 food / 5 non-food); timed lab repeats this set afterwards', order.length === 10 && food === 5 && new Set(order).size === 10, `food=${food}`);
   const strategy = await page.evaluate(() => window.__mmcItems.training.trainingRecord.selectionStrategy);
   const clear = ['apple','banana','carrot','strawberry','watermelon_slice','cheeseburger','pepperoni_pizza','chocolate_chip_cookie','teddy_bear','pencil','gray_rock','kitchen_sponge'];
-  check('simpler training (simple-v2): 8 clear examples first, then 2 moderately tricky', strategy === 'simple-v2' && order.slice(0, 8).every((id) => clear.includes(id)) && order.slice(8).every((id) => !clear.includes(id)), strategy + ' ' + order.join());
+  check('simpler training (simple-v2, timed): 8 clear examples first, then 2 moderately tricky', strategy === 'simple-v2-timed' && order.slice(0, 8).every((id) => clear.includes(id)) && order.slice(8).every((id) => !clear.includes(id)), strategy + ' ' + order.join());
   await page.evaluate(() => window.__mmcItems.training.preview.render(0.5)); await shot('training-item');
   // answer: deliberately mixed choices (including "wrong" ones) — they must be stored exactly as chosen
   const choices = order.map((id, i) => (i % 3 === 0 ? 'non-food' : 'food'));
   for (let i = 0; i < 3; i++) {
     await page.waitForFunction((i) => window.__mmcItems.training.currentItemId === window.__mmcItems.training.trainingRecord.order[i] && !document.querySelector('[data-screen="TRAINING"] [data-classify]').disabled, i);
+    await page.waitForTimeout(300);   // the timed lab ignores answers within 250 ms of a new item (double-click guard)
     await page.keyboard.press(choices[i] === 'food' ? 'Digit1' : 'Digit2');
     await page.waitForFunction((n) => window.__mmcItems.training.trainingRecord.responses.length === n, i + 1);
   }
@@ -79,14 +80,17 @@ try {
   await page.locator('[data-action="continue-adventure"]').click(); await state('TRAINING');
   await page.waitForFunction(() => window.__mmcItems.training.currentItemId);
   const resumed = await page.evaluate(() => ({ order: window.__mmcItems.training.trainingRecord.order, current: window.__mmcItems.training.currentItemId, n: window.__mmcItems.training.trainingRecord.responses.length }));
-  check('resume keeps order and continues at item 4', resumed.order.join() === order.join() && resumed.current === order[3] && resumed.n === 3);
+  check('resume keeps the presented order and continues at item 4', resumed.order.join() === order.slice(0, 4).join() && resumed.current === order[3] && resumed.n === 3, JSON.stringify(resumed));
   for (let i = 3; i < order.length; i++) {
     await page.waitForFunction((i) => window.__mmcItems.training.currentItemId === window.__mmcItems.training.trainingRecord.order[i] && !document.querySelector('[data-screen="TRAINING"] [data-classify]').disabled, i);
+    await page.waitForTimeout(300);
     if (i === 5) { const pressed = await page.evaluate(() => { const b = document.querySelector('[data-screen="TRAINING"] [data-classify="food"]'); b.click(); b.click(); return true; }); check('double click records once', pressed); }
     else await training().locator(`[data-classify="${choices[i]}"]`).click({ noWaitAfter: true });
     if (i === 5) choices[5] = 'food';
-    if (i < order.length - 1) await page.waitForFunction((n) => window.__mmcItems.training.trainingRecord.responses.length === n, i + 1);
+    await page.waitForFunction((n) => window.__mmcItems.training.trainingRecord.responses.length === n, i + 1);
   }
+  // the timed lab ends when its 30 s run out (test-only fast-forward of the active time)
+  await page.evaluate(() => { const t = window.__mmcItems.training; t.active = t.trainingRecord.timeLimitSeconds; });
   await state('TRAINING_COMPLETE');
   const saved = await page.evaluate(() => ({ items: JSON.parse(localStorage.getItem('mmc.items.v1')), sessions: JSON.parse(localStorage.getItem('mmc.sessions.v1')).sessions, id: window.__mmcUI.session.id }));
   const rec = saved.items.sessions[saved.id].training;

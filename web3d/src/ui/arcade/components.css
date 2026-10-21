@@ -166,6 +166,20 @@
 }
 .mm-progress__count { font: 700 22px/1 var(--mm-font-display); white-space: nowrap; }
 .mm-progress__count small { font-size: .7em; color: var(--mm-text-muted); }
+/* timed Training Lab (Oct 2026): a prominent countdown at the top; orange ≤ 10 s, red ≤ 5 s */
+.mm-train__timer {
+  display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 16px; border-radius: var(--mm-radius-pill);
+  background: var(--mm-surface); border: 3px solid var(--mm-ink-950); box-shadow: 0 4px 0 var(--mm-ink-950);
+  font: 700 22px/1 var(--mm-font-display); white-space: nowrap; transition: background var(--mm-dur-base), color var(--mm-dur-base);
+}
+.mm-train__timer[hidden] { display: none; }
+.mm-train__timer-label { font-size: .62em; text-transform: uppercase; letter-spacing: .06em; color: var(--mm-text-muted); }
+.mm-train__timer-value { font-size: 1.25em; font-variant-numeric: tabular-nums; min-width: 2.4ch; text-align: right; }
+.mm-train__timer.is-warn { background: #ffb547; color: var(--mm-ink-950); }
+.mm-train__timer.is-warn .mm-train__timer-label, .mm-train__timer.is-danger .mm-train__timer-label { color: inherit; }
+.mm-train__timer.is-danger { background: #ff5a4f; color: #fff; animation: mm-glow 1s ease-in-out infinite; }
+.mm-progress__segs[hidden] { display: none; }
+
 .mm-progress__segs { display: flex; gap: 3px; }
 .mm-progress__seg { width: 10px; height: 22px; border-radius: 4px; background: var(--mm-ink-700); transition: background var(--mm-dur-base); }
 .mm-progress__seg.is-done { background: var(--mm-teal-500); }

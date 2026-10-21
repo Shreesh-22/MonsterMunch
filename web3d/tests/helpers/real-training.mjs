@@ -2,14 +2,26 @@
 // genuinely trained and the KNN model is fitted from those student choices. Replaces the old
 // `setTrainingCompletion({completed:true})` fixture, which could no longer unlock the main game after training
 // became mandatory (Application only allows "begin-main-game" for sessions with real training data).
-export async function completeTrainingForTest(page, { choose = (i) => (i % 2 ? 'Digit2' : 'Digit1') } = {}) {
+export async function completeTrainingForTest(page, { choose = (i) => (i % 2 ? 'Digit2' : 'Digit1'), count = 10 } = {}) {
+  // Timed Training Lab (Oct 2026): answer `count` items through the real UI (keyboard 1 / 2), then let the 30-second
+  // clock run out (test-only fast-forward of the controller's active time, like the challenge-clock tests do).
+  // Older untimed sessions finish on their own after their fixed list.
   await page.waitForFunction(() => window.__mmcItems?.training?.currentItemId, null, { timeout: 120000 });
-  const n = await page.evaluate(() => window.__mmcItems.training.trainingRecord.order.length);
+  const timed = await page.evaluate(() => window.__mmcItems.training.timeLeft !== null);
+  const n = timed ? count : await page.evaluate(() => window.__mmcItems.training.trainingRecord.order.length);
   for (let i = await page.evaluate(() => window.__mmcItems.training.trainingRecord.responses.length); i < n; i++) {
     await page.waitForFunction((i) => window.__mmcItems.training.currentItemId === window.__mmcItems.training.trainingRecord.order[i] && !document.querySelector('[data-screen="TRAINING"] [data-classify]').disabled, i, { timeout: 120000 });
-    await page.keyboard.press(choose(i));
-    if (i < n - 1) await page.waitForFunction((k) => window.__mmcItems.training.trainingRecord.responses.length === k, i + 1, { timeout: 120000 });
+    // the timed lab ignores answers within 250 ms of a new item (double-click guard): retry until this one is counted
+    for (let tries = 0; tries < 40; tries++) {
+      await page.keyboard.press(choose(i));
+      if (!timed) break;
+      let ok = false;
+      for (let w = 0; w < 40 && !ok; w++) { ok = (await page.evaluate(() => window.__mmcItems.training.trainingRecord.responses.length)) >= i + 1; if (!ok) await page.waitForTimeout(50); }
+      if (ok) break;
+    }
+    if (!timed && i < n - 1) await page.waitForFunction((k) => window.__mmcItems.training.trainingRecord.responses.length === k, i + 1, { timeout: 120000 });
   }
+  if (timed) await page.evaluate(() => { const t = window.__mmcItems.training; t.active = t.trainingRecord.timeLimitSeconds; });
   await page.waitForFunction(() => document.querySelector('#ui').dataset.state === 'TRAINING_COMPLETE', null, { timeout: 120000 });
 }
 
