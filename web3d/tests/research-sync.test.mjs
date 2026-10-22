@@ -8,7 +8,7 @@ const storage=()=>{const m=new Map();return{m,getItem:k=>m.get(k)??null,setItem:
 const catalog=C.ItemCatalog.fromJson(JSON.parse(await readFile('public/assets/items/catalog.json','utf8'))),salt='synthetic-scope-secret-'.repeat(3),approval='isolated-approved-plan';
 const missing=C.notCollected('Not collected in this synthetic test.');
 async function database(){const db=new PGlite();await db.exec('CREATE ROLE anon NOLOGIN;CREATE ROLE authenticated NOLOGIN;CREATE ROLE service_role NOLOGIN BYPASSRLS;ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON FUNCTIONS TO anon,authenticated,service_role;');
- const names=['202610150001_research_foundation.sql','202610150002_research_access_design.sql',...['global_leaderboard','research_delivery_receipts','global_leaderboard_hardening','leaderboard_three_minute_rounds','research_ingestion_rpc','research_rpc_permissions','research_checkpoint_sync','research_event_order'].map((name,i)=>`20261018000${i+1}_${name}.sql`)];for(const n of names)await db.exec(await readFile('../supabase/migrations/'+n,'utf8'));return db;}
+ const names=['202610150001_research_foundation.sql','202610150002_research_access_design.sql',...['global_leaderboard','research_delivery_receipts','global_leaderboard_hardening','leaderboard_three_minute_rounds','research_ingestion_rpc','research_rpc_permissions','research_checkpoint_sync','research_event_order'].map((name,i)=>`20261018000${i+1}_${name}.sql`),'202610200001_simplified_research_views.sql'];for(const n of names)await db.exec(await readFile('../supabase/migrations/'+n,'utf8'));return db;}
 function fixture(sid,st=storage()){
  let counter=0;const rec=new C.ResearchRecorder(st,undefined,()=>`${sid}-event-${++counter}`),store=new C.ItemSessionStore(st,rec);
  const session={id:sid,displayName:'Synthetic Private Name',identityCollected:true,firstName:'Synthetic',lastName:'Private',checkpoint:'TRAINING',tutorialComplete:true,trainingComplete:false,lastSavedAt:new Date().toISOString()};
@@ -105,4 +105,26 @@ test('Administrator self-test mode refuses classroom grants and unverified/boole
  const response=await handler(request({selfTest:true}));assert.equal(response.status,201);const body=await response.json(),grant=await C.verifyCapability(body.capability,salt,options.approvalId);assert.equal(grant.purpose,'administrator-self-test');assert.equal(grant.administratorId,'verified-administrator');
  const denied=C.createAuthorizationHandler({...options,staff:async()=>false});assert.equal((await denied(request({selfTest:true}))).status,403);
  const missingIdentity=C.createAuthorizationHandler({...options,staff:async()=>true});assert.equal((await missingIdentity(request({selfTest:true}))).status,403);
+});
+
+test('Completed timeout automatically reaches final-results view on scheduled sync, even with zero predictions',async()=>{
+ const b=await backend();let sync,f;
+ try{
+  const grant=await b.issue();f=fixture(grant.sessionId);sync=controller(f,grant.capability,(_url,init)=>b.request(b.url+'/ingest',init));
+  f.train();f.session.checkpoint='MAIN_GAME';sync.start();await sync.tick();
+  assert.equal((await b.db.query('select count(*)::int n from mmc_research.session_results')).rows[0].n,0);
+  // Same persisted completion operations used by ItemIntegration.finishGame; no upload/export button.
+  f.store.endChallenge(f.session.id,'time',180);f.store.completeGameplay(f.session.id);
+  f.session.checkpoint='RESULTS';f.rec.transition('RESULTS',true);
+  // Real recorder debounce and ten-second sync interval; no manual flush/tick/online after completion.
+  await new Promise(resolve=>setTimeout(resolve,10_750));
+  const saved=(await b.db.query('select * from mmc_research.session_results')).rows;
+  assert.equal(saved.length,1);assert.equal(saved[0].total_predictions,0);assert.equal(saved[0].correct,0);assert.equal(saved[0].score,0);assert.ok(saved[0].completed_at);
+  assert.equal(f.store.get(f.session.id).gameplayCompletedAt,new Date(saved[0].completed_at).toISOString());
+  assert.equal((await b.db.query('select status from mmc_research.research_sessions')).rows[0].status,'completed');
+  assert.equal((await b.db.query("select count(*)::int n from mmc_research.activity_events where event_type='session_completed'")).rows[0].n,1);
+  const view=(await b.db.query('select * from public.final_game_results')).rows;
+  assert.equal(view.length,1);assert.equal(view[0].session_id,f.session.id);assert.equal(view[0].total_predictions,0);assert.ok(view[0].completed_at);
+  assert.equal(sync.outbox.read(f.session.id).entries.length,0);
+ }finally{sync?.dispose();f?.rec.dispose();await b.close();}
 });

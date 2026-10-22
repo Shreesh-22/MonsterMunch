@@ -9,6 +9,11 @@ const root = new URL('../../characters/items/', import.meta.url);
 const out = new URL('../public/assets/items/', import.meta.url);
 await mkdir(new URL('models/', out), { recursive: true });
 const meta = JSON.parse(await readFile(new URL('metadata/items.json', root), 'utf8'));
+// Oct 2026 expansion: 41 more items live in their own metadata file (items.json is never modified)
+try { const x = JSON.parse(await readFile(new URL('metadata/items_expansion.json', root), 'utf8'));
+  const have = new Set(meta.items.map((m) => m.id));
+  for (const m of x.items) { if (have.has(m.id)) throw new Error(`duplicate item id ${m.id}`); have.add(m.id); meta.items.push(m); }
+} catch (e) { if (e.code !== 'ENOENT') throw e; }
 const md5 = (b) => createHash('md5').update(b).digest('hex');
 // glTF bounds (Y-up) of the exported model: exact per-vertex AABB over the scene graph
 function bounds(buf) {

@@ -1,3 +1,4 @@
+import { selectChallengeItems } from './TrainingSelection';
 import { emitAudio } from '../audio/events';
 import { stableRecordId } from '../research/schema';
 import type { ResearchRecorder } from '../research/ResearchRecorder';
@@ -85,6 +86,8 @@ export class ItemEncounterSystem {
   readonly planner: SpawnPlanner | null;
   private seen = new Set<ItemId>();
   private trainingIds: Set<ItemId>;
+  /** The challenge items available this round (see selectChallengeItems). */
+  private roundItems: Set<ItemId>;
   private fading = new Set<FloatingItem>();
   private focus: Slot | null = null;
   private interaction: { slot: Slot; state: InteractionState; startedAt: THREE.Vector3; token: number; elapsed: number; prediction?: KNNPrediction; record?: PredictionRecord; bubble?: KnnThoughtBubble; replaying?: boolean;
@@ -142,6 +145,9 @@ export class ItemEncounterSystem {
     if (this.guide) this.group.add(this.guide.group);
     this.trainingIds = new Set(model.snapshot.examples.map((e) => e.itemId));
     const data = store.get(sessionId);
+    // this round's challenge items: up to 23 from the gameplay pool (never a training item); items already logged in
+    // this round stay available so a resumed round never loses an encounter
+    this.roundItems = new Set([...selectChallengeItems(truth, new Set(catalog.ids), this.trainingIds, `${sessionId}:${data.round ?? 0}`), ...data.encounters.map((e) => e.itemId)]);
     for (const e of data.encounters) if (e.outcome === 'fed' || e.outcome === 'left') this.seen.add(e.itemId);
     for (const p of data.predictions ?? []) this.seen.add(p.itemId);
     this.layoutSeed = store.spawnLayout(sessionId).seed;
@@ -178,8 +184,10 @@ export class ItemEncounterSystem {
   /** Unused items: not completed, not active, never a training example. */
   private pool(): ItemId[] {
     const busy = new Set(this.slots.filter((s) => s.itemId).map((s) => s.itemId!));
-    return this.catalog.ids.filter((id) => !this.seen.has(id) && !this.trainingIds.has(id) && !busy.has(id));
+    return this.catalog.ids.filter((id) => this.roundItems.has(id) && !this.seen.has(id) && !this.trainingIds.has(id) && !busy.has(id));
   }
+  /** This round's challenge items (diagnostics/tests). */
+  get challengeItems(): ItemId[] { return [...this.roundItems]; }
   get remaining(): number { return this.pool().length + this.slots.filter((s) => s.itemId).length; }
   get activeInstances(): number { return this.slots.filter((s) => s.item).length; }
   /** Active items and their positions (diagnostics/tests; no labels). */

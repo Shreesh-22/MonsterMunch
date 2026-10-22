@@ -52,7 +52,7 @@ s = await T();
 check('students can classify more than 10 items (13 recorded, plan grows with each item shown)', s.n === 13 && s.order === 14 && !s.completed, JSON.stringify(s));
 check('counter reads "Examples trained: 13"; the next item is shown at once', /Examples trained: 13/i.test(s.count ?? '') && !!s.current, JSON.stringify(s));
 const rec = await page.evaluate(() => { const r = window.__mmcItems.training.trainingRecord; return { orders: r.responses.map((x) => x.order), attempts: r.responses.map((x) => x.attempt), ids: r.responses.map((x) => x.itemId), base: r.baseCount }; });
-check('every answer saved in presentation order; answers 11–13 are numbered repeats of the same set', rec.orders.join() === [...Array(13).keys()].join() && rec.attempts.slice(0, 10).every((a) => a === 1) && rec.attempts.slice(10).every((a) => a === 2) && rec.ids.slice(10).every((id) => rec.ids.slice(0, 10).includes(id)) && rec.base === 10, JSON.stringify(rec));
+check('every answer saved in presentation order; 13 different items (no repeats while the 37-item pool lasts)', rec.orders.join() === [...Array(13).keys()].join() && rec.attempts.every((a) => a === 1) && new Set(rec.ids).size === 13 && rec.base === 37, JSON.stringify(rec));
 check('the clock never restarted per item', (await T()).left < 30, JSON.stringify(await T()));
 
 // double click guard: two presses in a row record one answer

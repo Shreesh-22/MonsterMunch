@@ -1,0 +1,8 @@
+{
+  "documentation/research/audit/20261020_cleanup_verification.json": "90e973150ea4950cfe24a82271b4c0c84e8f332866813e77a217948ed4cc4b0f",
+  "documentation/research/audit/20261020_column_classification.json": "3f9bebb2ac8b838756508eab6d37d77aaead8b0a799c2c769dbf6904b9f1b789",
+  "documentation/research/audit/20261020_database_inventory.json": "48e4c6df0e45ca14e18d8a66afe5101e0b551d8745d3a40b30ca34d23c78a55c",
+  "documentation/research/audit/20261020_workspace_comments_rollback.sql": "2968bce253f50cb3dd80517682f2b5eb71f456601f979601f307f6838202f7c1",
+  "supabase/migrations/202610200002_research_workspace_comments.sql": "0851f69feb37a3e663788eafa52093b350a66771fc8c39c13096f461aa0ffc97",
+  "supabase/queries/research_workspace.sql": "270e10813590ff4c82fa2d471438c0ca25315b8b93e706ab5c2c9242a76a926c"
+}

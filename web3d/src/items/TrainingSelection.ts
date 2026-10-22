@@ -114,3 +114,73 @@ function timedCycle(base: readonly ItemId[], k: number, seed: string): ItemId[] 
   if (list.length > 1 && list[0] === prevLast) list.push(list.shift()!);
   return list;
 }
+
+/**
+ * Item collection expansion (Oct 2026): 74 items in two SEPARATE pools, so an item a student trains on is never one
+ * of their challenge items. Training = the 12 clear originals + 25 new everyday items; gameplay = the 21 original
+ * look-alikes / tricky items (twins of training items, e.g. plastic apple vs apple) + 16 new items.
+ * (The answer key in ground_truth.json is only used to keep food / non-food balanced.)
+ */
+export const TRAINING_POOL: readonly ItemId[] = [
+  // originals (clear examples)
+  'apple', 'banana', 'carrot', 'strawberry', 'watermelon_slice', 'cheeseburger', 'pepperoni_pizza', 'chocolate_chip_cookie',
+  'teddy_bear', 'pencil', 'gray_rock', 'kitchen_sponge',
+  // new food
+  'pineapple', 'grapes', 'broccoli', 'corn_cob', 'croissant', 'pear', 'hot_dog', 'french_fries', 'pancake_stack', 'cherries',
+  // new non-food
+  'sneaker', 'umbrella', 'soccer_ball', 'hammer', 'toothbrush', 'sunglasses', 'backpack', 'scissors', 'smartphone', 'headphones',
+  'flashlight', 'padlock', 'wrench', 'toy_car', 'alarm_clock',
+];
+export const GAMEPLAY_POOL: readonly ItemId[] = [
+  // originals (look-alikes and trickier items)
+  'blue_cheese', 'butter', 'chocolate_bar', 'coconut', 'edible_mushroom', 'lemon', 'potato', 'strawberry_cupcake', 'vanilla_ice_cream', 'wrapped_candy',
+  'butter_candle', 'candy_eraser', 'chocolate_soap', 'cookies_cream_candle', 'cupcake_bath_bomb', 'lemon_soap', 'plastic_apple', 'strawberry_slime',
+  'toy_cheeseburger', 'vanilla_ice_cream_candle', 'watermelon_sponge',
+  // new food
+  'sushi_roll', 'burrito', 'waffle', 'pretzel', 'popcorn_bucket', 'avocado', 'taco', 'doughnut', 'egg',
+  // new non-food
+  'rain_boot', 'fishing_hook', 'rubber_duck', 'toy_robot', 'magnet', 'hairbrush', 'tennis_ball',
+];
+/** Timed training over the whole training pool (unseen items first; repeats only after every pool item was shown). */
+export const POOL_SELECTION_STRATEGY = 'pool-v3-timed';
+/** Items per challenge round (the leaderboard allows at most 23). */
+export const CHALLENGE_ITEMS_PER_ROUND = 23;
+
+/**
+ * First pass for the timed Training Lab: EVERY available training-pool item once, food and non-food alternating
+ * (balanced at any point in the 30 seconds), deterministic per session. Returns [] when the catalog does not contain
+ * the expansion (callers then fall back to simple-v2).
+ */
+export function selectTimedTrainingPool(truth: GroundTruth, available: ReadonlySet<ItemId>, seed: string): ItemId[] {
+  const r = rng(`${seed}:pool-v3`);
+  const ok = TRAINING_POOL.filter((id) => available.has(id) && truth.label(id));
+  if (ok.length < 20) return [];
+  const food = shuffle(ok.filter((id) => truth.label(id) === 'food'), r), non = shuffle(ok.filter((id) => truth.label(id) === 'not_food'), r);
+  const out: ItemId[] = []; let foodFirst = r() < 0.5;
+  while (food.length || non.length) {
+    const a = foodFirst ? food : non, b = foodFirst ? non : food;
+    if (a.length) out.push(a.shift()!); if (b.length) out.push(b.shift()!);
+  }
+  return out;
+}
+
+/**
+ * The challenge items for one round: up to 23 gameplay-pool items, balanced food / non-food, never an item the
+ * student trained on. Look-alike twins of items the student actually taught come first (the interesting test), the
+ * rest is a deterministic shuffle per session + round. Falls back to "every untrained catalog item" for catalogs
+ * without the expansion (the original behaviour).
+ */
+export function selectChallengeItems(truth: GroundTruth, available: ReadonlySet<ItemId>, trained: ReadonlySet<ItemId>, seed: string, count = CHALLENGE_ITEMS_PER_ROUND): ItemId[] {
+  const pool = GAMEPLAY_POOL.filter((id) => available.has(id) && !trained.has(id) && truth.label(id));
+  if (pool.length < count) return [...available].filter((id) => !trained.has(id));
+  const r = rng(`${seed}:challenge`);
+  const twins = new Set(truth.lookalikePairs.filter((p) => trained.has(p.food)).map((p) => p.lookalike));
+  const order = (ids: ItemId[]) => [...shuffle(ids.filter((id) => twins.has(id)), r), ...shuffle(ids.filter((id) => !twins.has(id)), r)];
+  const food = order(pool.filter((id) => truth.label(id) === 'food')), non = order(pool.filter((id) => truth.label(id) === 'not_food'));
+  const out: ItemId[] = [];
+  while (out.length < count && (food.length || non.length)) {   // alternate food / non-food; if one side runs out, take the other
+    const wantFood = out.length % 2 === 0; const q = wantFood ? (food.length ? food : non) : (non.length ? non : food);
+    out.push(q.shift()!);
+  }
+  return out;
+}

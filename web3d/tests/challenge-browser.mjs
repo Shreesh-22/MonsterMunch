@@ -30,9 +30,9 @@ try {
   const order = await page.evaluate(() => window.__mmcItems.training.firstPassItems);
   const truth = await page.evaluate(() => fetch('assets/items/ground_truth.json').then((r) => r.json()));
   const clearFood = ['apple', 'banana', 'carrot', 'strawberry', 'watermelon_slice', 'cheeseburger', 'pepperoni_pizza', 'chocolate_chip_cookie'], clearNon = ['teddy_bear', 'pencil', 'gray_rock', 'kitchen_sponge'];
-  check('training: balanced first pass of 10 items, 5 food / 5 not food', order.length === 10 && order.filter((id) => truth.labels[id] === 'food').length === 5);
-  check('training: clear examples first (4 + 4), then 1 tricky food + 1 tricky not-food', order.slice(0, 8).filter((id) => clearFood.includes(id)).length === 4 && order.slice(0, 8).filter((id) => clearNon.includes(id)).length === 4 && order.slice(8).every((id) => !clearFood.includes(id) && !clearNon.includes(id)), order.join());
-  check('training strategy recorded as simple-v2-timed (30-second lab)', await page.evaluate(() => window.__mmcItems.training.trainingRecord.selectionStrategy === 'simple-v2-timed' && window.__mmcItems.training.trainingRecord.timeLimitSeconds === 30));
+  check('training: first pass is the whole 37-item training pool, balanced 18 food / 19 not food', order.length === 37 && new Set(order).size === 37 && order.filter((id) => truth.labels[id] === 'food').length === 18);
+  check('training: all 12 clear originals are in the training pool', [...clearFood, ...clearNon].every((id) => order.includes(id)), order.join());
+  check('training strategy recorded as pool-v3-timed (30-second lab)', await page.evaluate(() => window.__mmcItems.training.trainingRecord.selectionStrategy === 'pool-v3-timed' && window.__mmcItems.training.trainingRecord.timeLimitSeconds === 30));
   await completeTrainingForTest(page, { choose: (i) => (truth.labels[order[i]] === 'food' ? 'Digit1' : 'Digit2') });
   check('KNN trained on the 10 real student labels, K=3', await page.evaluate(() => { const d = window.__mmcItems.store.get(window.__mmcUI.session.id); return d.knn.k === 3 && d.knn.examples.length === 10; }));
   await page.locator('[data-action="begin-main-game"]').click(); await state('MAIN_GAME'); await skipGameplayTutorial(page); await step(0.1);
@@ -42,6 +42,7 @@ try {
   check('four active items, each with a "?" badge and light beacon', await page.evaluate(() => window.__mmcItems.encounters.slots.filter((s) => s.item).every((s) => s.item.badge.visible && s.item.beaconColumn.visible && s.item.root.getObjectByName('ItemBadge')) && window.__mmcItems.encounters.activeInstances === 4));
   check('items are ~3x larger (2.25–3.75 m) and Munch is 1.5× (≈2.18 m)', await page.evaluate(() => window.__mmcItems.encounters.slots.filter((s) => s.item).every((s) => s.item.displaySize >= 2.25 && s.item.displaySize <= 3.75) && window.__mmc.munch.scale === 1.5 && Math.abs(window.__mmc.munch.height - 2.175) < 1e-6));
   check('items spawn with 1.9 m clearance on routes', await page.evaluate(() => window.__mmcItems.encounters.activeItems.every((a) => window.__mmc.grid.isWalkable(a.position.x, a.position.z, 1.9))));
+  check('gameplay pool: 23 challenge items this round, none of them a training item', await page.evaluate(() => { const e = window.__mmcItems.encounters, c = e.challengeItems, t = window.__mmcItems.training.trainingRecord.order; return c.length === 23 && c.every((id) => !t.includes(id)) && e.activeItems.every((a) => c.includes(a.itemId ?? a.id)); }));
   check('minimap shows 4 enlarged "?" markers with halos and one cyan target ring', await page.evaluate(() => { const g = [...document.querySelectorAll('.mmc-minimap .mmc-map-item')]; return g.length === 4 && g.every((x) => x.querySelector('.mmc-map-item__halo') && x.querySelector('circle:not(.mmc-map-item__halo):not(.mmc-map-item__ring)').getAttribute('r') === '3.9') && document.querySelectorAll('.mmc-minimap .mmc-map-item__ring').length === 1; }));
   await shot('hud-start');
   h = await hud(); const before = h.remaining;

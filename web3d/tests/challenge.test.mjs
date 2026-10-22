@@ -219,8 +219,8 @@ test('simpler training: exactly 10 = 4 clear food + 4 clear non-food first, then
   for (const [pool, label] of [['clearFood', 'food'], ['clearNonFood', 'not_food'], ['trickyFood', 'food'], ['trickyNonFood', 'not_food']]) assert.ok(M.SIMPLE_POOLS[pool].every((id) => truth.label(id) === label), `${pool} labels match the answer key`);
   assert.ok(seen.size >= 18, 'variety across sessions');
   assert.equal(M.SELECTION_STRATEGY, 'simple-v2');
-  // 23 encounters remain and never overlap the training set
-  const order = M.selectSimpleTrainingItems(truth, available, 'x'); assert.equal(catalog.ids.filter((id) => !order.includes(id)).length, 23);
+  // the remaining 64 items never overlap the training set (simple-v2 is now the fallback for catalogs without the expansion)
+  const order = M.selectSimpleTrainingItems(truth, available, 'x'); assert.equal(catalog.ids.filter((id) => !order.includes(id)).length, 64);
 });
 
 test('simpler training gives useful feature coverage: every feature has several distinct values in each set', () => {

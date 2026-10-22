@@ -37,12 +37,12 @@ try {
     return { count: ids.length, first, second, failed, shared: meshA.geometry === meshB.geometry && meshA.material === meshB.material, distinct: meshA !== meshB, mats, missingMat,
       truthIds: Object.keys(truthRes.labels).sort().join() === [...ids].sort().join(), urls: it.catalog.items.map((i) => i.modelUrl) };
   });
-  check('33 catalog entries', assets.count === 33);
-  check('all 33 GLBs load', assets.failed.length === 0, JSON.stringify(assets.failed));
-  check('each GLB requested once', assets.first === 33 && assets.second === 0, `${assets.first}/${assets.second}`);
+  check('74 catalog entries (Oct 2026 expansion)', assets.count === 74);
+  check('all 74 GLBs load', assets.failed.length === 0, JSON.stringify(assets.failed));
+  check('each GLB requested once', assets.first === 74 && assets.second === 0, `${assets.first}/${assets.second}`);
   check('instances share geometry/materials', assets.shared && assets.distinct);
   check('all metadata ids resolve to the answer key', assets.truthIds);
-  check('no missing materials', assets.missingMat.length === 0 && assets.mats > 33);
+  check('no missing materials', assets.missingMat.length === 0 && assets.mats > 74);
   check('model URLs never encode the answer', assets.urls.every((u) => /^assets\/items\/models\/[a-z_]+\.glb$/.test(u) && !/food/.test(u.replace(/models\/.*$/, ''))));
   // ---------------------------------------------------------------- 6-13 training
   await page.locator('#mmc-first-name').fill('Item').then(()=>page.locator('#mmc-last-name').fill('Tester')); await page.locator('#mmc-last-name').press('Enter'); await state('TUTORIAL');
@@ -62,10 +62,10 @@ try {
   check('answer not revealed before choice', !/not_food|non_food|isFood|ground.?truth|correct/i.test(view.html) && !/\b(is|=)\s*(a )?(food|not food)\b/i.test(view.text.replace(/Food or Not Food/g, '')));
   const truth = await page.evaluate(() => fetch('assets/items/ground_truth.json').then((r) => r.json()));
   const order = view.order; const food = order.filter((id) => truth.labels[id] === 'food').length;
-  check('balanced first pass (10 items, 5 food / 5 non-food); timed lab repeats this set afterwards', order.length === 10 && food === 5 && new Set(order).size === 10, `food=${food}`);
+  check('first pass = the whole 37-item training pool, no repeats, balanced (18 food / 19 non-food)', order.length === 37 && food === 18 && new Set(order).size === 37, `food=${food}`);
   const strategy = await page.evaluate(() => window.__mmcItems.training.trainingRecord.selectionStrategy);
   const clear = ['apple','banana','carrot','strawberry','watermelon_slice','cheeseburger','pepperoni_pizza','chocolate_chip_cookie','teddy_bear','pencil','gray_rock','kitchen_sponge'];
-  check('simpler training (simple-v2, timed): 8 clear examples first, then 2 moderately tricky', strategy === 'simple-v2-timed' && order.slice(0, 8).every((id) => clear.includes(id)) && order.slice(8).every((id) => !clear.includes(id)), strategy + ' ' + order.join());
+  check('pool-v3-timed: food / non-food alternate, and no tricky look-alike is in the training pool', strategy === 'pool-v3-timed' && order.slice(0, 36).every((id, i) => i % 2 || truth.labels[id] !== truth.labels[order[i + 1]]) && clear.every((id) => order.includes(id)) && !order.includes('plastic_apple'), strategy + ' ' + order.join());
   await page.evaluate(() => window.__mmcItems.training.preview.render(0.5)); await shot('training-item');
   // answer: deliberately mixed choices (including "wrong" ones) — they must be stored exactly as chosen
   const choices = order.map((id, i) => (i % 3 === 0 ? 'non-food' : 'food'));
@@ -81,7 +81,7 @@ try {
   await page.waitForFunction(() => window.__mmcItems.training.currentItemId);
   const resumed = await page.evaluate(() => ({ order: window.__mmcItems.training.trainingRecord.order, current: window.__mmcItems.training.currentItemId, n: window.__mmcItems.training.trainingRecord.responses.length }));
   check('resume keeps the presented order and continues at item 4', resumed.order.join() === order.slice(0, 4).join() && resumed.current === order[3] && resumed.n === 3, JSON.stringify(resumed));
-  for (let i = 3; i < order.length; i++) {
+  for (let i = 3; i < 10; i++) {   // answer 10 of the 37-item pool, then the clock is fast-forwarded
     await page.waitForFunction((i) => window.__mmcItems.training.currentItemId === window.__mmcItems.training.trainingRecord.order[i] && !document.querySelector('[data-screen="TRAINING"] [data-classify]').disabled, i);
     await page.waitForTimeout(300);
     if (i === 5) { const pressed = await page.evaluate(() => { const b = document.querySelector('[data-screen="TRAINING"] [data-classify="food"]'); b.click(); b.click(); return true; }); check('double click records once', pressed); }
@@ -94,7 +94,7 @@ try {
   await state('TRAINING_COMPLETE');
   const saved = await page.evaluate(() => ({ items: JSON.parse(localStorage.getItem('mmc.items.v1')), sessions: JSON.parse(localStorage.getItem('mmc.sessions.v1')).sessions, id: window.__mmcUI.session.id }));
   const rec = saved.items.sessions[saved.id].training;
-  check('student responses recorded exactly as chosen', rec.responses.map((r) => r.studentLabel).join() === choices.join() && rec.responses.length === 10);
+  check('student responses recorded exactly as chosen', rec.responses.map((r) => r.studentLabel).join() === choices.slice(0, 10).join() && rec.responses.length === 10);
   check('responses keep order, ids and features shown', rec.responses.every((r, i) => r.order === i && r.itemId === order[i] && r.featuresShown && r.featuresShown.smell));
   check('training completion saved', rec.completed && saved.sessions.find((s) => s.id === saved.id).trainingComplete === true);
   check('completion screen reports the example count', /10 examples/.test(await page.locator('[data-screen="TRAINING_COMPLETE"]').innerText()));

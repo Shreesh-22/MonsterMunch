@@ -4,6 +4,27 @@
  "units": "metres",
  "items": [
   {
+   "id": "alarm_clock",
+   "displayName": "Alarm Clock",
+   "modelUrl": "assets/items/models/alarm_clock.glb",
+   "bytes": 46316,
+   "triangles": 2352,
+   "materialCount": 4,
+   "dimensionsM": {
+    "width": 0.1009,
+    "height": 0.1237,
+    "depth": 0.0428
+   },
+   "description": "A round blue alarm clock with a white face, black hands, two silver bells and little legs.",
+   "features": {
+    "smell": "Plastic, metal",
+    "texture": "Smooth, hard",
+    "softness": "Hard",
+    "color": "Blue, white and silver",
+    "shape": "Round with two bells on top"
+   }
+  },
+  {
    "id": "apple",
    "displayName": "Apple",
    "modelUrl": "assets/items/models/apple.glb",
@@ -22,6 +43,48 @@
     "softness": "Firm",
     "color": "Red with green leaf",
     "shape": "Round with a dimpled top"
+   }
+  },
+  {
+   "id": "avocado",
+   "displayName": "Avocado (halved)",
+   "modelUrl": "assets/items/models/avocado.glb",
+   "bytes": 61720,
+   "triangles": 3076,
+   "materialCount": 4,
+   "dimensionsM": {
+    "width": 0.093,
+    "height": 0.0491,
+    "depth": 0.072
+   },
+   "description": "Half an avocado lying cut-side up: dark bumpy skin, pale green flesh and a round brown pit.",
+   "features": {
+    "smell": "Mild, fresh, nutty",
+    "texture": "Creamy flesh, bumpy skin, hard pit",
+    "softness": "Soft flesh, hard pit",
+    "color": "Dark green skin, light green flesh, brown pit",
+    "shape": "Pear-shaped half with a ball"
+   }
+  },
+  {
+   "id": "backpack",
+   "displayName": "Backpack",
+   "modelUrl": "assets/items/models/backpack.glb",
+   "bytes": 56528,
+   "triangles": 2912,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.2742,
+    "height": 0.3659,
+    "depth": 0.2086
+   },
+   "description": "A red school backpack with a dark front pocket, zipper and two shoulder straps.",
+   "features": {
+    "smell": "Fabric",
+    "texture": "Soft woven fabric",
+    "softness": "Soft",
+    "color": "Red and dark blue",
+    "shape": "Rounded box with straps"
    }
   },
   {
@@ -64,6 +127,48 @@
     "softness": "Medium-soft",
     "color": "Cream with blue veins",
     "shape": "Triangular wedge"
+   }
+  },
+  {
+   "id": "broccoli",
+   "displayName": "Broccoli",
+   "modelUrl": "assets/items/models/broccoli.glb",
+   "bytes": 82008,
+   "triangles": 3216,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.0985,
+    "height": 0.1141,
+    "depth": 0.0991
+   },
+   "description": "A head of broccoli: a pale green stalk topped with bumpy dark-green florets.",
+   "features": {
+    "smell": "Fresh, grassy",
+    "texture": "Bumpy florets, crunchy stalk",
+    "softness": "Firm",
+    "color": "Dark and light green",
+    "shape": "Little tree shape"
+   }
+  },
+  {
+   "id": "burrito",
+   "displayName": "Burrito",
+   "modelUrl": "assets/items/models/burrito.glb",
+   "bytes": 164812,
+   "triangles": 3392,
+   "materialCount": 7,
+   "dimensionsM": {
+    "width": 0.169,
+    "height": 0.0647,
+    "depth": 0.0724
+   },
+   "description": "A rolled flour tortilla half-wrapped in crinkly foil, with rice, beans, lettuce and tomato at the open end.",
+   "features": {
+    "smell": "Savory, spicy",
+    "texture": "Soft tortilla, mixed fillings",
+    "softness": "Soft",
+    "color": "Pale tortilla, silver foil, colourful filling",
+    "shape": "Long rounded roll"
    }
   },
   {
@@ -172,6 +277,27 @@
    }
   },
   {
+   "id": "cherries",
+   "displayName": "Cherries",
+   "modelUrl": "assets/items/models/cherries.glb",
+   "bytes": 64844,
+   "triangles": 3392,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.0496,
+    "height": 0.0777,
+    "depth": 0.0253
+   },
+   "description": "Two shiny red cherries joined by long green stems with a small leaf.",
+   "features": {
+    "smell": "Sweet, fruity",
+    "texture": "Smooth, glossy, juicy",
+    "softness": "Soft",
+    "color": "Deep red with green stems",
+    "shape": "Two small spheres on stems"
+   }
+  },
+  {
    "id": "chocolate_bar",
    "displayName": "Chocolate Bar",
    "modelUrl": "assets/items/models/chocolate_bar.glb",
@@ -277,6 +403,48 @@
    }
   },
   {
+   "id": "corn_cob",
+   "displayName": "Corn on the Cob",
+   "modelUrl": "assets/items/models/corn_cob.glb",
+   "bytes": 60764,
+   "triangles": 3192,
+   "materialCount": 2,
+   "dimensionsM": {
+    "width": 0.206,
+    "height": 0.0908,
+    "depth": 0.0872
+   },
+   "description": "An ear of corn with rows of yellow kernels, its green husk leaves peeled back from the stalk.",
+   "features": {
+    "smell": "Sweet, grassy",
+    "texture": "Bumpy rows of kernels",
+    "softness": "Firm",
+    "color": "Yellow with green husk",
+    "shape": "Long cylinder with leaves"
+   }
+  },
+  {
+   "id": "croissant",
+   "displayName": "Croissant",
+   "modelUrl": "assets/items/models/croissant.glb",
+   "bytes": 56700,
+   "triangles": 2640,
+   "materialCount": 2,
+   "dimensionsM": {
+    "width": 0.1316,
+    "height": 0.0538,
+    "depth": 0.0681
+   },
+   "description": "A flaky golden crescent-shaped pastry with darker layered ridges.",
+   "features": {
+    "smell": "Buttery, baked",
+    "texture": "Flaky, crispy outside, soft inside",
+    "softness": "Soft",
+    "color": "Golden brown",
+    "shape": "Crescent"
+   }
+  },
+  {
    "id": "cupcake_bath_bomb",
    "displayName": "Cupcake Bath Bomb",
    "modelUrl": "assets/items/models/cupcake_bath_bomb.glb",
@@ -295,6 +463,27 @@
     "softness": "Hard, crumbly",
     "color": "Pink and white",
     "shape": "Domed cylinder"
+   }
+  },
+  {
+   "id": "doughnut",
+   "displayName": "Doughnut",
+   "modelUrl": "assets/items/models/doughnut.glb",
+   "bytes": 79484,
+   "triangles": 3393,
+   "materialCount": 5,
+   "dimensionsM": {
+    "width": 0.0942,
+    "height": 0.031,
+    "depth": 0.0944
+   },
+   "description": "A ring doughnut with pink icing and rainbow sprinkles.",
+   "features": {
+    "smell": "Sweet, sugary, fried dough",
+    "texture": "Soft, squishy, sticky icing",
+    "softness": "Soft",
+    "color": "Pink icing, golden dough",
+    "shape": "Ring (torus)"
    }
   },
   {
@@ -319,6 +508,111 @@
    }
   },
   {
+   "id": "egg",
+   "displayName": "Egg",
+   "modelUrl": "assets/items/models/egg.glb",
+   "bytes": 26576,
+   "triangles": 1408,
+   "materialCount": 1,
+   "dimensionsM": {
+    "width": 0.0433,
+    "height": 0.0562,
+    "depth": 0.0433
+   },
+   "description": "A smooth white egg in its shell.",
+   "features": {
+    "smell": "Neutral (none through the shell)",
+    "texture": "Smooth, hard shell",
+    "softness": "Hard shell",
+    "color": "White",
+    "shape": "Oval"
+   }
+  },
+  {
+   "id": "fishing_hook",
+   "displayName": "Fishing Hook",
+   "modelUrl": "assets/items/models/fishing_hook.glb",
+   "bytes": 46564,
+   "triangles": 2160,
+   "materialCount": 4,
+   "dimensionsM": {
+    "width": 0.0988,
+    "height": 0.0685,
+    "depth": 0.031
+   },
+   "description": "A small steel fishing hook tied by a thin line to a red-and-white bobber.",
+   "features": {
+    "smell": "Metal, plastic",
+    "texture": "Sharp hook, smooth bobber",
+    "softness": "Hard",
+    "color": "Silver, red and white",
+    "shape": "J-shaped hook and a ball"
+   }
+  },
+  {
+   "id": "flashlight",
+   "displayName": "Flashlight",
+   "modelUrl": "assets/items/models/flashlight.glb",
+   "bytes": 25128,
+   "triangles": 1104,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.1846,
+    "height": 0.05,
+    "depth": 0.05
+   },
+   "description": "A yellow flashlight with a black head, a glowing lens and a switch on top.",
+   "features": {
+    "smell": "Plastic, metal",
+    "texture": "Smooth, hard",
+    "softness": "Hard",
+    "color": "Yellow and black",
+    "shape": "Cylinder with a wider head"
+   }
+  },
+  {
+   "id": "french_fries",
+   "displayName": "French Fries",
+   "modelUrl": "assets/items/models/french_fries.glb",
+   "bytes": 63700,
+   "triangles": 1028,
+   "materialCount": 4,
+   "dimensionsM": {
+    "width": 0.0939,
+    "height": 0.1185,
+    "depth": 0.0469
+   },
+   "description": "Thin golden potato fries standing up in a red-and-yellow paper carton.",
+   "features": {
+    "smell": "Salty, fried potato",
+    "texture": "Crispy outside, soft inside",
+    "softness": "Medium",
+    "color": "Golden fries, red carton",
+    "shape": "Bundle of sticks in a box"
+   }
+  },
+  {
+   "id": "grapes",
+   "displayName": "Grapes",
+   "modelUrl": "assets/items/models/grapes.glb",
+   "bytes": 66496,
+   "triangles": 3390,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.0923,
+    "height": 0.1276,
+    "depth": 0.0977
+   },
+   "description": "A bunch of round purple grapes hanging from a woody stem, with one green leaf.",
+   "features": {
+    "smell": "Sweet, fruity",
+    "texture": "Smooth, juicy",
+    "softness": "Soft",
+    "color": "Purple",
+    "shape": "Cluster of small spheres"
+   }
+  },
+  {
    "id": "gray_rock",
    "displayName": "Gray Rock",
    "modelUrl": "assets/items/models/gray_rock.glb",
@@ -337,6 +631,90 @@
     "softness": "Very hard",
     "color": "Grey",
     "shape": "Lumpy oval"
+   }
+  },
+  {
+   "id": "hairbrush",
+   "displayName": "Hairbrush",
+   "modelUrl": "assets/items/models/hairbrush.glb",
+   "bytes": 48484,
+   "triangles": 2300,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.2026,
+    "height": 0.03,
+    "depth": 0.064
+   },
+   "description": "A purple paddle hairbrush with a black cushion and white-tipped bristles.",
+   "features": {
+    "smell": "Plastic",
+    "texture": "Smooth handle, bristly pad",
+    "softness": "Hard handle, springy bristles",
+    "color": "Purple, black and white",
+    "shape": "Oval head on a handle"
+   }
+  },
+  {
+   "id": "hammer",
+   "displayName": "Hammer",
+   "modelUrl": "assets/items/models/hammer.glb",
+   "bytes": 27412,
+   "triangles": 1212,
+   "materialCount": 4,
+   "dimensionsM": {
+    "width": 0.2793,
+    "height": 0.0346,
+    "depth": 0.146
+   },
+   "description": "A hammer with a wooden handle, a green rubber grip and a steel head with a curved claw.",
+   "features": {
+    "smell": "Wood, metal",
+    "texture": "Smooth wood, cold hard metal",
+    "softness": "Very hard",
+    "color": "Brown, green and silver",
+    "shape": "Handle with a T-shaped head"
+   }
+  },
+  {
+   "id": "headphones",
+   "displayName": "Headphones",
+   "modelUrl": "assets/items/models/headphones.glb",
+   "bytes": 61520,
+   "triangles": 3388,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.2097,
+    "height": 0.1501,
+    "depth": 0.0741
+   },
+   "description": "Over-ear headphones: a white headband with pink-trimmed ear cups and soft grey cushions.",
+   "features": {
+    "smell": "Plastic, foam",
+    "texture": "Smooth plastic, soft cushions",
+    "softness": "Medium",
+    "color": "White, pink and grey",
+    "shape": "Arch with two round cups"
+   }
+  },
+  {
+   "id": "hot_dog",
+   "displayName": "Hot Dog",
+   "modelUrl": "assets/items/models/hot_dog.glb",
+   "bytes": 52056,
+   "triangles": 2948,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.1748,
+    "height": 0.0517,
+    "depth": 0.0665
+   },
+   "description": "A sausage in a soft long bun with a zig-zag of yellow mustard.",
+   "features": {
+    "smell": "Savory, smoky, bready",
+    "texture": "Soft bun, juicy sausage",
+    "softness": "Soft",
+    "color": "Tan bun, red-brown sausage, yellow mustard",
+    "shape": "Long rounded bun"
    }
   },
   {
@@ -403,6 +781,90 @@
    }
   },
   {
+   "id": "magnet",
+   "displayName": "Magnet",
+   "modelUrl": "assets/items/models/magnet.glb",
+   "bytes": 32612,
+   "triangles": 564,
+   "materialCount": 2,
+   "dimensionsM": {
+    "width": 0.0765,
+    "height": 0.0202,
+    "depth": 0.0733
+   },
+   "description": "A red horseshoe magnet with silver tips.",
+   "features": {
+    "smell": "Metal",
+    "texture": "Smooth, cold, hard",
+    "softness": "Very hard",
+    "color": "Red with silver tips",
+    "shape": "U-shape"
+   }
+  },
+  {
+   "id": "padlock",
+   "displayName": "Padlock",
+   "modelUrl": "assets/items/models/padlock.glb",
+   "bytes": 32268,
+   "triangles": 1616,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.05,
+    "height": 0.0825,
+    "depth": 0.0245
+   },
+   "description": "A brass padlock with a shiny steel shackle and a keyhole.",
+   "features": {
+    "smell": "Metal",
+    "texture": "Smooth, cold, heavy",
+    "softness": "Very hard",
+    "color": "Gold and silver",
+    "shape": "Block with a U-shaped loop"
+   }
+  },
+  {
+   "id": "pancake_stack",
+   "displayName": "Pancake Stack",
+   "modelUrl": "assets/items/models/pancake_stack.glb",
+   "bytes": 77724,
+   "triangles": 3388,
+   "materialCount": 5,
+   "dimensionsM": {
+    "width": 0.1387,
+    "height": 0.0658,
+    "depth": 0.1387
+   },
+   "description": "Four fluffy pancakes on a white plate, topped with a pat of butter and dripping syrup.",
+   "features": {
+    "smell": "Sweet, buttery, maple",
+    "texture": "Soft, fluffy, sticky syrup",
+    "softness": "Soft",
+    "color": "Golden brown with dark syrup",
+    "shape": "Stack of round discs"
+   }
+  },
+  {
+   "id": "pear",
+   "displayName": "Pear",
+   "modelUrl": "assets/items/models/pear.glb",
+   "bytes": 48716,
+   "triangles": 2504,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.0758,
+    "height": 0.1333,
+    "depth": 0.0767
+   },
+   "description": "A green pear with a wide bottom, narrow top, a brown stem and a leaf.",
+   "features": {
+    "smell": "Sweet, fresh, fruity",
+    "texture": "Smooth skin, juicy inside",
+    "softness": "Firm",
+    "color": "Light green",
+    "shape": "Teardrop / bell shape"
+   }
+  },
+  {
    "id": "pencil",
    "displayName": "Pencil",
    "modelUrl": "assets/items/models/pencil.glb",
@@ -445,6 +907,27 @@
    }
   },
   {
+   "id": "pineapple",
+   "displayName": "Pineapple",
+   "modelUrl": "assets/items/models/pineapple.glb",
+   "bytes": 72636,
+   "triangles": 2920,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.116,
+    "height": 0.251,
+    "depth": 0.1216
+   },
+   "description": "A golden pineapple with a diamond-patterned, bumpy skin and a spiky crown of green leaves.",
+   "features": {
+    "smell": "Sweet, tropical",
+    "texture": "Rough, bumpy, prickly skin",
+    "softness": "Firm",
+    "color": "Golden yellow with green leaves",
+    "shape": "Tall oval with a leafy crown"
+   }
+  },
+  {
    "id": "plastic_apple",
    "displayName": "Plastic Apple",
    "modelUrl": "assets/items/models/plastic_apple.glb",
@@ -466,6 +949,27 @@
    }
   },
   {
+   "id": "popcorn_bucket",
+   "displayName": "Popcorn Bucket",
+   "modelUrl": "assets/items/models/popcorn_bucket.glb",
+   "bytes": 95116,
+   "triangles": 3394,
+   "materialCount": 4,
+   "dimensionsM": {
+    "width": 0.1322,
+    "height": 0.1557,
+    "depth": 0.1288
+   },
+   "description": "A red-and-white striped paper bucket overflowing with fluffy popcorn.",
+   "features": {
+    "smell": "Buttery, salty",
+    "texture": "Light, fluffy, crunchy",
+    "softness": "Soft",
+    "color": "White popcorn, red and white stripes",
+    "shape": "Tapered bucket heaped on top"
+   }
+  },
+  {
    "id": "potato",
    "displayName": "Potato",
    "modelUrl": "assets/items/models/potato.glb",
@@ -484,6 +988,153 @@
     "softness": "Firm",
     "color": "Tan / light brown",
     "shape": "Lumpy oval"
+   }
+  },
+  {
+   "id": "pretzel",
+   "displayName": "Pretzel",
+   "modelUrl": "assets/items/models/pretzel.glb",
+   "bytes": 77008,
+   "triangles": 3394,
+   "materialCount": 2,
+   "dimensionsM": {
+    "width": 0.1287,
+    "height": 0.0287,
+    "depth": 0.1064
+   },
+   "description": "A twisted brown pretzel knot sprinkled with coarse white salt.",
+   "features": {
+    "smell": "Salty, baked bread",
+    "texture": "Smooth shiny crust, chewy",
+    "softness": "Firm",
+    "color": "Dark brown with white salt",
+    "shape": "Twisted knot"
+   }
+  },
+  {
+   "id": "rain_boot",
+   "displayName": "Rain Boot",
+   "modelUrl": "assets/items/models/rain_boot.glb",
+   "bytes": 64936,
+   "triangles": 3392,
+   "materialCount": 2,
+   "dimensionsM": {
+    "width": 0.1851,
+    "height": 0.2917,
+    "depth": 0.0932
+   },
+   "description": "A tall glossy yellow rubber rain boot with a dark sole and a pull tab.",
+   "features": {
+    "smell": "Rubber",
+    "texture": "Smooth, glossy, bendy rubber",
+    "softness": "Medium",
+    "color": "Bright yellow with a dark sole",
+    "shape": "Tall boot"
+   }
+  },
+  {
+   "id": "rubber_duck",
+   "displayName": "Rubber Duck",
+   "modelUrl": "assets/items/models/rubber_duck.glb",
+   "bytes": 67824,
+   "triangles": 3390,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.1053,
+    "height": 0.0949,
+    "depth": 0.0751
+   },
+   "description": "A yellow rubber bath duck with an orange beak and black eyes.",
+   "features": {
+    "smell": "Rubber",
+    "texture": "Smooth, glossy, squishy",
+    "softness": "Slightly squishy",
+    "color": "Bright yellow with orange beak",
+    "shape": "Duck shape"
+   }
+  },
+  {
+   "id": "scissors",
+   "displayName": "Scissors",
+   "modelUrl": "assets/items/models/scissors.glb",
+   "bytes": 21436,
+   "triangles": 984,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.1656,
+    "height": 0.0131,
+    "depth": 0.079
+   },
+   "description": "A pair of steel scissors with orange plastic loop handles.",
+   "features": {
+    "smell": "Metal, plastic",
+    "texture": "Smooth, hard, sharp blades",
+    "softness": "Hard",
+    "color": "Silver and orange",
+    "shape": "Two blades with two loops"
+   }
+  },
+  {
+   "id": "smartphone",
+   "displayName": "Smartphone",
+   "modelUrl": "assets/items/models/smartphone.glb",
+   "bytes": 15268,
+   "triangles": 520,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.072,
+    "height": 0.0093,
+    "depth": 0.15
+   },
+   "description": "A thin dark smartphone with a glowing blue touch screen.",
+   "features": {
+    "smell": "No smell",
+    "texture": "Smooth glass and metal",
+    "softness": "Hard",
+    "color": "Black with a bright blue screen",
+    "shape": "Thin rounded rectangle"
+   }
+  },
+  {
+   "id": "sneaker",
+   "displayName": "Sneaker",
+   "modelUrl": "assets/items/models/sneaker.glb",
+   "bytes": 70628,
+   "triangles": 3392,
+   "materialCount": 4,
+   "dimensionsM": {
+    "width": 0.27,
+    "height": 0.1092,
+    "depth": 0.0916
+   },
+   "description": "A blue running shoe with a thick white rubber sole, orange side stripe and white laces.",
+   "features": {
+    "smell": "Rubber, fabric",
+    "texture": "Soft fabric, bendy rubber sole",
+    "softness": "Medium",
+    "color": "Blue, white and orange",
+    "shape": "Long low shoe"
+   }
+  },
+  {
+   "id": "soccer_ball",
+   "displayName": "Soccer Ball",
+   "modelUrl": "assets/items/models/soccer_ball.glb",
+   "bytes": 42004,
+   "triangles": 1920,
+   "materialCount": 2,
+   "dimensionsM": {
+    "width": 0.2155,
+    "height": 0.2167,
+    "depth": 0.2156
+   },
+   "description": "A classic black-and-white soccer ball with pentagon patches.",
+   "features": {
+    "smell": "Rubber, leather",
+    "texture": "Smooth, firm, bouncy",
+    "softness": "Firm and bouncy",
+    "color": "Black and white",
+    "shape": "Sphere"
    }
   },
   {
@@ -550,6 +1201,69 @@
    }
   },
   {
+   "id": "sunglasses",
+   "displayName": "Sunglasses",
+   "modelUrl": "assets/items/models/sunglasses.glb",
+   "bytes": 58928,
+   "triangles": 3500,
+   "materialCount": 2,
+   "dimensionsM": {
+    "width": 0.1381,
+    "height": 0.0526,
+    "depth": 0.1345
+   },
+   "description": "A pair of black-framed sunglasses with dark round lenses and folded-open arms.",
+   "features": {
+    "smell": "Plastic",
+    "texture": "Smooth, hard, glossy lenses",
+    "softness": "Hard",
+    "color": "Black with dark blue lenses",
+    "shape": "Two circles joined by a bridge"
+   }
+  },
+  {
+   "id": "sushi_roll",
+   "displayName": "Sushi Roll",
+   "modelUrl": "assets/items/models/sushi_roll.glb",
+   "bytes": 44884,
+   "triangles": 2520,
+   "materialCount": 4,
+   "dimensionsM": {
+    "width": 0.0859,
+    "height": 0.0314,
+    "depth": 0.0459
+   },
+   "description": "Two pieces of maki sushi: white rice wrapped in dark seaweed with salmon and cucumber in the middle.",
+   "features": {
+    "smell": "Fresh, mild, ocean-like",
+    "texture": "Sticky rice, soft fish",
+    "softness": "Soft",
+    "color": "White rice, dark green seaweed, orange salmon",
+    "shape": "Short cylinders"
+   }
+  },
+  {
+   "id": "taco",
+   "displayName": "Taco",
+   "modelUrl": "assets/items/models/taco.glb",
+   "bytes": 99204,
+   "triangles": 3392,
+   "materialCount": 5,
+   "dimensionsM": {
+    "width": 0.0732,
+    "height": 0.0653,
+    "depth": 0.0893
+   },
+   "description": "A crunchy folded taco shell filled with meat, lettuce, tomato and cheese.",
+   "features": {
+    "smell": "Savory, spicy",
+    "texture": "Crunchy shell, soft filling",
+    "softness": "Medium",
+    "color": "Golden shell, colourful filling",
+    "shape": "Folded half-circle"
+   }
+  },
+  {
    "id": "teddy_bear",
    "displayName": "Teddy Bear",
    "modelUrl": "assets/items/models/teddy_bear.glb",
@@ -571,6 +1285,69 @@
    }
   },
   {
+   "id": "tennis_ball",
+   "displayName": "Tennis Ball",
+   "modelUrl": "assets/items/models/tennis_ball.glb",
+   "bytes": 63540,
+   "triangles": 3394,
+   "materialCount": 2,
+   "dimensionsM": {
+    "width": 0.07,
+    "height": 0.0669,
+    "depth": 0.07
+   },
+   "description": "A fuzzy yellow-green tennis ball with a curved white seam.",
+   "features": {
+    "smell": "Rubber, felt",
+    "texture": "Fuzzy felt, bouncy",
+    "softness": "Firm and bouncy",
+    "color": "Yellow-green",
+    "shape": "Sphere"
+   }
+  },
+  {
+   "id": "toothbrush",
+   "displayName": "Toothbrush",
+   "modelUrl": "assets/items/models/toothbrush.glb",
+   "bytes": 36576,
+   "triangles": 1320,
+   "materialCount": 4,
+   "dimensionsM": {
+    "width": 0.1687,
+    "height": 0.0215,
+    "depth": 0.01
+   },
+   "description": "A blue plastic toothbrush with a lime grip and white and blue bristles.",
+   "features": {
+    "smell": "Minty plastic",
+    "texture": "Smooth handle, stiff bristles",
+    "softness": "Hard handle, bristly head",
+    "color": "Blue, lime green and white",
+    "shape": "Long thin stick with bristles"
+   }
+  },
+  {
+   "id": "toy_car",
+   "displayName": "Toy Car",
+   "modelUrl": "assets/items/models/toy_car.glb",
+   "bytes": 64544,
+   "triangles": 3382,
+   "materialCount": 4,
+   "dimensionsM": {
+    "width": 0.1099,
+    "height": 0.055,
+    "depth": 0.0634
+   },
+   "description": "A shiny red toy car with blue windows, black tyres and silver hubcaps.",
+   "features": {
+    "smell": "Plastic",
+    "texture": "Smooth, glossy, hard",
+    "softness": "Hard",
+    "color": "Bright red",
+    "shape": "Small car shape"
+   }
+  },
+  {
    "id": "toy_cheeseburger",
    "displayName": "Toy Cheeseburger",
    "modelUrl": "assets/items/models/toy_cheeseburger.glb",
@@ -589,6 +1366,48 @@
     "softness": "Hard",
     "color": "Bright tan, brown, yellow and green",
     "shape": "Stacked round layers"
+   }
+  },
+  {
+   "id": "toy_robot",
+   "displayName": "Toy Robot",
+   "modelUrl": "assets/items/models/toy_robot.glb",
+   "bytes": 20912,
+   "triangles": 908,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.08,
+    "height": 0.1555,
+    "depth": 0.0355
+   },
+   "description": "A boxy silver toy robot with blue arms and legs, red glowing eyes and an antenna.",
+   "features": {
+    "smell": "Metal, plastic",
+    "texture": "Smooth, hard",
+    "softness": "Hard",
+    "color": "Silver and blue",
+    "shape": "Blocky figure"
+   }
+  },
+  {
+   "id": "umbrella",
+   "displayName": "Umbrella",
+   "modelUrl": "assets/items/models/umbrella.glb",
+   "bytes": 68932,
+   "triangles": 3392,
+   "materialCount": 4,
+   "dimensionsM": {
+    "width": 0.8357,
+    "height": 0.8767,
+    "depth": 0.8357
+   },
+   "description": "An open umbrella with alternating teal and yellow panels, a chrome shaft and a black J-shaped handle.",
+   "features": {
+    "smell": "No smell",
+    "texture": "Smooth nylon canopy, hard handle",
+    "softness": "Hard frame, flexible canopy",
+    "color": "Teal and yellow",
+    "shape": "Dome on a stick"
    }
   },
   {
@@ -631,6 +1450,27 @@
     "softness": "Hard",
     "color": "Cream white wax in a pale glass dish",
     "shape": "Spiral swirl in a dish"
+   }
+  },
+  {
+   "id": "waffle",
+   "displayName": "Waffle",
+   "modelUrl": "assets/items/models/waffle.glb",
+   "bytes": 43560,
+   "triangles": 2196,
+   "materialCount": 3,
+   "dimensionsM": {
+    "width": 0.1182,
+    "height": 0.0225,
+    "depth": 0.1182
+   },
+   "description": "A round golden waffle with a deep square grid pattern and a pat of butter.",
+   "features": {
+    "smell": "Sweet, buttery, baked",
+    "texture": "Crispy grid, soft inside",
+    "softness": "Medium",
+    "color": "Golden brown",
+    "shape": "Flat round disc with a grid"
    }
   },
   {
@@ -694,6 +1534,27 @@
     "softness": "Hard",
     "color": "Pink with white stripes",
     "shape": "Oval with twisted ends"
+   }
+  },
+  {
+   "id": "wrench",
+   "displayName": "Wrench",
+   "modelUrl": "assets/items/models/wrench.glb",
+   "bytes": 16980,
+   "triangles": 780,
+   "materialCount": 1,
+   "dimensionsM": {
+    "width": 0.1957,
+    "height": 0.0067,
+    "depth": 0.036
+   },
+   "description": "A flat steel wrench with an open jaw at one end and a ring at the other.",
+   "features": {
+    "smell": "Metal, oil",
+    "texture": "Smooth, cold, hard",
+    "softness": "Very hard",
+    "color": "Silver",
+    "shape": "Long flat bar with ends"
    }
   }
  ]

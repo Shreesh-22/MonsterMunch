@@ -6,7 +6,7 @@ import type { ItemAssetLibrary } from './ItemAssetLibrary';
 import type { GroundTruth } from './GroundTruth';
 import type { ItemSessionStore } from './ItemSessionStore';
 import { ItemPreview } from './ItemPreview';
-import { DEFAULT_SELECTION, TIMED_SELECTION_STRATEGY, TRAINING_TIME_LIMIT_SECONDS, selectSimpleTrainingItems, timedTrainingItem, type SelectionConfig } from './TrainingSelection';
+import { DEFAULT_SELECTION, POOL_SELECTION_STRATEGY, TIMED_SELECTION_STRATEGY, TRAINING_TIME_LIMIT_SECONDS, selectSimpleTrainingItems, selectTimedTrainingPool, timedTrainingItem, type SelectionConfig } from './TrainingSelection';
 import { FEATURE_KEYS, type ItemFeatures, type ItemId, type TrainingRecord } from './types';
 
 /** Student-friendly labels for the feature cards (middle-school wording). */
@@ -133,9 +133,13 @@ export class TrainingController {
     if (!record || record.order.some((id) => !available.has(id))) {
       // new sessions: the timed lab. The first pass is the usual balanced set; it is stored as the first `baseCount`
       // plan entries as items are shown, so the plan always equals what was actually presented.
-      const base = selectSimpleTrainingItems(this.truth, available, sessionId);
+      // Oct 2026: the whole training pool (37 items) in a balanced food / non-food order, so students see as many
+      // DIFFERENT items as they can in 30 s; catalogs without the expansion fall back to the 10-item simple-v2 set
+      const pool = selectTimedTrainingPool(this.truth, available, sessionId);
+      const strategy = pool.length ? POOL_SELECTION_STRATEGY : TIMED_SELECTION_STRATEGY;
+      const base = pool.length ? pool : selectSimpleTrainingItems(this.truth, available, sessionId);
       this.baseBySession.set(sessionId, base);
-      record = this.store.startTraining(sessionId, [base[0]], TIMED_SELECTION_STRATEGY, { timeLimitSeconds: TRAINING_TIME_LIMIT_SECONDS, baseCount: base.length });
+      record = this.store.startTraining(sessionId, [base[0]], strategy, { timeLimitSeconds: TRAINING_TIME_LIMIT_SECONDS, baseCount: base.length });
     }
     this.record = record;
     if (record.timeLimitSeconds !== undefined) {
@@ -157,7 +161,11 @@ export class TrainingController {
   /** The session's first-pass set (recomputed deterministically after a reload). */
   private base(sessionId: string): ItemId[] {
     let b = this.baseBySession.get(sessionId);
-    if (!b) { b = selectSimpleTrainingItems(this.truth, new Set(this.catalog.ids), sessionId); this.baseBySession.set(sessionId, b); }
+    if (!b) {   // sessions keep the selection they started with (older timed sessions used simple-v2)
+      const available = new Set(this.catalog.ids);
+      b = this.record?.selectionStrategy === POOL_SELECTION_STRATEGY ? selectTimedTrainingPool(this.truth, available, sessionId) : selectSimpleTrainingItems(this.truth, available, sessionId);
+      this.baseBySession.set(sessionId, b);
+    }
     return b;
   }
   private show(index: number, instruction?: string): void {

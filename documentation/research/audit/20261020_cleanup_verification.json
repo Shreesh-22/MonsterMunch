@@ -1,0 +1,47 @@
+{
+  "columns_unchanged": true,
+  "constraints_unchanged": true,
+  "indexes_unchanged": true,
+  "functions_unchanged": true,
+  "policies_unchanged": true,
+  "view_definitions_unchanged": true,
+  "objects_permissions_rls_unchanged": true,
+  "all_15_app_tables_data_unchanged": true,
+  "view_counts": {
+    "final_game_results": 0,
+    "gameplay_decisions": 4,
+    "knn_models_summary": 1,
+    "student_sessions": 1,
+    "training_lab_results": 10
+  },
+  "api_denials": {
+    "final_game_results": 401,
+    "gameplay_decisions": 401,
+    "knn_models_summary": 401,
+    "student_sessions": 401,
+    "training_lab_results": 401
+  },
+  "leaderboard_read_status": 200,
+  "metadata_labels": {
+    "mmc_identity.session_identity": "C - Identity. Separately restricted identity mapping; identity uploads remain excluded. Never join names into public research views.",
+    "mmc_ingestion.capability_budgets": "E - Internal security. Registered session capabilities, expiry, revocation and attempt budgets; never research analysis data.",
+    "mmc_leaderboard.entries": "D - Leaderboard. Leaderboard round records with generated pseudonyms, arcade scores and submission idempotency metadata.",
+    "mmc_leaderboard.rate_events": "D - Leaderboard. Leaderboard abuse-limiting events; not research behavior observations.",
+    "mmc_research.activity_events": "B - Research source. Prospective behavior event timeline with original order and event-specific observations.",
+    "mmc_research.encounters": "B - Research source. Per-encounter lifecycle and optional decisions/outcomes; repeated items are separate encounters.",
+    "mmc_research.feedback_records": "B - Research source. Optional actually supplied feedback/corrections and before/after result links; empty is not obsolete.",
+    "mmc_research.knn_models": "B - Research source. Actual historical training examples, encoder state and numeric vectors; required to reproduce predictions.",
+    "mmc_research.prediction_explanations": "B - Research source. Actual prediction inputs, votes, explanations and explicit encounter associations.",
+    "mmc_research.prediction_neighbors": "B - Research source. Exact ranked neighbors, original student labels, distances and vectors.",
+    "mmc_research.research_sessions": "B - Research source. Session lifecycle and observed activity; scoped delivery receipts preserve retries.",
+    "mmc_research.retraining_events": "B - Research source. Optional actual retraining lifecycle/model/result snapshots; empty is not obsolete.",
+    "mmc_research.session_results": "B - Research source. Historical result counters, schema-v1 correct-count score and confused items.",
+    "mmc_research.training_plans": "B - Research source. Original item order, selection strategy and completion, not a regenerated plan.",
+    "mmc_research.training_responses": "B - Research source. Original student-selected labels, displayed features and response timings.",
+    "public.final_game_results": "A5 - Primary research view. One row per source result, including replay results. research_score retains schema-v1 correct-count score, not arcade +100/-50 points. result_number is display order, not an inferred game round.",
+    "public.gameplay_decisions": "A4 - Primary research view. Recorded encounters with explicitly associated predictions and ranked neighbor labels/distances; also includes unassociated historical predictions. No item/time guessing. Pending decisions keep NULL predictions. Multiple predictions for one encounter are distinct rows; decision number is display order only.",
+    "public.knn_models_summary": "A3 - Primary research view. One row per actual saved KNN model. Summarizes original examples/vectors/encoder without copying data. Model number is presentation order, not training time or model version.",
+    "public.student_sessions": "A1 - Primary research view. Researcher-only: one row per source session; no names. Session is a short display label, not a unique identifier. Counts are actual saved records.",
+    "public.training_lab_results": "A2 - Primary research view. One row per recorded training response. Original zero-based order and timing precision preserved. Correct label/correctness are NULL: no answer key was collected at training time. Features are actual recorded clues, not current catalog lookups."
+  }
+}
