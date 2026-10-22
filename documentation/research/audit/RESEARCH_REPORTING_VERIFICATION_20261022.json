@@ -1,0 +1,307 @@
+{
+  "verified_at_utc": "2026-10-22T22:07:22.348828+00:00",
+  "project_ref": "rkuwptrqfxgatnhyrnih",
+  "view_counts": [
+    {
+      "research_session_overview": 6,
+      "research_session_details": 6,
+      "research_training_answers": 54,
+      "research_gameplay_encounters": 34
+    }
+  ],
+  "quality_checks": 20,
+  "quality_passed": true,
+  "unauthorized_role_read_checks": 24,
+  "unauthorized_role_reads_denied": true,
+  "four_csv_exports_json_roundtrip": true,
+  "existing_game_session_sync": [
+    {
+      "sessions": 6,
+      "max_sequence": 38,
+      "latest_receipt": "2026-10-22 21:55:51.494484+00"
+    }
+  ],
+  "performance": [
+    {
+      "view": "research_session_overview",
+      "scope": "all",
+      "rows": 6,
+      "planning_ms": 5.46,
+      "execution_ms": 1.985
+    },
+    {
+      "view": "research_session_overview",
+      "scope": "one_session",
+      "rows": 1,
+      "planning_ms": 3.595,
+      "execution_ms": 0.971
+    },
+    {
+      "view": "research_session_details",
+      "scope": "all",
+      "rows": 6,
+      "planning_ms": 9.635,
+      "execution_ms": 59.16
+    },
+    {
+      "view": "research_session_details",
+      "scope": "one_session",
+      "rows": 1,
+      "planning_ms": 7.604,
+      "execution_ms": 9.409
+    },
+    {
+      "view": "research_training_answers",
+      "scope": "all",
+      "rows": 54,
+      "planning_ms": 1.194,
+      "execution_ms": 3.379
+    },
+    {
+      "view": "research_training_answers",
+      "scope": "one_session",
+      "rows": 4,
+      "planning_ms": 1.117,
+      "execution_ms": 0.902
+    },
+    {
+      "view": "research_gameplay_encounters",
+      "scope": "all",
+      "rows": 34,
+      "planning_ms": 2.192,
+      "execution_ms": 18.434
+    },
+    {
+      "view": "research_gameplay_encounters",
+      "scope": "one_session",
+      "rows": 5,
+      "planning_ms": 2.166,
+      "execution_ms": 3.178
+    }
+  ],
+  "data_quality_checks": [
+    {
+      "check_name": "one_overview_row_per_session",
+      "passed": true
+    },
+    {
+      "check_name": "one_details_row_per_session",
+      "passed": true
+    },
+    {
+      "check_name": "one_training_row_per_response",
+      "passed": true
+    },
+    {
+      "check_name": "one_gameplay_row_per_encounter",
+      "passed": true
+    },
+    {
+      "check_name": "training_responses_all_raw_fields_preserved",
+      "passed": true
+    },
+    {
+      "check_name": "knn_models_all_raw_fields_preserved",
+      "passed": true
+    },
+    {
+      "check_name": "encounters_all_raw_fields_preserved",
+      "passed": true
+    },
+    {
+      "check_name": "prediction_explanations_all_raw_fields_preserved",
+      "passed": true
+    },
+    {
+      "check_name": "activity_events_all_raw_fields_preserved",
+      "passed": true
+    },
+    {
+      "check_name": "session_results_all_raw_fields_preserved",
+      "passed": true
+    },
+    {
+      "check_name": "feedback_records_all_raw_fields_preserved",
+      "passed": true
+    },
+    {
+      "check_name": "retraining_events_all_raw_fields_preserved",
+      "passed": true
+    },
+    {
+      "check_name": "private_identity_and_session_metadata_preserved",
+      "passed": true
+    },
+    {
+      "check_name": "training_plan_all_fields_preserved",
+      "passed": true
+    },
+    {
+      "check_name": "neighbors_all_raw_fields_and_ranks_preserved",
+      "passed": true
+    },
+    {
+      "check_name": "actions_only_explicit_same_session_links",
+      "passed": true
+    },
+    {
+      "check_name": "historical_origin_not_reclassified",
+      "passed": true
+    },
+    {
+      "check_name": "all_four_views_security_invoker",
+      "passed": true
+    },
+    {
+      "check_name": "no_browser_or_ingest_read_grants",
+      "passed": true
+    },
+    {
+      "check_name": "all_source_tables_forced_rls",
+      "passed": true
+    }
+  ],
+  "preservation": {
+    "backup_source_rows_still_present": 510,
+    "immutable_or_historical_source_rows_unchanged": 499,
+    "historical_and_engineering_sessions_unchanged": 5,
+    "live_mutable_source_rows_updated_during_normal_ingestion": 2,
+    "source_policies_grants_ingestion_functions_and_five_original_views_unchanged": true,
+    "no_source_dml_in_reporting_migration": true
+  },
+  "http_security": {
+    "public.research_session_overview": 404,
+    "mmc_identity.research_session_overview": 406,
+    "public.research_session_details": 404,
+    "mmc_identity.research_session_details": 406,
+    "public.research_training_answers": 404,
+    "mmc_identity.research_training_answers": 406,
+    "public.research_gameplay_encounters": 404,
+    "mmc_identity.research_gameplay_encounters": 406,
+    "public_leaderboard": 200,
+    "game_http": 200
+  },
+  "deployment": {
+    "project_ref": "rkuwptrqfxgatnhyrnih",
+    "migration": [
+      {
+        "version": "20261022215149",
+        "name": "research_reporting"
+      }
+    ],
+    "sha256": "5de1a5fd2627b2c70f8da804c9890b86ffc90961717237a44caecfa7b33978a5",
+    "original_security_functions_views_unchanged": true,
+    "applied_at_utc": "2026-10-22T21:51:51.125414+00:00"
+  },
+  "query_plan_review": [
+    {
+      "view": "research_session_overview",
+      "node_types": {
+        "Nested Loop": 7,
+        "Index Scan": 7,
+        "Aggregate": 6,
+        "Sort": 3,
+        "Bitmap Heap Scan": 1,
+        "Bitmap Index Scan": 1,
+        "Memoize": 1,
+        "Subquery Scan": 1,
+        "Limit": 1,
+        "Result": 1,
+        "Seq Scan": 2
+      },
+      "used_indexes": [
+        "activity_events_session_time_idx",
+        "encounters_session_idx",
+        "knn_models_session_idx",
+        "prediction_explanations_session_idx",
+        "research_sessions_pkey",
+        "session_identity_pkey",
+        "training_responses_session_idx"
+      ]
+    },
+    {
+      "view": "research_session_details",
+      "node_types": {
+        "Nested Loop": 19,
+        "Hash Join": 2,
+        "Subquery Scan": 4,
+        "Index Scan": 17,
+        "Aggregate": 21,
+        "Sort": 16,
+        "Bitmap Heap Scan": 2,
+        "Bitmap Index Scan": 2,
+        "Memoize": 1,
+        "Limit": 1,
+        "Result": 1,
+        "Seq Scan": 7,
+        "Hash": 2,
+        "WindowAgg": 2,
+        "Function Scan": 2
+      },
+      "used_indexes": [
+        "activity_events_session_idx",
+        "activity_events_session_time_idx",
+        "encounters_session_idx",
+        "feedback_records_session_idx",
+        "knn_models_session_idx",
+        "prediction_explanations_session_idx",
+        "research_sessions_pkey",
+        "retraining_events_session_idx",
+        "session_identity_pkey",
+        "training_responses_session_idx"
+      ]
+    },
+    {
+      "view": "research_training_answers",
+      "node_types": {
+        "WindowAgg": 1,
+        "Sort": 1,
+        "Nested Loop": 1,
+        "Seq Scan": 1,
+        "Memoize": 1,
+        "Index Scan": 1
+      },
+      "used_indexes": [
+        "session_identity_pkey"
+      ]
+    },
+    {
+      "view": "research_gameplay_encounters",
+      "node_types": {
+        "WindowAgg": 1,
+        "Incremental Sort": 1,
+        "Nested Loop": 3,
+        "Index Scan": 4,
+        "Memoize": 1,
+        "Aggregate": 2,
+        "Sort": 2
+      },
+      "used_indexes": [
+        "activity_events_session_idx",
+        "encounters_session_idx",
+        "prediction_explanations_session_idx",
+        "session_identity_pkey"
+      ]
+    }
+  ],
+  "live_upload_observation": [
+    {
+      "same_existing_session": true,
+      "before_sequence": 20,
+      "after_sequence": 38,
+      "latest_receipt_utc": "2026-10-22 21:55:51.494484+00",
+      "advanced_after_migration": true
+    }
+  ],
+  "score_ambiguity_guard_deployment": {
+    "migration": [
+      {
+        "version": "20261022220531",
+        "name": "research_reporting_score_ambiguity"
+      }
+    ],
+    "sha256": "c729fb76f934b9a117618ed20a573a11099e98cb51033750b6190b84ffa17b62",
+    "source_security_original_functions_views_and_report_grants_unchanged": true,
+    "applied_at_utc": "2026-10-22T22:05:33.019094+00:00"
+  }
+}

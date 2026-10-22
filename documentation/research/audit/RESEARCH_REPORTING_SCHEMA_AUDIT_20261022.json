@@ -1,0 +1,3150 @@
+{
+  "project_ref": "rkuwptrqfxgatnhyrnih",
+  "columns": [
+    {
+      "table_schema": "mmc_identity",
+      "table_name": "session_identity",
+      "column_name": "session_id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_identity",
+      "table_name": "session_identity",
+      "column_name": "nickname",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_identity",
+      "table_name": "session_identity",
+      "column_name": "nickname_status",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_identity",
+      "table_name": "session_identity",
+      "column_name": "status_reason",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_identity",
+      "table_name": "session_identity",
+      "column_name": "first_name",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_identity",
+      "table_name": "session_identity",
+      "column_name": "last_name",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_identity",
+      "table_name": "session_identity",
+      "column_name": "recorded_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "activity_events",
+      "column_name": "field_status",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "activity_events",
+      "column_name": "id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "activity_events",
+      "column_name": "session_id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "activity_events",
+      "column_name": "event_type",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "activity_events",
+      "column_name": "occurred_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "activity_events",
+      "column_name": "screen",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "activity_events",
+      "column_name": "item_id",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "activity_events",
+      "column_name": "metadata",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "activity_events",
+      "column_name": "dedupe_key",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "activity_events",
+      "column_name": "source_sequence",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "encounters",
+      "column_name": "id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "encounters",
+      "column_name": "session_id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "encounters",
+      "column_name": "item_id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "encounters",
+      "column_name": "slot",
+      "data_type": "integer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "encounters",
+      "column_name": "encountered_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "encounters",
+      "column_name": "noticed_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "encounters",
+      "column_name": "inspected_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "encounters",
+      "column_name": "resolved_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "encounters",
+      "column_name": "item_features",
+      "data_type": "jsonb",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "encounters",
+      "column_name": "student_prediction",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "encounters",
+      "column_name": "student_prediction_status",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "encounters",
+      "column_name": "munch_prediction",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "encounters",
+      "column_name": "monster_action",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "encounters",
+      "column_name": "ground_truth_label",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "encounters",
+      "column_name": "correct",
+      "data_type": "boolean",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "encounters",
+      "column_name": "reaction_animation",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "encounters",
+      "column_name": "animation_completed",
+      "data_type": "boolean",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "encounters",
+      "column_name": "completion_status",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "encounters",
+      "column_name": "prediction_association",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "encounters",
+      "column_name": "field_status",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "feedback_records",
+      "column_name": "id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "feedback_records",
+      "column_name": "session_id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "feedback_records",
+      "column_name": "occurred_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "feedback_records",
+      "column_name": "item_id",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "feedback_records",
+      "column_name": "feedback_kind",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "feedback_records",
+      "column_name": "rating",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "feedback_records",
+      "column_name": "corrected_label",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "feedback_records",
+      "column_name": "changed_examples",
+      "data_type": "jsonb",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "feedback_records",
+      "column_name": "changed_features",
+      "data_type": "jsonb",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "feedback_records",
+      "column_name": "results_before_id",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "feedback_records",
+      "column_name": "results_after_id",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "feedback_records",
+      "column_name": "field_status",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "knn_models",
+      "column_name": "id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "knn_models",
+      "column_name": "session_id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "knn_models",
+      "column_name": "k",
+      "data_type": "integer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "knn_models",
+      "column_name": "feature_encoding_version",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "knn_models",
+      "column_name": "encoder",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "knn_models",
+      "column_name": "training_examples",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "knn_models",
+      "column_name": "training_vectors",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "field_status",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "session_id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "encounter_id",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "item_id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "k",
+      "data_type": "integer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "effective_k",
+      "data_type": "integer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "feature_encoding_version",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "item_features",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "numeric_features",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "feature_vector",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "predicted_label",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "food_votes",
+      "data_type": "integer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "non_food_votes",
+      "data_type": "integer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "tied",
+      "data_type": "boolean",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "explanation",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "ground_truth_label",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "correct",
+      "data_type": "boolean",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "animation_outcome",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "animation_completed",
+      "data_type": "boolean",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "trained_item",
+      "data_type": "boolean",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_explanations",
+      "column_name": "recorded_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_neighbors",
+      "column_name": "id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_neighbors",
+      "column_name": "session_id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_neighbors",
+      "column_name": "explanation_id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_neighbors",
+      "column_name": "rank",
+      "data_type": "integer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_neighbors",
+      "column_name": "training_item_id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_neighbors",
+      "column_name": "student_label",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_neighbors",
+      "column_name": "distance",
+      "data_type": "double precision",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_neighbors",
+      "column_name": "feature_vector",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "prediction_neighbors",
+      "column_name": "training_order",
+      "data_type": "integer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "research_sessions",
+      "column_name": "field_status",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "research_sessions",
+      "column_name": "id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "research_sessions",
+      "column_name": "schema_version",
+      "data_type": "integer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "research_sessions",
+      "column_name": "checkpoint",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "research_sessions",
+      "column_name": "status",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "research_sessions",
+      "column_name": "started_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "research_sessions",
+      "column_name": "started_at_status",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "research_sessions",
+      "column_name": "first_observed_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "research_sessions",
+      "column_name": "last_saved_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "research_sessions",
+      "column_name": "completed_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "research_sessions",
+      "column_name": "active_ms",
+      "data_type": "double precision",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "research_sessions",
+      "column_name": "screen_active_ms",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "research_sessions",
+      "column_name": "activity_coverage",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "research_sessions",
+      "column_name": "received_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "research_sessions",
+      "column_name": "delivery_key_hash",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "research_sessions",
+      "column_name": "payload_hash",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "research_sessions",
+      "column_name": "sync_sequence",
+      "data_type": "integer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "research_sessions",
+      "column_name": "sync_receipts",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "research_sessions",
+      "column_name": "last_received_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "research_sessions",
+      "column_name": "data_origin",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "retraining_events",
+      "column_name": "id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "retraining_events",
+      "column_name": "session_id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "retraining_events",
+      "column_name": "started_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "retraining_events",
+      "column_name": "completed_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "retraining_events",
+      "column_name": "results_before_id",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "retraining_events",
+      "column_name": "results_after_id",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "retraining_events",
+      "column_name": "model_before",
+      "data_type": "jsonb",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "retraining_events",
+      "column_name": "model_after",
+      "data_type": "jsonb",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "retraining_events",
+      "column_name": "results_before",
+      "data_type": "jsonb",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "retraining_events",
+      "column_name": "results_after",
+      "data_type": "jsonb",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "retraining_events",
+      "column_name": "field_status",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "session_results",
+      "column_name": "field_status",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "session_results",
+      "column_name": "id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "session_results",
+      "column_name": "session_id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "session_results",
+      "column_name": "training_examples",
+      "data_type": "integer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "session_results",
+      "column_name": "items_encountered",
+      "data_type": "integer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "session_results",
+      "column_name": "total_predictions",
+      "data_type": "integer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "session_results",
+      "column_name": "correct",
+      "data_type": "integer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "session_results",
+      "column_name": "incorrect",
+      "data_type": "integer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "session_results",
+      "column_name": "accuracy",
+      "data_type": "double precision",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "session_results",
+      "column_name": "score",
+      "data_type": "integer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "session_results",
+      "column_name": "confused_item_ids",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "session_results",
+      "column_name": "completed_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_plans",
+      "column_name": "field_status",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_plans",
+      "column_name": "session_id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_plans",
+      "column_name": "item_order",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_plans",
+      "column_name": "selection_strategy",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_plans",
+      "column_name": "started_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_plans",
+      "column_name": "completed_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_plans",
+      "column_name": "completed",
+      "data_type": "boolean",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_responses",
+      "column_name": "field_status",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_responses",
+      "column_name": "id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_responses",
+      "column_name": "session_id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_responses",
+      "column_name": "item_id",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_responses",
+      "column_name": "presentation_order",
+      "data_type": "integer",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_responses",
+      "column_name": "features_displayed",
+      "data_type": "jsonb",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_responses",
+      "column_name": "student_label",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_responses",
+      "column_name": "presented_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_responses",
+      "column_name": "responded_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_responses",
+      "column_name": "response_seconds",
+      "data_type": "double precision",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_responses",
+      "column_name": "response_time_basis",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_responses",
+      "column_name": "feature_priorities",
+      "data_type": "jsonb",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_responses",
+      "column_name": "feature_priorities_status",
+      "data_type": "text",
+      "is_nullable": "NO"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_responses",
+      "column_name": "ground_truth_label",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_responses",
+      "column_name": "answer_correct",
+      "data_type": "boolean",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "mmc_research",
+      "table_name": "training_responses",
+      "column_name": "attempt",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "final_game_results",
+      "column_name": "session",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "final_game_results",
+      "column_name": "session_id",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "final_game_results",
+      "column_name": "result_number",
+      "data_type": "bigint",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "final_game_results",
+      "column_name": "training_examples",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "final_game_results",
+      "column_name": "items_encountered",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "final_game_results",
+      "column_name": "total_predictions",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "final_game_results",
+      "column_name": "correct_predictions",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "final_game_results",
+      "column_name": "incorrect_predictions",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "final_game_results",
+      "column_name": "accuracy_percent",
+      "data_type": "double precision",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "final_game_results",
+      "column_name": "research_score",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "final_game_results",
+      "column_name": "confused_items",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "final_game_results",
+      "column_name": "confused_item_list",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "final_game_results",
+      "column_name": "completed_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "final_game_results",
+      "column_name": "game_score",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "gameplay_decisions",
+      "column_name": "session",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "gameplay_decisions",
+      "column_name": "session_id",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "gameplay_decisions",
+      "column_name": "decision_number",
+      "data_type": "bigint",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "gameplay_decisions",
+      "column_name": "item",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "gameplay_decisions",
+      "column_name": "encountered_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "gameplay_decisions",
+      "column_name": "predicted_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "gameplay_decisions",
+      "column_name": "resolved_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "gameplay_decisions",
+      "column_name": "student_prediction",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "gameplay_decisions",
+      "column_name": "knn_prediction",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "gameplay_decisions",
+      "column_name": "correct_label",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "gameplay_decisions",
+      "column_name": "prediction_correct",
+      "data_type": "boolean",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "gameplay_decisions",
+      "column_name": "monster_action",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "gameplay_decisions",
+      "column_name": "encounter_status",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "gameplay_decisions",
+      "column_name": "configured_k",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "gameplay_decisions",
+      "column_name": "neighbors_used",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "gameplay_decisions",
+      "column_name": "food_votes",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "gameplay_decisions",
+      "column_name": "not_food_votes",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "gameplay_decisions",
+      "column_name": "saved_neighbors",
+      "data_type": "bigint",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "gameplay_decisions",
+      "column_name": "nearest_neighbors",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "gameplay_decisions",
+      "column_name": "explanation",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "knn_models_summary",
+      "column_name": "session",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "knn_models_summary",
+      "column_name": "session_id",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "knn_models_summary",
+      "column_name": "model_number",
+      "data_type": "bigint",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "knn_models_summary",
+      "column_name": "configured_k",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "knn_models_summary",
+      "column_name": "encoding_version",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "knn_models_summary",
+      "column_name": "training_examples",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "knn_models_summary",
+      "column_name": "food_examples",
+      "data_type": "bigint",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "knn_models_summary",
+      "column_name": "not_food_examples",
+      "data_type": "bigint",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "knn_models_summary",
+      "column_name": "training_vectors",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "knn_models_summary",
+      "column_name": "vector_dimensions",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "knn_models_summary",
+      "column_name": "categorical_features",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "knn_models_summary",
+      "column_name": "numeric_features",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "knn_models_summary",
+      "column_name": "actual_training_labels",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "student_sessions",
+      "column_name": "session",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "student_sessions",
+      "column_name": "session_id",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "student_sessions",
+      "column_name": "session_status",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "student_sessions",
+      "column_name": "current_stage",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "student_sessions",
+      "column_name": "started_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "student_sessions",
+      "column_name": "completed_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "student_sessions",
+      "column_name": "last_saved_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "student_sessions",
+      "column_name": "recorded_active_seconds",
+      "data_type": "double precision",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "student_sessions",
+      "column_name": "training_responses",
+      "data_type": "bigint",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "student_sessions",
+      "column_name": "saved_knn_models",
+      "data_type": "bigint",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "student_sessions",
+      "column_name": "encountered_items",
+      "data_type": "bigint",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "student_sessions",
+      "column_name": "predictions",
+      "data_type": "bigint",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "student_sessions",
+      "column_name": "activity_events",
+      "data_type": "bigint",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "student_sessions",
+      "column_name": "feedback_records",
+      "data_type": "bigint",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "student_sessions",
+      "column_name": "retraining_events",
+      "data_type": "bigint",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "student_sessions",
+      "column_name": "saved_results",
+      "data_type": "bigint",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "training_lab_results",
+      "column_name": "session",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "training_lab_results",
+      "column_name": "session_id",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "training_lab_results",
+      "column_name": "training_item",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "training_lab_results",
+      "column_name": "presentation_order",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "training_lab_results",
+      "column_name": "student_selected_label",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "training_lab_results",
+      "column_name": "correct_label",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "training_lab_results",
+      "column_name": "answer_correct",
+      "data_type": "boolean",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "training_lab_results",
+      "column_name": "response_seconds",
+      "data_type": "double precision",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "training_lab_results",
+      "column_name": "timing_basis",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "training_lab_results",
+      "column_name": "smell",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "training_lab_results",
+      "column_name": "texture",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "training_lab_results",
+      "column_name": "softness",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "training_lab_results",
+      "column_name": "color",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "training_lab_results",
+      "column_name": "shape",
+      "data_type": "text",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "training_lab_results",
+      "column_name": "presented_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "training_lab_results",
+      "column_name": "responded_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES"
+    },
+    {
+      "table_schema": "public",
+      "table_name": "training_lab_results",
+      "column_name": "attempt",
+      "data_type": "integer",
+      "is_nullable": "YES"
+    }
+  ],
+  "constraints": [
+    {
+      "nspname": "mmc_identity",
+      "relname": "session_identity",
+      "conname": "identity_name_pair",
+      "contype": "c",
+      "definition": "CHECK (((first_name IS NULL) = (last_name IS NULL)))"
+    },
+    {
+      "nspname": "mmc_identity",
+      "relname": "session_identity",
+      "conname": "session_identity_check",
+      "contype": "c",
+      "definition": "CHECK (((nickname_status = 'recorded'::text) = (nickname IS NOT NULL)))"
+    },
+    {
+      "nspname": "mmc_identity",
+      "relname": "session_identity",
+      "conname": "session_identity_first_name_check",
+      "contype": "c",
+      "definition": "CHECK (((first_name IS NULL) OR (((length(first_name) >= 1) AND (length(first_name) <= 30)) AND (length(btrim(first_name)) > 0) AND (first_name !~ '[[:cntrl:]]'::text))))"
+    },
+    {
+      "nspname": "mmc_identity",
+      "relname": "session_identity",
+      "conname": "session_identity_last_name_check",
+      "contype": "c",
+      "definition": "CHECK (((last_name IS NULL) OR (((length(last_name) >= 1) AND (length(last_name) <= 30)) AND (length(btrim(last_name)) > 0) AND (last_name !~ '[[:cntrl:]]'::text))))"
+    },
+    {
+      "nspname": "mmc_identity",
+      "relname": "session_identity",
+      "conname": "session_identity_nickname_check",
+      "contype": "c",
+      "definition": "CHECK ((length(nickname) <= 32))"
+    },
+    {
+      "nspname": "mmc_identity",
+      "relname": "session_identity",
+      "conname": "session_identity_nickname_status_check",
+      "contype": "c",
+      "definition": "CHECK ((nickname_status = ANY (ARRAY['recorded'::text, 'not_collected'::text, 'not_applicable'::text])))"
+    },
+    {
+      "nspname": "mmc_identity",
+      "relname": "session_identity",
+      "conname": "session_identity_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (session_id)"
+    },
+    {
+      "nspname": "mmc_identity",
+      "relname": "session_identity",
+      "conname": "session_identity_session_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "activity_events",
+      "conname": "activity_events_event_type_check",
+      "contype": "c",
+      "definition": "CHECK ((event_type = ANY (ARRAY['session_started'::text, 'session_resumed'::text, 'session_paused'::text, 'session_completed'::text, 'screen_entered'::text, 'screen_exited'::text, 'ui_action'::text, 'training_started'::text, 'training_item_presented'::text, 'training_label_submitted'::text, 'training_completed'::text, 'gameplay_started'::text, 'item_encountered'::text, 'item_inspected'::text, 'prediction_generated'::text, 'monster_action_completed'::text, 'results_viewed'::text, 'session_exported'::text, 'feedback_submitted'::text, 'label_corrected'::text, 'training_example_added'::text, 'training_example_removed'::text, 'feature_selection_changed'::text, 'retraining_started'::text, 'retraining_completed'::text])))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "activity_events",
+      "conname": "activity_events_field_status_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(field_status) = 'object'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "activity_events",
+      "conname": "activity_events_id_session_id_key",
+      "contype": "u",
+      "definition": "UNIQUE (id, session_id)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "activity_events",
+      "conname": "activity_events_metadata_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(metadata) = 'object'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "activity_events",
+      "conname": "activity_events_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "activity_events",
+      "conname": "activity_events_session_id_dedupe_key_key",
+      "contype": "u",
+      "definition": "UNIQUE (session_id, dedupe_key)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "activity_events",
+      "conname": "activity_events_session_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "activity_events",
+      "conname": "activity_events_source_sequence_check",
+      "contype": "c",
+      "definition": "CHECK ((source_sequence >= 0))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "encounters",
+      "conname": "encounters_check",
+      "contype": "c",
+      "definition": "CHECK (((student_prediction_status = 'recorded'::text) = (student_prediction IS NOT NULL)))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "encounters",
+      "conname": "encounters_completion_status_check",
+      "contype": "c",
+      "definition": "CHECK ((completion_status = ANY (ARRAY['spawned'::text, 'noticed'::text, 'inspected'::text, 'decision_completed'::text, 'completed'::text, 'cancelled'::text])))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "encounters",
+      "conname": "encounters_field_status_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(field_status) = 'object'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "encounters",
+      "conname": "encounters_ground_truth_label_check",
+      "contype": "c",
+      "definition": "CHECK ((ground_truth_label = ANY (ARRAY['food'::text, 'not_food'::text])))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "encounters",
+      "conname": "encounters_id_session_id_key",
+      "contype": "u",
+      "definition": "UNIQUE (id, session_id)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "encounters",
+      "conname": "encounters_monster_action_check",
+      "contype": "c",
+      "definition": "CHECK ((monster_action = ANY (ARRAY['eat'::text, 'leave'::text])))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "encounters",
+      "conname": "encounters_munch_prediction_check",
+      "contype": "c",
+      "definition": "CHECK ((munch_prediction = ANY (ARRAY['food'::text, 'non-food'::text])))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "encounters",
+      "conname": "encounters_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "encounters",
+      "conname": "encounters_prediction_association_check",
+      "contype": "c",
+      "definition": "CHECK ((prediction_association = ANY (ARRAY['explicit-id'::text, 'legacy-item-time'::text, 'not_collected'::text])))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "encounters",
+      "conname": "encounters_session_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "encounters",
+      "conname": "encounters_session_id_item_id_slot_encountered_at_key",
+      "contype": "u",
+      "definition": "UNIQUE (session_id, item_id, slot, encountered_at)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "encounters",
+      "conname": "encounters_slot_check",
+      "contype": "c",
+      "definition": "CHECK ((slot >= 0))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "encounters",
+      "conname": "encounters_student_prediction_check",
+      "contype": "c",
+      "definition": "CHECK ((student_prediction = ANY (ARRAY['food'::text, 'non-food'::text])))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "encounters",
+      "conname": "encounters_student_prediction_status_check",
+      "contype": "c",
+      "definition": "CHECK ((student_prediction_status = ANY (ARRAY['recorded'::text, 'not_collected'::text, 'not_applicable'::text])))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "feedback_records",
+      "conname": "feedback_records_corrected_label_check",
+      "contype": "c",
+      "definition": "CHECK ((corrected_label = ANY (ARRAY['food'::text, 'non-food'::text])))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "feedback_records",
+      "conname": "feedback_records_feedback_kind_check",
+      "contype": "c",
+      "definition": "CHECK ((feedback_kind = ANY (ARRAY['feedback_submitted'::text, 'label_corrected'::text, 'training_example_added'::text, 'training_example_removed'::text, 'feature_selection_changed'::text])))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "feedback_records",
+      "conname": "feedback_records_field_status_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(field_status) = 'object'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "feedback_records",
+      "conname": "feedback_records_id_session_id_key",
+      "contype": "u",
+      "definition": "UNIQUE (id, session_id)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "feedback_records",
+      "conname": "feedback_records_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "feedback_records",
+      "conname": "feedback_records_rating_check",
+      "contype": "c",
+      "definition": "CHECK ((rating = ANY (ARRAY['up'::text, 'down'::text])))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "feedback_records",
+      "conname": "feedback_records_results_after_id_session_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (results_after_id, session_id) REFERENCES mmc_research.session_results(id, session_id) ON DELETE RESTRICT"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "feedback_records",
+      "conname": "feedback_records_results_before_id_session_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (results_before_id, session_id) REFERENCES mmc_research.session_results(id, session_id) ON DELETE RESTRICT"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "feedback_records",
+      "conname": "feedback_records_session_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "knn_models",
+      "conname": "knn_models_encoder_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(encoder) = 'object'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "knn_models",
+      "conname": "knn_models_id_session_id_key",
+      "contype": "u",
+      "definition": "UNIQUE (id, session_id)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "knn_models",
+      "conname": "knn_models_k_check",
+      "contype": "c",
+      "definition": "CHECK ((k > 0))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "knn_models",
+      "conname": "knn_models_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "knn_models",
+      "conname": "knn_models_session_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "knn_models",
+      "conname": "knn_models_training_examples_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(training_examples) = 'array'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "knn_models",
+      "conname": "knn_models_training_vectors_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(training_vectors) = 'array'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_explanations",
+      "conname": "prediction_explanations_check",
+      "contype": "c",
+      "definition": "CHECK (((effective_k > 0) AND (effective_k <= k)))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_explanations",
+      "conname": "prediction_explanations_check1",
+      "contype": "c",
+      "definition": "CHECK (((food_votes + non_food_votes) = effective_k))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_explanations",
+      "conname": "prediction_explanations_encounter_id_session_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (encounter_id, session_id) REFERENCES mmc_research.encounters(id, session_id) ON DELETE RESTRICT"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_explanations",
+      "conname": "prediction_explanations_feature_vector_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(feature_vector) = 'array'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_explanations",
+      "conname": "prediction_explanations_field_status_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(field_status) = 'object'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_explanations",
+      "conname": "prediction_explanations_food_votes_check",
+      "contype": "c",
+      "definition": "CHECK ((food_votes >= 0))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_explanations",
+      "conname": "prediction_explanations_ground_truth_label_check",
+      "contype": "c",
+      "definition": "CHECK ((ground_truth_label = ANY (ARRAY['food'::text, 'not_food'::text])))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_explanations",
+      "conname": "prediction_explanations_id_session_id_key",
+      "contype": "u",
+      "definition": "UNIQUE (id, session_id)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_explanations",
+      "conname": "prediction_explanations_k_check",
+      "contype": "c",
+      "definition": "CHECK ((k > 0))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_explanations",
+      "conname": "prediction_explanations_non_food_votes_check",
+      "contype": "c",
+      "definition": "CHECK ((non_food_votes >= 0))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_explanations",
+      "conname": "prediction_explanations_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_explanations",
+      "conname": "prediction_explanations_predicted_label_check",
+      "contype": "c",
+      "definition": "CHECK ((predicted_label = ANY (ARRAY['food'::text, 'non-food'::text])))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_explanations",
+      "conname": "prediction_explanations_session_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_neighbors",
+      "conname": "prediction_neighbors_distance_check",
+      "contype": "c",
+      "definition": "CHECK (((distance >= (0)::double precision) AND (distance < 'Infinity'::double precision)))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_neighbors",
+      "conname": "prediction_neighbors_explanation_id_rank_key",
+      "contype": "u",
+      "definition": "UNIQUE (explanation_id, rank)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_neighbors",
+      "conname": "prediction_neighbors_explanation_id_session_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (explanation_id, session_id) REFERENCES mmc_research.prediction_explanations(id, session_id) ON DELETE RESTRICT"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_neighbors",
+      "conname": "prediction_neighbors_explanation_id_training_item_id_key",
+      "contype": "u",
+      "definition": "UNIQUE (explanation_id, training_item_id)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_neighbors",
+      "conname": "prediction_neighbors_feature_vector_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(feature_vector) = 'array'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_neighbors",
+      "conname": "prediction_neighbors_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_neighbors",
+      "conname": "prediction_neighbors_rank_check",
+      "contype": "c",
+      "definition": "CHECK ((rank > 0))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_neighbors",
+      "conname": "prediction_neighbors_session_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_neighbors",
+      "conname": "prediction_neighbors_student_label_check",
+      "contype": "c",
+      "definition": "CHECK ((student_label = ANY (ARRAY['food'::text, 'non-food'::text])))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "prediction_neighbors",
+      "conname": "prediction_neighbors_training_order_check",
+      "contype": "c",
+      "definition": "CHECK ((training_order >= 0))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "research_sessions",
+      "conname": "delivery_hash_pair",
+      "contype": "c",
+      "definition": "CHECK (((delivery_key_hash IS NULL) = (payload_hash IS NULL)))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "research_sessions",
+      "conname": "research_sessions_active_ms_check",
+      "contype": "c",
+      "definition": "CHECK (((active_ms >= (0)::double precision) AND (active_ms < 'Infinity'::double precision)))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "research_sessions",
+      "conname": "research_sessions_activity_coverage_check",
+      "contype": "c",
+      "definition": "CHECK ((activity_coverage = 'prospective-only'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "research_sessions",
+      "conname": "research_sessions_check",
+      "contype": "c",
+      "definition": "CHECK (((started_at_status = 'recorded'::text) = (started_at IS NOT NULL)))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "research_sessions",
+      "conname": "research_sessions_data_origin_check",
+      "contype": "c",
+      "definition": "CHECK ((data_origin = ANY (ARRAY['participant'::text, 'automated-verification'::text])))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "research_sessions",
+      "conname": "research_sessions_delivery_key_hash_check",
+      "contype": "c",
+      "definition": "CHECK (((delivery_key_hash IS NULL) OR (delivery_key_hash ~ '^[0-9a-f]{64}$'::text)))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "research_sessions",
+      "conname": "research_sessions_field_status_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(field_status) = 'object'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "research_sessions",
+      "conname": "research_sessions_id_check",
+      "contype": "c",
+      "definition": "CHECK (((length(id) >= 1) AND (length(id) <= 1024)))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "research_sessions",
+      "conname": "research_sessions_payload_hash_check",
+      "contype": "c",
+      "definition": "CHECK (((payload_hash IS NULL) OR (payload_hash ~ '^[0-9a-f]{64}$'::text)))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "research_sessions",
+      "conname": "research_sessions_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "research_sessions",
+      "conname": "research_sessions_schema_version_check",
+      "contype": "c",
+      "definition": "CHECK ((schema_version = 1))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "research_sessions",
+      "conname": "research_sessions_screen_active_ms_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(screen_active_ms) = 'object'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "research_sessions",
+      "conname": "research_sessions_started_at_status_check",
+      "contype": "c",
+      "definition": "CHECK ((started_at_status = ANY (ARRAY['recorded'::text, 'not_collected'::text, 'not_applicable'::text])))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "research_sessions",
+      "conname": "research_sessions_status_check",
+      "contype": "c",
+      "definition": "CHECK ((status = ANY (ARRAY['incomplete'::text, 'completed'::text])))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "research_sessions",
+      "conname": "research_sessions_sync_receipts_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(sync_receipts) = 'object'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "research_sessions",
+      "conname": "research_sessions_sync_sequence_check",
+      "contype": "c",
+      "definition": "CHECK (((sync_sequence >= 0) AND (sync_sequence <= 256)))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "retraining_events",
+      "conname": "retraining_events_field_status_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(field_status) = 'object'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "retraining_events",
+      "conname": "retraining_events_id_session_id_key",
+      "contype": "u",
+      "definition": "UNIQUE (id, session_id)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "retraining_events",
+      "conname": "retraining_events_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "retraining_events",
+      "conname": "retraining_events_results_after_id_session_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (results_after_id, session_id) REFERENCES mmc_research.session_results(id, session_id) ON DELETE RESTRICT"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "retraining_events",
+      "conname": "retraining_events_results_before_id_session_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (results_before_id, session_id) REFERENCES mmc_research.session_results(id, session_id) ON DELETE RESTRICT"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "retraining_events",
+      "conname": "retraining_events_session_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "session_results",
+      "conname": "session_results_accuracy_check",
+      "contype": "c",
+      "definition": "CHECK (((accuracy >= (0)::double precision) AND (accuracy <= (100)::double precision)))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "session_results",
+      "conname": "session_results_check",
+      "contype": "c",
+      "definition": "CHECK ((total_predictions = (correct + incorrect)))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "session_results",
+      "conname": "session_results_check1",
+      "contype": "c",
+      "definition": "CHECK ((abs((accuracy - (\nCASE\n    WHEN (total_predictions = 0) THEN (0)::numeric\n    ELSE ((100.0 * (correct)::numeric) / (total_predictions)::numeric)\nEND)::double precision)) < (0.000000001)::double precision))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "session_results",
+      "conname": "session_results_confused_item_ids_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(confused_item_ids) = 'array'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "session_results",
+      "conname": "session_results_correct_check",
+      "contype": "c",
+      "definition": "CHECK ((correct >= 0))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "session_results",
+      "conname": "session_results_field_status_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(field_status) = 'object'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "session_results",
+      "conname": "session_results_id_session_id_key",
+      "contype": "u",
+      "definition": "UNIQUE (id, session_id)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "session_results",
+      "conname": "session_results_incorrect_check",
+      "contype": "c",
+      "definition": "CHECK ((incorrect >= 0))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "session_results",
+      "conname": "session_results_items_encountered_check",
+      "contype": "c",
+      "definition": "CHECK ((items_encountered >= 0))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "session_results",
+      "conname": "session_results_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "session_results",
+      "conname": "session_results_score_check",
+      "contype": "c",
+      "definition": "CHECK ((score >= 0))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "session_results",
+      "conname": "session_results_session_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "session_results",
+      "conname": "session_results_total_predictions_check",
+      "contype": "c",
+      "definition": "CHECK ((total_predictions >= 0))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "session_results",
+      "conname": "session_results_training_examples_check",
+      "contype": "c",
+      "definition": "CHECK ((training_examples >= 0))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "training_plans",
+      "conname": "training_plans_field_status_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(field_status) = 'object'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "training_plans",
+      "conname": "training_plans_item_order_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(item_order) = 'array'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "training_plans",
+      "conname": "training_plans_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (session_id)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "training_plans",
+      "conname": "training_plans_session_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "training_responses",
+      "conname": "training_answer_key_consistency",
+      "contype": "c",
+      "definition": "CHECK ((((ground_truth_label IS NULL) AND (answer_correct IS NULL)) OR ((ground_truth_label IS NOT NULL) AND (answer_correct IS NOT NULL) AND (answer_correct = (student_label =\nCASE ground_truth_label\n    WHEN 'food'::text THEN 'food'::text\n    ELSE 'non-food'::text\nEND)))))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "training_responses",
+      "conname": "training_responses_attempt_check",
+      "contype": "c",
+      "definition": "CHECK ((attempt > 0))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "training_responses",
+      "conname": "training_responses_check",
+      "contype": "c",
+      "definition": "CHECK (((feature_priorities_status = 'recorded'::text) = (feature_priorities IS NOT NULL)))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "training_responses",
+      "conname": "training_responses_feature_priorities_status_check",
+      "contype": "c",
+      "definition": "CHECK ((feature_priorities_status = ANY (ARRAY['recorded'::text, 'not_collected'::text, 'not_applicable'::text])))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "training_responses",
+      "conname": "training_responses_features_displayed_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(features_displayed) = 'object'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "training_responses",
+      "conname": "training_responses_field_status_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(field_status) = 'object'::text))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "training_responses",
+      "conname": "training_responses_ground_truth_label_check",
+      "contype": "c",
+      "definition": "CHECK ((ground_truth_label = ANY (ARRAY['food'::text, 'not_food'::text])))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "training_responses",
+      "conname": "training_responses_id_session_id_key",
+      "contype": "u",
+      "definition": "UNIQUE (id, session_id)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "training_responses",
+      "conname": "training_responses_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "training_responses",
+      "conname": "training_responses_presentation_order_check",
+      "contype": "c",
+      "definition": "CHECK ((presentation_order >= 0))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "training_responses",
+      "conname": "training_responses_response_seconds_check",
+      "contype": "c",
+      "definition": "CHECK (((response_seconds >= (0)::double precision) AND (response_seconds < 'Infinity'::double precision)))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "training_responses",
+      "conname": "training_responses_response_time_basis_check",
+      "contype": "c",
+      "definition": "CHECK ((response_time_basis = ANY (ARRAY['foreground-active'::text, 'legacy-wall'::text])))"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "training_responses",
+      "conname": "training_responses_session_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (session_id) REFERENCES mmc_research.research_sessions(id) ON DELETE RESTRICT"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "training_responses",
+      "conname": "training_responses_session_id_presentation_order_key",
+      "contype": "u",
+      "definition": "UNIQUE (session_id, presentation_order)"
+    },
+    {
+      "nspname": "mmc_research",
+      "relname": "training_responses",
+      "conname": "training_responses_student_label_check",
+      "contype": "c",
+      "definition": "CHECK ((student_label = ANY (ARRAY['food'::text, 'non-food'::text])))"
+    }
+  ],
+  "indexes": [
+    {
+      "schemaname": "mmc_identity",
+      "tablename": "session_identity",
+      "indexname": "session_identity_pkey",
+      "indexdef": "CREATE UNIQUE INDEX session_identity_pkey ON mmc_identity.session_identity USING btree (session_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "activity_events",
+      "indexname": "activity_events_id_session_id_key",
+      "indexdef": "CREATE UNIQUE INDEX activity_events_id_session_id_key ON mmc_research.activity_events USING btree (id, session_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "activity_events",
+      "indexname": "activity_events_pkey",
+      "indexdef": "CREATE UNIQUE INDEX activity_events_pkey ON mmc_research.activity_events USING btree (id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "activity_events",
+      "indexname": "activity_events_session_id_dedupe_key_key",
+      "indexdef": "CREATE UNIQUE INDEX activity_events_session_id_dedupe_key_key ON mmc_research.activity_events USING btree (session_id, dedupe_key)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "activity_events",
+      "indexname": "activity_events_session_idx",
+      "indexdef": "CREATE INDEX activity_events_session_idx ON mmc_research.activity_events USING btree (session_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "activity_events",
+      "indexname": "activity_events_session_time_idx",
+      "indexdef": "CREATE INDEX activity_events_session_time_idx ON mmc_research.activity_events USING btree (session_id, occurred_at)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "activity_events",
+      "indexname": "activity_events_source_sequence_idx",
+      "indexdef": "CREATE UNIQUE INDEX activity_events_source_sequence_idx ON mmc_research.activity_events USING btree (session_id, source_sequence) WHERE (source_sequence IS NOT NULL)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "encounters",
+      "indexname": "encounters_id_session_id_key",
+      "indexdef": "CREATE UNIQUE INDEX encounters_id_session_id_key ON mmc_research.encounters USING btree (id, session_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "encounters",
+      "indexname": "encounters_pkey",
+      "indexdef": "CREATE UNIQUE INDEX encounters_pkey ON mmc_research.encounters USING btree (id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "encounters",
+      "indexname": "encounters_session_id_item_id_slot_encountered_at_key",
+      "indexdef": "CREATE UNIQUE INDEX encounters_session_id_item_id_slot_encountered_at_key ON mmc_research.encounters USING btree (session_id, item_id, slot, encountered_at)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "encounters",
+      "indexname": "encounters_session_idx",
+      "indexdef": "CREATE INDEX encounters_session_idx ON mmc_research.encounters USING btree (session_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "encounters",
+      "indexname": "encounters_session_item_idx",
+      "indexdef": "CREATE INDEX encounters_session_item_idx ON mmc_research.encounters USING btree (session_id, item_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "feedback_records",
+      "indexname": "feedback_records_id_session_id_key",
+      "indexdef": "CREATE UNIQUE INDEX feedback_records_id_session_id_key ON mmc_research.feedback_records USING btree (id, session_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "feedback_records",
+      "indexname": "feedback_records_pkey",
+      "indexdef": "CREATE UNIQUE INDEX feedback_records_pkey ON mmc_research.feedback_records USING btree (id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "feedback_records",
+      "indexname": "feedback_records_session_idx",
+      "indexdef": "CREATE INDEX feedback_records_session_idx ON mmc_research.feedback_records USING btree (session_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "knn_models",
+      "indexname": "knn_models_id_session_id_key",
+      "indexdef": "CREATE UNIQUE INDEX knn_models_id_session_id_key ON mmc_research.knn_models USING btree (id, session_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "knn_models",
+      "indexname": "knn_models_pkey",
+      "indexdef": "CREATE UNIQUE INDEX knn_models_pkey ON mmc_research.knn_models USING btree (id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "knn_models",
+      "indexname": "knn_models_session_idx",
+      "indexdef": "CREATE INDEX knn_models_session_idx ON mmc_research.knn_models USING btree (session_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "prediction_explanations",
+      "indexname": "prediction_explanations_id_session_id_key",
+      "indexdef": "CREATE UNIQUE INDEX prediction_explanations_id_session_id_key ON mmc_research.prediction_explanations USING btree (id, session_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "prediction_explanations",
+      "indexname": "prediction_explanations_pkey",
+      "indexdef": "CREATE UNIQUE INDEX prediction_explanations_pkey ON mmc_research.prediction_explanations USING btree (id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "prediction_explanations",
+      "indexname": "prediction_explanations_session_idx",
+      "indexdef": "CREATE INDEX prediction_explanations_session_idx ON mmc_research.prediction_explanations USING btree (session_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "prediction_neighbors",
+      "indexname": "prediction_neighbors_explanation_id_rank_key",
+      "indexdef": "CREATE UNIQUE INDEX prediction_neighbors_explanation_id_rank_key ON mmc_research.prediction_neighbors USING btree (explanation_id, rank)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "prediction_neighbors",
+      "indexname": "prediction_neighbors_explanation_id_training_item_id_key",
+      "indexdef": "CREATE UNIQUE INDEX prediction_neighbors_explanation_id_training_item_id_key ON mmc_research.prediction_neighbors USING btree (explanation_id, training_item_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "prediction_neighbors",
+      "indexname": "prediction_neighbors_pkey",
+      "indexdef": "CREATE UNIQUE INDEX prediction_neighbors_pkey ON mmc_research.prediction_neighbors USING btree (id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "prediction_neighbors",
+      "indexname": "prediction_neighbors_session_idx",
+      "indexdef": "CREATE INDEX prediction_neighbors_session_idx ON mmc_research.prediction_neighbors USING btree (session_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "research_sessions",
+      "indexname": "research_sessions_delivery_key_idx",
+      "indexdef": "CREATE UNIQUE INDEX research_sessions_delivery_key_idx ON mmc_research.research_sessions USING btree (delivery_key_hash) WHERE (delivery_key_hash IS NOT NULL)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "research_sessions",
+      "indexname": "research_sessions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX research_sessions_pkey ON mmc_research.research_sessions USING btree (id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "retraining_events",
+      "indexname": "retraining_events_id_session_id_key",
+      "indexdef": "CREATE UNIQUE INDEX retraining_events_id_session_id_key ON mmc_research.retraining_events USING btree (id, session_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "retraining_events",
+      "indexname": "retraining_events_pkey",
+      "indexdef": "CREATE UNIQUE INDEX retraining_events_pkey ON mmc_research.retraining_events USING btree (id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "retraining_events",
+      "indexname": "retraining_events_session_idx",
+      "indexdef": "CREATE INDEX retraining_events_session_idx ON mmc_research.retraining_events USING btree (session_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "session_results",
+      "indexname": "session_results_id_session_id_key",
+      "indexdef": "CREATE UNIQUE INDEX session_results_id_session_id_key ON mmc_research.session_results USING btree (id, session_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "session_results",
+      "indexname": "session_results_pkey",
+      "indexdef": "CREATE UNIQUE INDEX session_results_pkey ON mmc_research.session_results USING btree (id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "session_results",
+      "indexname": "session_results_session_idx",
+      "indexdef": "CREATE INDEX session_results_session_idx ON mmc_research.session_results USING btree (session_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "training_plans",
+      "indexname": "training_plans_pkey",
+      "indexdef": "CREATE UNIQUE INDEX training_plans_pkey ON mmc_research.training_plans USING btree (session_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "training_plans",
+      "indexname": "training_plans_session_idx",
+      "indexdef": "CREATE INDEX training_plans_session_idx ON mmc_research.training_plans USING btree (session_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "training_responses",
+      "indexname": "training_responses_id_session_id_key",
+      "indexdef": "CREATE UNIQUE INDEX training_responses_id_session_id_key ON mmc_research.training_responses USING btree (id, session_id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "training_responses",
+      "indexname": "training_responses_pkey",
+      "indexdef": "CREATE UNIQUE INDEX training_responses_pkey ON mmc_research.training_responses USING btree (id)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "training_responses",
+      "indexname": "training_responses_session_id_presentation_order_key",
+      "indexdef": "CREATE UNIQUE INDEX training_responses_session_id_presentation_order_key ON mmc_research.training_responses USING btree (session_id, presentation_order)"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "training_responses",
+      "indexname": "training_responses_session_idx",
+      "indexdef": "CREATE INDEX training_responses_session_idx ON mmc_research.training_responses USING btree (session_id)"
+    }
+  ],
+  "rls_policies": [
+    {
+      "schemaname": "mmc_identity",
+      "tablename": "session_identity",
+      "policyname": "authorized_identity_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_identity_reader}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "activity_events",
+      "policyname": "ingest_insert_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "activity_events",
+      "policyname": "ingest_read_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "SELECT",
+      "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "activity_events",
+      "policyname": "researcher_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_reader}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "encounters",
+      "policyname": "ingest_insert_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "encounters",
+      "policyname": "ingest_read_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "SELECT",
+      "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "encounters",
+      "policyname": "ingest_update_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "UPDATE",
+      "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+      "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "encounters",
+      "policyname": "researcher_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_reader}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "feedback_records",
+      "policyname": "ingest_insert_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "feedback_records",
+      "policyname": "ingest_read_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "SELECT",
+      "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "feedback_records",
+      "policyname": "researcher_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_reader}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "knn_models",
+      "policyname": "ingest_insert_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "knn_models",
+      "policyname": "ingest_read_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "SELECT",
+      "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "knn_models",
+      "policyname": "researcher_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_reader}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "prediction_explanations",
+      "policyname": "ingest_insert_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "prediction_explanations",
+      "policyname": "ingest_read_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "SELECT",
+      "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "prediction_explanations",
+      "policyname": "researcher_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_reader}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "prediction_neighbors",
+      "policyname": "ingest_insert_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "prediction_neighbors",
+      "policyname": "ingest_read_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "SELECT",
+      "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "prediction_neighbors",
+      "policyname": "researcher_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_reader}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "research_sessions",
+      "policyname": "ingest_insert_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "research_sessions",
+      "policyname": "ingest_read_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "SELECT",
+      "qual": "(id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "research_sessions",
+      "policyname": "ingest_update_session",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "UPDATE",
+      "qual": "(id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+      "with_check": "(id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "research_sessions",
+      "policyname": "researcher_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_reader}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "retraining_events",
+      "policyname": "ingest_insert_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "retraining_events",
+      "policyname": "ingest_read_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "SELECT",
+      "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "retraining_events",
+      "policyname": "ingest_update_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "UPDATE",
+      "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+      "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "retraining_events",
+      "policyname": "researcher_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_reader}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "session_results",
+      "policyname": "ingest_insert_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "session_results",
+      "policyname": "ingest_read_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "SELECT",
+      "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "session_results",
+      "policyname": "ingest_update_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "UPDATE",
+      "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+      "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "session_results",
+      "policyname": "researcher_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_reader}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "training_plans",
+      "policyname": "ingest_insert_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "training_plans",
+      "policyname": "ingest_read_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "SELECT",
+      "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "training_plans",
+      "policyname": "ingest_update_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "UPDATE",
+      "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+      "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "training_plans",
+      "policyname": "researcher_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_reader}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "training_responses",
+      "policyname": "ingest_insert_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "INSERT",
+      "qual": null,
+      "with_check": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))"
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "training_responses",
+      "policyname": "ingest_read_scoped",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_ingest}",
+      "cmd": "SELECT",
+      "qual": "(session_id = NULLIF(current_setting('mmc.authorized_session_id'::text, true), ''::text))",
+      "with_check": null
+    },
+    {
+      "schemaname": "mmc_research",
+      "tablename": "training_responses",
+      "policyname": "researcher_read",
+      "permissive": "PERMISSIVE",
+      "roles": "{mmc_research_reader}",
+      "cmd": "SELECT",
+      "qual": "true",
+      "with_check": null
+    }
+  ],
+  "original_function_definitions_sha256": {
+    "mmc_research_budget": "d8a84b7b7009c8365e4cefe05f19778b03c9cd06fcd6f304eb7041446ac0663a",
+    "mmc_research_check_grant": "2d4921b24ed8b3268f6de4e19b3f2cd85cb3c59e0ae016995e39148bc83c0644",
+    "mmc_research_deliver": "6299e694d5800caf91824a4118e001af4270cd9be76044bd1ccccf825abb73bd",
+    "mmc_research_enroll": "fe543ce91361caa8bf79e14f6b34a07856c9ad999c7f6268c4c22f38a4f19dbe",
+    "mmc_research_manage_grant": "b934ecbbc4c0b9c11f0513e3c8e8dfb4c037319d63e7c97de1102b34f3a43355",
+    "mmc_research_save_identity": "9d947c35f6a5bc93ec45d26dadfee5a6a51049082460b35979e0ca084903ca83",
+    "mmc_research_sync": "1e867d02c255066a3ed67ca278df89f84946a639d63d9bd2885fd15ec1b7eba2"
+  },
+  "original_view_definitions_sha256": {
+    "training_lab_results": "efb0fa8f8d36f0246b2b679498bcd9de319f7a35770c3e45b0a8086f7f913087",
+    "final_game_results": "f724d74dcba803b2821390c5abb3f3b0bc62b788db3b3590355f1f470c785e9d",
+    "student_sessions": "0ea7040e98c8dfaa345c4bf3995e4575b9d55c4b813219b8339db6ce7c74b27a",
+    "knn_models_summary": "f4c8e24902179ee77a60ac891e0337170ffcab5ffbefde43a4d0a3e201d85f8c",
+    "gameplay_decisions": "971bed0e04127ea27444e6041bbb3b9bec06112078f84a1ad2392b18bb7321ab"
+  }
+}

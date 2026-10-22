@@ -44,3 +44,5 @@ See [the cleanup plan](MONDAY_TEST_DATA_CLEANUP_PLAN.md). No hosted data, browse
 ## Remaining items before Monday
 
 No known blocking collection issue remains in the tested path. Keep researcher-provided computers and name-bearing exports under the team's control, and continue the agreed in-person participation process. Public fresh-browser write enrollment does not independently establish real-world consent or verify names. Recovery selection is an accident-prevention measure, not authentication. Unsupported feedback/retraining or other optional values are not invented. Test cleanup is optional and awaits explicit approval, verified backup and scoped anti-reupload checks; until then, exclude engineering and NULL-source sessions from participant analysis using the documented source filter. No new activation requirement is introduced.
+
+The full four-view researcher reporting workspace is now deployed; see [the reporting guide](SUPABASE_RESEARCH_REPORTING_GUIDE.md) for named overviews, complete structured histories and item-level exports. The earlier private summary query remains compatible.
