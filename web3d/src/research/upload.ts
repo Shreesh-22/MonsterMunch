@@ -20,7 +20,9 @@ export class AuthorizedResearchTransport implements FutureResearchTransport {
   if(base.protocol!=='https:'||base.username||base.password||base.pathname!=='/'||base.search||base.hash||!this.config.publishableKey.startsWith('sb_publishable_'))throw Error('Invalid public research configuration.');
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10_000);
   try{
-   const response=await this.request(new URL('/functions/v1/mmc-research-ingest',base),{method:'POST',headers:{'Content-Type':'application/json',apikey:this.config.publishableKey,Authorization:`Bearer ${this.config.capability}`},body:JSON.stringify({bundle,idempotencyKey,...(this.config.sequence===undefined?{}:{sequence:this.config.sequence})}),signal:controller.signal,credentials:'omit',cache:'no-store'});
+   // Native Window.fetch rejects a class instance as its receiver. Call the injected function unbound.
+   const request=this.request;
+   const response=await request(new URL('/functions/v1/mmc-research-ingest',base),{method:'POST',headers:{'Content-Type':'application/json',apikey:this.config.publishableKey,Authorization:`Bearer ${this.config.capability}`},body:JSON.stringify({bundle,idempotencyKey,...(this.config.sequence===undefined?{}:{sequence:this.config.sequence})}),signal:controller.signal,credentials:'omit',cache:'no-store'});
    if(!response.ok)throw Object.assign(Error('Research delivery unavailable.'),{status:response.status});
    return await response.json() as DeliveryReceipt; // Durable outbox validates all receipt IDs before acknowledgement.
   }finally{clearTimeout(timer);}

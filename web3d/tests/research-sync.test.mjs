@@ -2,7 +2,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {build} from 'esbuild';
 import {mkdtemp,readFile,rm} from 'node:fs/promises';import {tmpdir} from 'node:os';import {join} from 'node:path';import {pathToFileURL,fileURLToPath} from 'node:url';import http from 'node:http';import {PGlite} from '@electric-sql/pglite';
 process.chdir(fileURLToPath(new URL('..',import.meta.url)));const temp=await mkdtemp(join(tmpdir(),'mmc-sync-test-'));
-await build({stdin:{contents:[...['ResearchSync','SyncOutbox','schema','ResearchRecorder','export'].map(x=>`export * from './src/research/${x}';`),...['ItemSessionStore','ItemCatalog','KNN'].map(x=>`export * from './src/items/${x}';`),...['handler','capability','authorization'].map(x=>`export * from '../supabase/functions/mmc-research-ingest/${x}';`),"export * from '../supabase/backend/research';"].join(''),resolveDir:process.cwd()},outfile:join(temp,'sync.mjs'),bundle:true,platform:'node',format:'esm',define:{'import.meta.env.BASE_URL':'"/"','import.meta.env.DEV':'false'}});
+await build({stdin:{contents:[...['ResearchSync','SyncOutbox','schema','ResearchRecorder','export','upload'].map(x=>`export * from './src/research/${x}';`),...['ItemSessionStore','ItemCatalog','KNN'].map(x=>`export * from './src/items/${x}';`),...['handler','capability','authorization'].map(x=>`export * from '../supabase/functions/mmc-research-ingest/${x}';`),"export * from '../supabase/backend/research';"].join(''),resolveDir:process.cwd()},outfile:join(temp,'sync.mjs'),bundle:true,platform:'node',format:'esm',define:{'import.meta.env.BASE_URL':'"/"','import.meta.env.DEV':'false'}});
 const C=await import(pathToFileURL(join(temp,'sync.mjs')));test.after(()=>rm(temp,{recursive:true,force:true}));
 const storage=()=>{const m=new Map();return{m,getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}};
 const catalog=C.ItemCatalog.fromJson(JSON.parse(await readFile('public/assets/items/catalog.json','utf8'))),salt='synthetic-scope-secret-'.repeat(3),approval='isolated-approved-plan';
@@ -50,6 +50,9 @@ test('End-to-end automatic checkpoints: training/KNN, gameplay, feedback, replay
  const counts=await b.db.query('select count(*)::int n from mmc_research.training_responses');assert.equal(counts.rows[0].n,3);
  assert.equal((await b.db.query('select count(*)::int n from mmc_identity.session_identity')).rows[0].n,0);
  const q=sync.outbox.read(sid);assert.equal(q.entries.length,0);assert.ok(q.acknowledged>=3);
+ for(const view of ['student_sessions','training_lab_results','knn_models_summary','gameplay_decisions','final_game_results']){
+  const rows=(await b.db.query('select * from public.'+view+' where session_id=$1',[sid])).rows;assert.ok(rows.length>0,view+' must contain the authorized completed session');
+ }
  await b.issue('revoke',sid);f.rec.record(sid,'ui_action',{metadata:{action:'synthetic-after-revocation'}});f.rec.flush();await sync.tick();assert.ok(sync.outbox.read(sid).entries.length>0);assert.equal(JSON.parse(f.st.getItem(C.AUTH_KEY))[sid].revoked,true);
  }finally{sync?.dispose();f?.rec.dispose();await b.close();}
 });
@@ -107,6 +110,13 @@ test('Administrator self-test mode refuses classroom grants and unverified/boole
  const missingIdentity=C.createAuthorizationHandler({...options,staff:async()=>true});assert.equal((await missingIdentity(request({selfTest:true}))).status,403);
 });
 
+test('Eligibility status verifies the allowlisted identity without minting or renewing any grant',async()=>{
+ let writes=0;const deps={enabled:true,selfTestOnly:true,approvalId:'administrator-self-test-v1',signingKey:salt,origins:['http://localhost'],staff:async()=>({id:'verified-owner'}),manage:async()=>{writes++;return true;}};
+ const request=()=>new Request('https://local/authorize',{method:'POST',headers:{origin:'http://localhost','content-type':'application/json'},body:JSON.stringify({action:'status'})});
+ const response=await C.createAuthorizationHandler(deps)(request());assert.equal(response.status,200);assert.deepEqual(await response.json(),{eligible:true,selfTestOnly:true});assert.equal(writes,0);
+ assert.equal((await C.createAuthorizationHandler({...deps,staff:async()=>false})(request())).status,403);assert.equal(writes,0);
+});
+
 test('Completed timeout automatically reaches final-results view on scheduled sync, even with zero predictions',async()=>{
  const b=await backend();let sync,f;
  try{
@@ -127,4 +137,13 @@ test('Completed timeout automatically reaches final-results view on scheduled sy
   assert.equal(view.length,1);assert.equal(view[0].session_id,f.session.id);assert.equal(view[0].total_predictions,0);assert.ok(view[0].completed_at);
   assert.equal(sync.outbox.read(f.session.id).entries.length,0);
  }finally{sync?.dispose();f?.rec.dispose();await b.close();}
+});
+
+test('Transport invokes fetch without a class receiver, matching native Window.fetch requirements',async()=>{
+ const f=fixture('receiver-regression');try{
+  f.rec.begin(f.session.id,true);f.train();f.rec.flush();const bundle=C.buildResearchBundle(f.session,f.store.get(f.session.id),f.rec.snapshot(f.session.id));
+  let called=false;const request=async function(){assert.equal(this,undefined);called=true;return new Response(JSON.stringify({sessionId:f.session.id}));};
+  const transport=new C.AuthorizedResearchTransport({url:'https://isolated.invalid',publishableKey:'sb_publishable_ISOLATED_FIXTURE_ONLY',capability:'synthetic',collectionAuthorized:true},request);
+  await transport.send(bundle,'synthetic-receiver-test-key');assert.equal(called,true);
+ }finally{f.rec.dispose();}
 });

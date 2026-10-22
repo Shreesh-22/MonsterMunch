@@ -1,3 +1,7 @@
+# Owner browser recovery — October 21, 2026
+
+Native browser upload delivery also now calls fetch without an invalid class receiver, fixing a browser-only pre-network failure confirmed by the full isolated round. The normal game now offers optional passwordless **Owner self-test access** when its saved owner identity is missing or unusable. A server-allowlist status check precedes explicit own-test participation; new adventures alone receive new capabilities. The eighteen historical local saves are not enrolled. See [exact recovery steps and verification limits](research/OWNER_AUTHORIZATION_RECOVERY.md). This supersedes earlier statements that only a remembered former login could enable normal-URL own-testing. Classroom collection remains disabled.
+
 # Supabase backend completion — local preparation, 2026-10-17
 
 ## Normal-URL automatic own-test collection — 2026-10-19

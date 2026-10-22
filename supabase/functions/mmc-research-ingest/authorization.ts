@@ -17,6 +17,7 @@ export function createAuthorizationHandler(d:Deps){return async(req:Request)=>{
   if(!/^application\/json(?:\s*;|$)/i.test(req.headers.get('content-type')??''))return reply(415,{error:'content_type'});
   const b=await boundedJson(req,2048) as Record<string,unknown>;
   if(!b||typeof b!=='object'||Array.isArray(b)||Object.keys(b).some(k=>!['action','sessionId','consentReference','consentVerified','selfTest'].includes(k)))return reply(422,{error:'invalid'});
+  if(b.action==='status')return reply(200,{eligible:true,selfTestOnly:d.selfTestOnly===true});
   if(!['issue','renew','revoke'].includes(String(b.action)))return reply(422,{error:'invalid'});
   const now=d.now?.()??Date.now(),sid=b.action==='issue'?crypto.randomUUID():b.sessionId;
   if(typeof sid!=='string'||!sid||sid.length>200)return reply(422,{error:'invalid_session'});
