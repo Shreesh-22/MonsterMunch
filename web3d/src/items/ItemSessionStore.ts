@@ -2,6 +2,7 @@ import { stableRecordId } from '../research/schema';
 import type { ResearchRecorder } from '../research/ResearchRecorder';
 import { ItemKNN, featureInput } from './KNN';
 import { predictionResults, type PredictionRecord } from './PredictionResults';
+import {scoreFromPredictions} from './Challenge';
 import type { ItemCatalog } from './ItemCatalog';
 import type { EncounterLogEntry, ItemId, ItemSessionData, StudentTrainingExample, TrainingRecord, TrainingResponse } from './types';
 
@@ -119,7 +120,7 @@ export class ItemSessionStore {
   }
   completeGameplay(sessionId: string): void {
     const data=this.update(sessionId, s => { s.gameplayCompletedAt ??= new Date().toISOString(); s.finalAccuracy = predictionResults(s.predictions ?? [], s.training?.responses.length ?? 0).accuracy; });
-    this.research?.record(sessionId,'session_completed',{at:data.gameplayCompletedAt,metadata:{predictions:data.predictions?.length??0,accuracy:data.finalAccuracy??0},dedupeKey:'session_completed'+(this.get(sessionId).round?':'+this.get(sessionId).round:'')});
+    this.research?.record(sessionId,'session_completed',{at:data.gameplayCompletedAt,metadata:{predictions:data.predictions?.length??0,accuracy:data.finalAccuracy??0,gameScore:scoreFromPredictions(data.predictions??[]).score},dedupeKey:'session_completed'+(this.get(sessionId).round?':'+this.get(sessionId).round:'')});
   }
 
   /** The session's spawn layout; created once (random seed) the first time the main game starts. */

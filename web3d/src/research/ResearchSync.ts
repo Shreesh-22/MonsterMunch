@@ -4,16 +4,17 @@ import {AuthorizedResearchTransport} from './upload';
 import type {ResearchRecorder} from './ResearchRecorder';
 import type {LocalSession} from '../ui/SessionRepository';
 import type {ItemSessionData} from '../items/types';
-interface Grant {sessionId:string;expiresAt:number;issuedAt:number;approvalId:string;scope:string;collectionApproved:boolean}
-interface Enrollment {token:string;grant:Grant;authorizedAt:number;revoked?:boolean}
+interface Grant {sessionId:string;expiresAt:number;issuedAt:number;approvalId:string;scope:string;collectionApproved:boolean;identityAllowed?:boolean}
+interface Enrollment {token:string;grant:Grant;authorizedAt:number;revoked?:boolean;identityAcknowledged?:boolean;identityError?:string}
 export const AUTH_KEY='mmc.research.authorizations.v1';
 interface Options {enabled:boolean;url:string;publishableKey:string;storage:Storage;recorder:ResearchRecorder;session:(sid:string)=>Promise<LocalSession|undefined>;data:(sid:string)=>ItemSessionData;warn:(message:string)=>void;request?:typeof fetch;now?:()=>number}
 /** Live lifecycle controller. Instantiated by Application even when collection is disabled. */
 export class ResearchSync {
  readonly outbox:SyncOutbox;private enrollments:Record<string,Enrollment>={};private pending:Enrollment|null=null;private authorizationUnreadable=false;
- private flight:Promise<void>|null=null;private timer:ReturnType<typeof setInterval>|null=null;private dirty=new Set<string>();private warned=false;
+ private flight:Promise<void>|null=null;private timer:ReturnType<typeof setInterval>|null=null;private dirty=new Set<string>();private warned=false;private rerun=false;
+ private completionQueued=new Map<string,string>();
  constructor(private o:Options){this.outbox=new SyncOutbox(o.storage,()=>this.now());
-  try{const raw=o.storage.getItem(AUTH_KEY);if(raw){const parsed=JSON.parse(raw);if(!parsed||typeof parsed!=='object'||Array.isArray(parsed)||Object.keys(parsed).length>32)throw Error('Invalid authorizations');this.enrollments=parsed;}}catch{this.authorizationUnreadable=true;this.fail();}
+  try{const raw=o.storage.getItem(AUTH_KEY);if(raw){const parsed=JSON.parse(raw);if(!parsed||typeof parsed!=='object'||Array.isArray(parsed)||Object.keys(parsed).length>2048)throw Error('Invalid authorizations');this.enrollments=parsed;}}catch{this.authorizationUnreadable=true;this.fail();}
  }
  private now(){return this.o.now?.()??Date.now();}
  private fail(){if(!this.warned){this.warned=true;this.o.warn('Research synchronization needs attention. Local records and CSV exports are preserved; tell the researcher.');}}
@@ -23,10 +24,12 @@ export class ResearchSync {
   const token=new URLSearchParams(fragment.replace(/^#/,'' )).get('research');if(!token)return;
   if(!this.o.enabled||this.authorizationUnreadable)return;
   try{if(token.length>4096)throw Error('Invalid grant');const b=token.split('.')[0].replace(/-/g,'+').replace(/_/g,'/');const grant=JSON.parse(atob(b)) as Grant;const e={token,grant,authorizedAt:this.now()};if(!this.valid(e)||!grant.approvalId)throw Error('Invalid grant');
-   const existing=this.enrollments[grant.sessionId];if(existing){this.enrollments[grant.sessionId]=e;this.persist();this.outbox.wake(grant.sessionId);this.dirty.add(grant.sessionId);}else this.pending=e;
+   const existing=this.enrollments[grant.sessionId];if(existing){this.enrollments[grant.sessionId]={...e,identityAcknowledged:existing.identityAcknowledged};this.persist();this.outbox.wake(grant.sessionId);this.dirty.add(grant.sessionId);}else this.pending=e;
   }catch{this.fail();}
  }
- private persist(){if(Object.keys(this.enrollments).length>32)throw Error('Research authorization capacity reached.');this.o.storage.setItem(AUTH_KEY,JSON.stringify(this.enrollments));}
+ private persist(){if(Object.keys(this.enrollments).length>2048)throw Error('Research authorization capacity reached.');this.o.storage.setItem(AUTH_KEY,JSON.stringify(this.enrollments));}
+ /** Called only for a durable NEW-adventure automatic enrollment entry, including delayed offline issuance. */
+ acceptAutomaticSession(sid:string,token:string){this.acceptLink('#research='+encodeURIComponent(token));if(this.pending?.grant.sessionId===sid&&this.pending.grant.identityAllowed===true)this.begin(sid,true);}
  /** Grants can enroll only a NEW, empty local session. Historical saves are never adopted. */
  newSessionId():string|undefined{
   const e=this.pending;if(!this.o.enabled||this.authorizationUnreadable||!this.valid(e))return;
@@ -39,7 +42,7 @@ export class ResearchSync {
    if(this.valid(this.enrollments[sid])){this.dirty.add(sid);void this.tick();}
   }catch{this.fail();}
  }
- saved(sid:string){if(this.o.enabled&&this.valid(this.enrollments[sid])){this.dirty.add(sid);try{if(this.o.data(sid).gameplayCompletedAt)void this.tick();}catch{this.fail();}}}
+ saved(sid:string){if(this.o.enabled&&this.valid(this.enrollments[sid])){this.dirty.add(sid);try{const completed=this.o.data(sid).gameplayCompletedAt;if(completed&&this.completionQueued.get(sid)!==completed){this.completionQueued.set(sid,completed);if(this.flight)this.rerun=true;void this.tick();}}catch{this.fail();}}}
  start(){if(!this.o.enabled||this.timer)return;for(const sid of Object.keys(this.enrollments))if(this.valid(this.enrollments[sid]))this.dirty.add(sid);this.timer=setInterval(()=>void this.tick(),10_000);void this.tick();}
  online(){if(!this.o.enabled)return;for(const sid of Object.keys(this.enrollments))if(this.valid(this.enrollments[sid])){this.outbox.wake(sid);this.dirty.add(sid);}void this.tick();}
  private async capture(sid:string){
@@ -57,7 +60,7 @@ export class ResearchSync {
   const bundle=buildResearchBundle(session,data,journal),fingerprint=JSON.stringify({...bundle,exportedAt:''});
   this.outbox.enqueue(bundle,data.round??0,fingerprint);
  }
- tick():Promise<void>{if(!this.o.enabled)return Promise.resolve();if(this.flight)return this.flight;this.flight=this.run().finally(()=>{this.flight=null;});return this.flight;}
+ tick():Promise<void>{if(!this.o.enabled)return Promise.resolve();if(this.flight)return this.flight;this.flight=this.run().finally(()=>{this.flight=null;if(this.rerun){this.rerun=false;void this.tick();}});return this.flight;}
  private async run():Promise<void>{
   const work=async()=>{
    for(const [sid,e]of Object.entries(this.enrollments)){
@@ -71,6 +74,12 @@ export class ResearchSync {
        const receipt=await transport.send(batch.bundle,batch.key);this.outbox.acknowledge(sid,batch,receipt);
       }catch(error){const status=(error as {status?:number}).status;this.outbox.fail(sid,batch,status);if(status===401||status===403){e.revoked=true;this.persist();}if(status&&[401,403,409,413,415,422].includes(status))this.fail();break;}
      }
+     if(e.grant.identityAllowed&&!e.identityAcknowledged&&this.outbox.read(sid).acknowledged>0){
+      try{const session=await this.o.session(sid);if(!session?.enteredIdentity)throw Error('identity_source_unavailable');
+       const transport=new AuthorizedResearchTransport({url:this.o.url,publishableKey:this.o.publishableKey,capability:e.token,collectionAuthorized:true},this.o.request);
+       await transport.sendIdentity(sid,session.enteredIdentity);e.identityAcknowledged=true;delete e.identityError;this.persist();
+      }catch(error){e.identityError=(error as {status?:number}).status?'http_'+(error as {status:number}).status:'identity_pending';this.persist();this.fail();}
+     }
     }catch{this.fail();}
    }
   };
@@ -83,7 +92,7 @@ export class ResearchSync {
    const e=this.enrollments[sid],d=items[sid];let journalEvents:number|null=null,queue:unknown=null;
    try{const j=JSON.parse(this.o.storage.getItem('mmc.research.v1:'+sid)??'null');journalEvents=j?.events?.length??0;}catch{}
    try{const q=this.outbox.read(sid);queue={pending:q.entries.length,acknowledgedSequence:q.acknowledged,oldestReason:q.entries[0]?.reason??null,oldestState:q.entries[0]?.state??null,attempts:q.entries[0]?.attempts??0};}catch{queue={unreadable:true};}
-   return {sessionId:sid,authorized:this.valid(e),revoked:e?.revoked??false,expiresAt:e?.grant?.expiresAt??null,trainingResponses:d?.training?.responses.length??0,modelExamples:d?.knn?.examples.length??0,encounters:d?.encounters.length??0,predictions:d?.predictions?.length??0,completed:!!d?.gameplayCompletedAt,journalEvents,queue};
+   return {sessionId:sid,authorized:this.valid(e),revoked:e?.revoked??false,expiresAt:e?.grant?.expiresAt??null,identityRequired:e?.grant?.identityAllowed===true,identityAcknowledged:e?.identityAcknowledged??false,identityError:e?.identityError??null,trainingResponses:d?.training?.responses.length??0,modelExamples:d?.knn?.examples.length??0,encounters:d?.encounters.length??0,predictions:d?.predictions?.length??0,completed:!!d?.gameplayCompletedAt,journalEvents,queue};
   })};
  }
  stopAll(){this.pending=null;for(const sid of Object.keys(this.enrollments))this.stopSession(sid);}

@@ -1,7 +1,7 @@
 export type Checkpoint = 'TUTORIAL'|'TRAINING'|'TRAINING_COMPLETE'|'MAIN_GAME'|'EXPLORATION'|'RESULTS';
 /** Local identity + progress record. firstName/lastName exist only for sessions created with the two-field form;
  * older sessions keep their single `displayName` (nickname) untouched. Names never enter research or item records. */
-export interface LocalSession { id:string; displayName:string; firstName?:string; lastName?:string; identityCollected?:boolean; checkpoint:Checkpoint; tutorialComplete:boolean; trainingComplete:boolean; lastSavedAt:string }
+export interface LocalSession { id:string; displayName:string; firstName?:string; lastName?:string; enteredIdentity?:{firstName:string;lastName:string}; identityCollected?:boolean; checkpoint:Checkpoint; tutorialComplete:boolean; trainingComplete:boolean; lastSavedAt:string }
 export interface SessionRepository { findByName(name:string):Promise<LocalSession[]>; findByPerson?(first:string,last:string):Promise<LocalSession[]>; save(session:LocalSession):Promise<void> }
 export const sessionKey='mmc.sessions.v1';
 export const normalizeName=(name:string)=>name.trim().replace(/\s+/g,' ').normalize('NFC').toLocaleLowerCase('en-US');
@@ -20,6 +20,7 @@ export function namePartProblem(value:string,label:'first'|'last'):string{
 export const fullName=(first:string,last:string)=>`${cleanNamePart(first)} ${cleanNamePart(last)}`.trim();
 export function validSession(value:unknown):value is LocalSession {
  const s=value as LocalSession;
+ if(s?.enteredIdentity!==undefined){const i=s.enteredIdentity;if(!i||typeof i.firstName!=='string'||typeof i.lastName!=='string'||!i.firstName.trim()||!i.lastName.trim()||i.firstName.length>30||i.lastName.length>30||/[\x00-\x1f\x7f]/.test(i.firstName+i.lastName))return false;}
  return !!s && typeof s.id==='string' && !!s.id && typeof s.displayName==='string' && s.displayName.trim().length>0 && s.displayName.length<=2*NAME_PART_MAX+1 && (s.firstName===undefined||(typeof s.firstName==='string'&&s.firstName.length>0&&s.firstName.length<=NAME_PART_MAX)) && (s.lastName===undefined||(typeof s.lastName==='string'&&s.lastName.length>0&&s.lastName.length<=NAME_PART_MAX)) && ((s.firstName===undefined)===(s.lastName===undefined)) && (s.identityCollected===undefined||typeof s.identityCollected==='boolean') && typeof s.tutorialComplete==='boolean' && typeof s.trainingComplete==='boolean' && typeof s.lastSavedAt==='string' && Number.isFinite(Date.parse(s.lastSavedAt)) && ['TUTORIAL','TRAINING','TRAINING_COMPLETE','MAIN_GAME','EXPLORATION','RESULTS'].includes(s.checkpoint) && (!s.trainingComplete||s.tutorialComplete) && (s.checkpoint==='TUTORIAL'||s.tutorialComplete) && (!['TRAINING_COMPLETE','MAIN_GAME','RESULTS'].includes(s.checkpoint)||s.trainingComplete);
 }
 /** Browser-only adapter; replace with an authenticated backend adapter later. Never key records by display name. */

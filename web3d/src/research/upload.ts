@@ -13,6 +13,11 @@ export class DisabledResearchTransport implements FutureResearchTransport {
  */
 export class AuthorizedResearchTransport implements FutureResearchTransport {
  constructor(private config:{url:string;publishableKey:string;capability:string;collectionAuthorized:boolean;sequence?:number},private request:typeof fetch=fetch){}
+ async sendIdentity(sessionId:string,identity:{firstName:string;lastName:string}):Promise<void>{
+  const base=new URL(this.config.url);if(!this.config.collectionAuthorized||base.protocol!=='https:'||base.username||base.password||base.pathname!=='/'||base.search||base.hash||!this.config.publishableKey.startsWith('sb_publishable_'))throw Error('Invalid public identity configuration.');
+  const request=this.request,response=await request(new URL('/functions/v1/mmc-research-ingest/identity',base),{method:'POST',headers:{'Content-Type':'application/json',apikey:this.config.publishableKey,Authorization:`Bearer ${this.config.capability}`},body:JSON.stringify({sessionId,firstName:identity.firstName,lastName:identity.lastName}),signal:AbortSignal.timeout(10000),credentials:'omit',cache:'no-store'});
+  if(!response.ok)throw Object.assign(Error('Identity delivery unavailable.'),{status:response.status});const ack=await response.json();if(ack.sessionId!==sessionId||ack.saved!==true)throw Error('Incomplete identity acknowledgment.');
+ }
  async send(bundle:ResearchBundle,idempotencyKey:string):Promise<DeliveryReceipt>{
   if(!this.config.collectionAuthorized)throw Error('Collection not authorized.');
   if(bundle.identity.status==='recorded')throw Error('Identity uploads are not authorized.');

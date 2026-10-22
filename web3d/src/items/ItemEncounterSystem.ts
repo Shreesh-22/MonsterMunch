@@ -352,6 +352,7 @@ export class ItemEncounterSystem {
   // ------------------------------------------------------------------------------------------ interaction
   act(actionId: string): void {
     if (!this.active || !this.game.isGameplayEnabled) return;
+    if(['inspect','see-clues','back','continue','skip-visual'].includes(actionId)){const itemId=this.interaction?.slot.itemId??this.focus?.itemId;if(itemId)this.prompt.research?.record(this.sessionId,'ui_action',{itemId,metadata:{action:actionId,attempted:true,encounterId:this.interaction?.record?.encounterId??null,practice:!!this.interaction?.slot.practice}});}
     if (actionId === 'inspect') this.inspect();
     else if (actionId === 'see-clues') this.openClues();
     else if (actionId === 'back') this.backToDecision();

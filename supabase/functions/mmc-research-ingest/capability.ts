@@ -1,5 +1,5 @@
 import type {Capability} from './handler.ts';
-export interface ResearchGrant extends Capability {aud:'mmc-research';approvalId:string;issuedAt:number;nonce?:string;purpose?:'administrator-self-test';administratorId?:string}
+export interface ResearchGrant extends Capability {aud:'mmc-research';approvalId:string;issuedAt:number;nonce?:string;purpose?:'administrator-self-test'|'automatic-supervised';administratorId?:string;identityAllowed?:boolean;verification?:boolean}
 const bytes=(s:string)=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const encoded=(b:Uint8Array)=>btoa(String.fromCharCode(...b)).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_');
 const key=(secret:string)=>crypto.subtle.importKey('raw',new TextEncoder().encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);

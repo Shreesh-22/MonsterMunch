@@ -67,7 +67,7 @@ export class Application {
     let researchWarningShown=false;this.research.onError=()=>{if(!researchWarningShown){researchWarningShown=true;this.notify('Research records could not be saved locally. Keep this tab open and tell the researcher.','warning');}};
     this.researchSync=new ResearchSync({enabled:CENTRALIZED_COLLECTION_ENABLED,url:import.meta.env.VITE_SUPABASE_URL??'',publishableKey:import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY??'',storage:localStorage,recorder:this.research,
       session:async sid=>this.session?.id===sid?this.session:(await new LocalSessionRepository().list()).find(s=>s.id===sid),data:sid=>new ItemSessionStore().get(sid),warn:message=>this.notify(message,'warning')});
-    const researchFragment=location.hash;if(new URLSearchParams(researchFragment.slice(1)).has('research'))history.replaceState(null,'',location.pathname+location.search);
+    const researchFragment=new URLSearchParams(location.hash.slice(1));if(['research','access_token','refresh_token'].some(k=>researchFragment.has(k)))history.replaceState(null,'',location.pathname+location.search);
     this.research.onSaved=sid=>this.researchSync.saved(sid);window.addEventListener('online',()=>this.researchSync.online());
     this.normalResearch=new NormalResearch(this.researchSync,message=>this.notify(message,'warning'),CENTRALIZED_COLLECTION_ENABLED);this.researchSync.start();
     (window as unknown as {__mmcResearchDiagnostics:()=>unknown}).__mmcResearchDiagnostics=()=>({authorization:this.normalResearch.diagnostics(),synchronization:this.researchSync.diagnostics(this.session?.id)});
@@ -152,7 +152,7 @@ export class Application {
       case 'play': void this.continueSession(); break;
       case 'leaderboard': this.arcade.setMenuLeaderboard(this.leaderboardSource?.()??[]); this.onLeaderboardOpened?.(); this.state.navigate('LEADERBOARD'); break;
       case 'play-again': this.onPlayAgain?.(); break;
-      case 'continue-adventure': if(this.matches.length===1)void this.begin(this.matches[0]); break;
+      case 'continue-adventure': {const selected=this.matches.length===1?this.matches[0]:this.matches.find(s=>s.id===this.root.querySelector<HTMLSelectElement>('#mmc-resume-session')?.value);if(selected)void this.begin(selected);break;}
       case 'new-adventure': if(!this.sessionBusy&&this.state.snapshot.current==='MAIN_MENU'&&this.matches.length){this.sessionBusy=true;void this.newSession().finally(()=>this.sessionBusy=false);} break;
       case 'return-training': void this.returnToTraining(); break;
       case 'begin-main-game': if(this.session?.trainingComplete)void this.advance('MAIN_GAME').catch(()=>this.notify('Progress could not be saved. Please try again.','warning')); break;
@@ -175,9 +175,14 @@ export class Application {
   private renderMenuMatches():void{
     const found=this.matches.length>0;
     this.root.querySelector<HTMLElement>('#mmc-resume')!.hidden=!found;
-    this.root.querySelector<HTMLElement>('#mmc-play')!.hidden=found;
-    this.root.querySelector<HTMLElement>('#mmc-continue-wrap')!.hidden=this.matches.length!==1;
-    this.root.querySelector('#mmc-resume-message')!.textContent=this.matches.length===1?'Welcome back!':"There’s more than one adventure with this name. Start a new adventure, or ask your teacher for help. Your other adventures will stay safe.";
+    this.root.querySelector<HTMLElement>('#mmc-play')!.hidden=false;
+    this.root.querySelector<HTMLElement>('[data-action="new-adventure"]')!.hidden=true;
+    this.root.querySelector<HTMLElement>('#mmc-continue-wrap')!.hidden=!found;
+    let selector=this.root.querySelector<HTMLSelectElement>('#mmc-resume-session');
+    if(!selector){selector=document.createElement('select');selector.id='mmc-resume-session';selector.setAttribute('aria-label','Saved adventure to resume');this.root.querySelector('#mmc-continue-wrap')!.prepend(selector);}
+    selector.hidden=this.matches.length<=1;selector.replaceChildren(new Option('Choose an adventure with your researcher',''));
+    if(this.matches.length>1)for(const s of this.matches)selector.append(new Option(`${new Date(s.lastSavedAt).toLocaleString()} · ${s.checkpoint} · ${s.id}`,s.id));
+    this.root.querySelector('#mmc-resume-message')!.textContent=this.matches.length===1?'Welcome back!':'Names can match multiple adventures. Start a new adventure, or ask your researcher to select the exact session to resume.';
   }
   private async lookupReturning():Promise<void>{
     const version=this.lookupVersion,name=this.sessionDraft.displayName.trim();
@@ -203,28 +208,23 @@ export class Application {
       first.setAttribute('aria-invalid',String(!!problems[0]));last.setAttribute('aria-invalid',String(!!problems[1]));
       validation.textContent=problems[0]&&problems[1]&&!cleanNamePart(first.value)&&!cleanNamePart(last.value)?'Please enter your first name and last name.':problems.filter(Boolean).join(' ');
       if(problems[0]||problems[1]){(problems[0]?first:last).focus();return;}
-      first.value=this.sessionDraft.firstName=cleanNamePart(first.value);last.value=this.sessionDraft.lastName=cleanNamePart(last.value);
+      this.sessionDraft.firstName=cleanNamePart(first.value);this.sessionDraft.lastName=cleanNamePart(last.value);
       name=fullName(first.value,last.value);
     } else validation.textContent='';
     this.sessionDraft.displayName=name;
     this.lookupVersion++;clearTimeout(this.lookupTimer);
     this.sessionBusy=true;
     try{
-      this.matches=await this.findReturning(name);
-      if(!this.collectNicknames)this.matches=this.matches.filter(s=>s.identityCollected===false).sort((a,b)=>b.lastSavedAt.localeCompare(a.lastSavedAt)).slice(0,1);
-      if(!this.matches.length)await this.newSession();
-      else{
-        this.renderMenuMatches();
-        this.root.querySelector<HTMLButtonElement>('[data-action="continue-adventure"]')?.focus();
-      }
+      await this.newSession();
     }catch{validation.textContent='Progress could not be read or saved on this browser. Check browser storage and try again. Existing progress has not been replaced.';}
     finally{this.sessionBusy=false;}
   }
   private async newSession():Promise<void>{
     const name=this.sessionDraft.displayName.trim();if(!name||name.length>2*NAME_PART_MAX+1)return;
-    await this.normalResearch.prepareNew();
+    const eligibleId=await this.normalResearch.prepareNew();
     const names=this.collectNicknames?{firstName:cleanNamePart(this.sessionDraft.firstName),lastName:cleanNamePart(this.sessionDraft.lastName)}:{};
-    const session:SessionContext={id:this.researchSync.newSessionId()??crypto.randomUUID(),displayName:name,...names,identityCollected:this.collectNicknames,checkpoint:'TUTORIAL',tutorialComplete:false,trainingComplete:false,lastSavedAt:new Date().toISOString()};
+    const enteredIdentity=this.collectNicknames?{firstName:this.root.querySelector<HTMLInputElement>('#mmc-first-name')!.value,lastName:this.root.querySelector<HTMLInputElement>('#mmc-last-name')!.value}:undefined;
+    const session:SessionContext={id:eligibleId??this.researchSync.newSessionId()??crypto.randomUUID(),displayName:name,...names,...(enteredIdentity?{enteredIdentity}:{}),identityCollected:this.collectNicknames,checkpoint:'TUTORIAL',tutorialComplete:false,trainingComplete:false,lastSavedAt:new Date().toISOString()};
     try{await this.repository.save(session);await this.begin(session,true);}catch{this.notify('Your progress could not be saved. Check browser storage and try again.','warning');}
   }
   private async begin(session:SessionContext,isNew=false):Promise<void>{

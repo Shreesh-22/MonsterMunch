@@ -1,7 +1,7 @@
 import {boundedJson,BodyError} from '../_shared/http.ts';
 import {normalizeResearch} from '../../backend/research.ts';
 import {DeliveryConflict,type Receipt} from '../../backend/store.ts';
-export interface Capability {sessionId:string;expiresAt:number;collectionApproved:boolean;scope:'research:write';authorizationHash?:string}
+export interface Capability {sessionId:string;expiresAt:number;collectionApproved:boolean;scope:'research:write';authorizationHash?:string;dataOrigin?:'participant'|'automated-verification'}
 export interface ResearchDeps {
  enabled:boolean;allowedOrigins:readonly string[];
  /** Must verify an institution-approved signed/opaque capability, never trust browser JSON/session IDs. */
@@ -13,7 +13,7 @@ export interface ResearchDeps {
 export function createResearchHandler(deps:ResearchDeps):(req:Request)=>Promise<Response>{return async req=>{
  const origin=req.headers.get('origin'),allowed=!!origin&&deps.allowedOrigins.includes(origin);
  const headers:Record<string,string>={'Content-Type':'application/json','Cache-Control':'no-store','Vary':'Origin','X-Content-Type-Options':'nosniff'};
- if(allowed){headers['Access-Control-Allow-Origin']=origin!;headers['Access-Control-Allow-Methods']='POST, OPTIONS';headers['Access-Control-Allow-Headers']='authorization, apikey, content-type';}
+ if(allowed){headers['Access-Control-Allow-Origin']=origin!;headers['Access-Control-Allow-Methods']='POST, OPTIONS';headers['Access-Control-Allow-Headers']='authorization, apikey, content-type, x-mmc-verification';}
  const reply=(status:number,error:string)=>new Response(JSON.stringify({error}),{status,headers});
  if(!allowed)return reply(403,'origin_not_allowed');
  if(req.method==='OPTIONS')return new Response(null,{status:204,headers});

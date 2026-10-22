@@ -1,3 +1,7 @@
+# Automatic collection — current workflow
+
+**Enter name → Play → automatic save.** Fresh browsers require no login, email, collection period, activation, reference, access code, checkbox or upload button. Names use the existing private identity table; research views remain name-free. New adventures receive new UUIDs and invisible server-issued write authority. Existing RLS, validation, retries and idempotency remain. The research team handles participation in person. See [current implementation and verification guide](research/STUDENT_IDENTITY_AND_SESSION_TRACKING.md). All owner-sign-in and period workflows described below are historical and superseded.
+
 # Owner browser recovery — October 21, 2026
 
 Native browser upload delivery also now calls fetch without an invalid class receiver, fixing a browser-only pre-network failure confirmed by the full isolated round. The normal game now offers optional passwordless **Owner self-test access** when its saved owner identity is missing or unusable. A server-allowlist status check precedes explicit own-test participation; new adventures alone receive new capabilities. The eighteen historical local saves are not enrolled. See [exact recovery steps and verification limits](research/OWNER_AUTHORIZATION_RECOVERY.md). This supersedes earlier statements that only a remembered former login could enable normal-URL own-testing. Classroom collection remains disabled.
