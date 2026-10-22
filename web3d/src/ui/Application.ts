@@ -152,7 +152,7 @@ export class Application {
       case 'play': void this.continueSession(); break;
       case 'leaderboard': this.arcade.setMenuLeaderboard(this.leaderboardSource?.()??[]); this.onLeaderboardOpened?.(); this.state.navigate('LEADERBOARD'); break;
       case 'play-again': this.onPlayAgain?.(); break;
-      case 'continue-adventure': {const selected=this.matches.length===1?this.matches[0]:this.matches.find(s=>s.id===this.root.querySelector<HTMLSelectElement>('#mmc-resume-session')?.value);if(selected)void this.begin(selected);break;}
+      case 'continue-adventure': {const recovery=this.root.querySelector<HTMLDetailsElement>('#mmc-resume')!;const selected=this.matches.find(s=>s.id===this.root.querySelector<HTMLSelectElement>('#mmc-resume-session')?.value);if(recovery.open&&selected&&!this.sessionBusy){this.sessionBusy=true;void this.begin(selected).finally(()=>this.sessionBusy=false);}break;}
       case 'new-adventure': if(!this.sessionBusy&&this.state.snapshot.current==='MAIN_MENU'&&this.matches.length){this.sessionBusy=true;void this.newSession().finally(()=>this.sessionBusy=false);} break;
       case 'return-training': void this.returnToTraining(); break;
       case 'begin-main-game': if(this.session?.trainingComplete)void this.advance('MAIN_GAME').catch(()=>this.notify('Progress could not be saved. Please try again.','warning')); break;
@@ -174,15 +174,19 @@ export class Application {
   }
   private renderMenuMatches():void{
     const found=this.matches.length>0;
-    this.root.querySelector<HTMLElement>('#mmc-resume')!.hidden=!found;
+    const recovery=this.root.querySelector<HTMLDetailsElement>('#mmc-resume')!;
+    recovery.hidden=!found;recovery.open=false;
     this.root.querySelector<HTMLElement>('#mmc-play')!.hidden=false;
     this.root.querySelector<HTMLElement>('[data-action="new-adventure"]')!.hidden=true;
     this.root.querySelector<HTMLElement>('#mmc-continue-wrap')!.hidden=!found;
+    const resume=this.root.querySelector<HTMLButtonElement>('[data-action="continue-adventure"]')!;
+    resume.disabled=true;
     let selector=this.root.querySelector<HTMLSelectElement>('#mmc-resume-session');
-    if(!selector){selector=document.createElement('select');selector.id='mmc-resume-session';selector.setAttribute('aria-label','Saved adventure to resume');this.root.querySelector('#mmc-continue-wrap')!.prepend(selector);}
-    selector.hidden=this.matches.length<=1;selector.replaceChildren(new Option('Choose an adventure with your researcher',''));
-    if(this.matches.length>1)for(const s of this.matches)selector.append(new Option(`${new Date(s.lastSavedAt).toLocaleString()} · ${s.checkpoint} · ${s.id}`,s.id));
-    this.root.querySelector('#mmc-resume-message')!.textContent=this.matches.length===1?'Welcome back!':'Names can match multiple adventures. Start a new adventure, or ask your researcher to select the exact session to resume.';
+    if(!selector){selector=document.createElement('select');selector.id='mmc-resume-session';selector.setAttribute('aria-label','Saved adventure to recover');this.root.querySelector('#mmc-continue-wrap')!.prepend(selector);selector.addEventListener('change',()=>{resume.disabled=!this.matches.some(s=>s.id===selector!.value);});}
+    selector.hidden=false;selector.replaceChildren(new Option('Choose the exact session with your researcher',''));
+    for(const s of this.matches)selector.append(new Option(`${new Date(s.lastSavedAt).toLocaleString()} · ${s.checkpoint} · ${s.id}`,s.id));
+    this.root.querySelector('#mmc-resume-message')!.textContent='Play always starts a new adventure. Only recover a saved adventure with your researcher, after checking its full session ID.';
+
   }
   private async lookupReturning():Promise<void>{
     const version=this.lookupVersion,name=this.sessionDraft.displayName.trim();
@@ -190,7 +194,7 @@ export class Application {
     if(this.collectNicknames&&(namePartProblem(this.sessionDraft.firstName,'first')||namePartProblem(this.sessionDraft.lastName,'last')))return;
     try{
       const matches=await this.findReturning(name);
-      if(version===this.lookupVersion&&this.state.snapshot.current==='MAIN_MENU'&&!this.sessionBusy){this.matches=this.collectNicknames?matches:matches.filter(s=>s.identityCollected===false).sort((a,b)=>b.lastSavedAt.localeCompare(a.lastSavedAt)).slice(0,1);this.renderMenuMatches();}
+      if(version===this.lookupVersion&&this.state.snapshot.current==='MAIN_MENU'&&!this.sessionBusy){this.matches=(this.collectNicknames?matches:matches.filter(s=>s.identityCollected===false).sort((a,b)=>b.lastSavedAt.localeCompare(a.lastSavedAt)).slice(0,1)).filter(s=>s.checkpoint!=='RESULTS');this.renderMenuMatches();}
     }catch{/* Submission displays storage failures; typing never replaces saved data. */}
   }
   /** Returning-student lookup: first + last name (older single-name saves match by nickname = full or first name). */
