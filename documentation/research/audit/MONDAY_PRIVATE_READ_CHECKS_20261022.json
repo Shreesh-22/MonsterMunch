@@ -1,0 +1,9 @@
+{
+  "student_sessions": 401,
+  "training_lab_results": 401,
+  "knn_models_summary": 401,
+  "gameplay_decisions": 401,
+  "final_game_results": 401,
+  "leaderboard_read": 200,
+  "browser_private_table_grants": 0
+}

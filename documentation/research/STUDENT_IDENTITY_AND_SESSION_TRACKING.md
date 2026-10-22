@@ -4,7 +4,7 @@ Current workflow: **ENTER NAME → PLAY → AUTOMATICALLY SAVE TO SUPABASE**.
 
 The research team handles eligibility and participation/consent in person. No student login, email, collection-period setup, access code, participation checkbox or upload button is part of the game. The normal production URL works in a fresh browser.
 
-- Play always creates a new random UUID, even if names match earlier saves. Explicit Continue resumes the selected UUID; name search is only a convenience, never authentication or a unique identifier.
+- Play always creates a new random UUID, even if names match earlier saves. Researcher recovery requires expanding the saved-adventure option and explicitly selecting the full UUID (even for one match); it resumes that UUID; name search is only a convenience, never authentication or a unique identifier.
 - Accepted raw first/last name inputs are preserved separately from normalized display/search names. Their exact mapping is saved to the existing restricted `mmc_identity.session_identity`, keyed by session UUID.
 - Training, actual KNN datasets/vectors, encounters, predictions/votes/neighbors, activity, observed player control attempts, completion/results and timestamps use the same UUID.
 - Names are excluded from research payloads and all five simplified views. They travel through a separate write-only identity channel after the first acknowledged research batch. The global leaderboard retains generated pseudonyms.
@@ -45,3 +45,5 @@ Focused checks cover fresh enrollment, no Auth calls, separate/repeated names, e
 The separately authorized hosted verification uses a new browser profile, normal game URL, real Training Lab answers, actual KNN decisions and natural five-minute game clocks. Its names are clearly marked `Verification Monday One` / `Verification Monday Two`, and `research_sessions.data_origin='automated-verification'` distinguishes engineering checks from student observations. The test marker grants no extra permissions. Engineering test leaderboard submissions are suppressed to preserve public rankings. Existing hosted records are not deleted or rewritten.
 
 For participant-only analysis, filter views by IDs from `mmc_research.research_sessions where data_origin='participant'`. Historical unknown source remains NULL; do not assume historical unknown/self-test data belongs in participant analysis. Both complete hosted rounds passed; exact session IDs, table counts, comparisons and limitations are in [the production verification report](AUTOMATIC_COLLECTION_PRODUCTION_VERIFICATION.md).
+
+For the private names/results query, shared-computer recovery instructions and final Monday checks, see [Monday research readiness](MONDAY_RESEARCH_READINESS.md).

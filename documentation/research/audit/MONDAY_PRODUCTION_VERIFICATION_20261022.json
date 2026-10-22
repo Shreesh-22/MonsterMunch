@@ -1,0 +1,83 @@
+{
+  "project_ref": "rkuwptrqfxgatnhyrnih",
+  "code_commit": "ddf81d1e349bdb3f2971c9952f89701bab687971",
+  "production_url": "https://monster-munch-six.vercel.app/",
+  "fresh_browser": true,
+  "same_browser_consecutive_students": true,
+  "authentication_requests": 0,
+  "ingestion_errors": 0,
+  "natural_five_minute_rounds": 2,
+  "leaderboard_test_submissions_suppressed": 3,
+  "connection_failure_retries": 1,
+  "idempotent_replays": 2,
+  "sessions": [
+    {
+      "session_id": "d93aef51-4f06-4c75-9ed4-228cfb94680f",
+      "data_origin": "automated-verification",
+      "name_mapping_exact": true,
+      "completed": true,
+      "counts": {
+        "research_sessions": 1,
+        "training_plans": 1,
+        "training_responses": 4,
+        "knn_models": 1,
+        "encounters": 5,
+        "prediction_explanations": 1,
+        "prediction_neighbors": 3,
+        "activity_events": 45,
+        "session_results": 1
+      },
+      "identity_rows": 1,
+      "view_rows": {
+        "student_sessions": 1,
+        "training_lab_results": 4,
+        "knn_models_summary": 1,
+        "gameplay_decisions": 5,
+        "final_game_results": 1
+      },
+      "game_score": 100,
+      "research_score": 1,
+      "completed_at": "2026-10-22 15:37:12.881+00",
+      "acknowledged_sequence": 33,
+      "all_values_match_local_source": true
+    },
+    {
+      "session_id": "e8790b75-c5e1-40bb-a6c6-c2c11fdea8ba",
+      "data_origin": "automated-verification",
+      "name_mapping_exact": true,
+      "completed": true,
+      "counts": {
+        "research_sessions": 1,
+        "training_plans": 1,
+        "training_responses": 6,
+        "knn_models": 1,
+        "encounters": 5,
+        "prediction_explanations": 1,
+        "prediction_neighbors": 3,
+        "activity_events": 45,
+        "session_results": 1
+      },
+      "identity_rows": 1,
+      "view_rows": {
+        "student_sessions": 1,
+        "training_lab_results": 6,
+        "knn_models_summary": 1,
+        "gameplay_decisions": 5,
+        "final_game_results": 1
+      },
+      "game_score": 100,
+      "research_score": 1,
+      "completed_at": "2026-10-22 15:42:37.697+00",
+      "acknowledged_sequence": 34,
+      "all_values_match_local_source": true
+    }
+  ],
+  "security": {
+    "rls": {
+      "tables": 12,
+      "protected": true
+    },
+    "browser_table_grants": 0
+  },
+  "verified_at": "2026-10-22T15:51:15.714068+00:00"
+}
