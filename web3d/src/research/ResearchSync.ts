@@ -39,7 +39,7 @@ export class ResearchSync {
    if(this.valid(this.enrollments[sid])){this.dirty.add(sid);void this.tick();}
   }catch{this.fail();}
  }
- saved(sid:string){if(this.o.enabled&&this.valid(this.enrollments[sid]))this.dirty.add(sid);}
+ saved(sid:string){if(this.o.enabled&&this.valid(this.enrollments[sid])){this.dirty.add(sid);try{if(this.o.data(sid).gameplayCompletedAt)void this.tick();}catch{this.fail();}}}
  start(){if(!this.o.enabled||this.timer)return;for(const sid of Object.keys(this.enrollments))if(this.valid(this.enrollments[sid]))this.dirty.add(sid);this.timer=setInterval(()=>void this.tick(),10_000);void this.tick();}
  online(){if(!this.o.enabled)return;for(const sid of Object.keys(this.enrollments))if(this.valid(this.enrollments[sid])){this.outbox.wake(sid);this.dirty.add(sid);}void this.tick();}
  private async capture(sid:string){
@@ -75,6 +75,16 @@ export class ResearchSync {
    }
   };
   try{if(typeof navigator!=='undefined'&&navigator.locks)await navigator.locks.request('mmc-research-sync',work);else await work();}catch{this.fail();}
+ }
+ diagnostics(currentSessionId?:string){
+  let items:Record<string,ItemSessionData>={};try{items=JSON.parse(this.o.storage.getItem('mmc.items.v1')??'{"sessions":{}}').sessions??{};}catch{}
+  const ids=[...new Set([...Object.keys(items),...Object.keys(this.enrollments),...(currentSessionId?[currentSessionId]:[])])];
+  return {enabled:this.o.enabled,currentSessionId:currentSessionId??null,sourceSessions:ids.length,sessions:ids.map(sid=>{
+   const e=this.enrollments[sid],d=items[sid];let journalEvents:number|null=null,queue:unknown=null;
+   try{const j=JSON.parse(this.o.storage.getItem('mmc.research.v1:'+sid)??'null');journalEvents=j?.events?.length??0;}catch{}
+   try{const q=this.outbox.read(sid);queue={pending:q.entries.length,acknowledgedSequence:q.acknowledged,oldestReason:q.entries[0]?.reason??null,oldestState:q.entries[0]?.state??null,attempts:q.entries[0]?.attempts??0};}catch{queue={unreadable:true};}
+   return {sessionId:sid,authorized:this.valid(e),revoked:e?.revoked??false,expiresAt:e?.grant?.expiresAt??null,trainingResponses:d?.training?.responses.length??0,modelExamples:d?.knn?.examples.length??0,encounters:d?.encounters.length??0,predictions:d?.predictions?.length??0,completed:!!d?.gameplayCompletedAt,journalEvents,queue};
+  })};
  }
  stopAll(){this.pending=null;for(const sid of Object.keys(this.enrollments))this.stopSession(sid);}
  stopSession(sid:string){if(this.pending?.grant.sessionId===sid)this.pending=null;const e=this.enrollments[sid];if(e){e.revoked=true;try{this.persist();}catch{this.fail();}}this.dirty.delete(sid);}

@@ -1,3 +1,5 @@
+> Current defaults, October 21, 2026: new Training Labs last **20 seconds** and new gameplay rounds last **300 seconds (5:00)**. Saved rounds retain their original limits. Gameplay time continues through KNN explanations and decision animations; the existing in-progress-decision expiry gate remains. The material below includes historical implementation/test details and older limits. See [current diagnostic](research/RESEARCH_PIPELINE_DIAGNOSTIC_20261021.md).
+
 # Item collection expansion (Oct 2026)
 
 Monster Munch City grew from **33 to 74 unique items**: **37 food and 37 non-food**. 41 new hand-built cartoon models were added.

@@ -95,7 +95,7 @@ export class ItemIntegration {
       }
     }
     if (this.encounters) { this.encounters.reduceMotion = this.ui.preferences.reduceMotion; this.encounters.setActive(inMainGame); }
-    if (inMainGame && this.encounters?.remaining) this.ui.updateHud({ objective: 'Find items for Munch', instruction: 'Follow the glowing arrows to find an item! Press Space when you’re close. Watch how Munch makes his decision! You have 1 minute 20 seconds.' });
+    if (inMainGame && this.encounters?.remaining) this.ui.updateHud({ objective: 'Find items for Munch', instruction: 'Follow the glowing arrows to find an item! Press Space when you’re close. Watch how Munch makes his decision! You have 5 minutes.' });
   }
 
   /** Show the gameplay tutorial once: first round only, before any encounter or challenge time exists. */
@@ -169,7 +169,7 @@ export class ItemIntegration {
       this.ui.onEncounterAction=id=>{if(id==='results')void this.finishGame(sessionId);};
     }finally{this.completing=false;}
   }
-  /** Play Again: archive the finished round, keep the trained model, start a fresh 3-minute challenge. */
+  /** Play Again: archive the finished round, keep the trained model, start a fresh 5-minute challenge. */
   private async playAgain():Promise<void>{
     const session=this.ui.session;if(!session||this.ui.state.snapshot.screen!=='RESULTS')return;
     try{this.disposeRound();this.store.startNewRound(session.id);await this.ui.playAgain();}

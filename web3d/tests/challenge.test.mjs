@@ -53,14 +53,14 @@ test('scoring uses the evaluation against the answer key (not the student labels
 });
 
 // ------------------------------------------------------------------ timer
-test('clock: starts at 180 s (3:00), MM:SS, counts only while the gate is play, warnings at 30 s and 10 s, expires once', () => {
+test('clock: starts at 300 s (5:00), MM:SS, counts only while the gate is play, warnings at 30 s and 10 s, expires once', () => {
   const saves = []; const store = new M.ItemSessionStore(memory());
-  assert.equal(M.CHALLENGE_SECONDS, 180);
+  assert.equal(M.CHALLENGE_SECONDS, 300);
   const clock = new M.ChallengeClock(store.challenge('t'), (s) => saves.push(s));
-  assert.equal(clock.remaining, 180); assert.equal(M.formatClock(180), '03:00'); assert.equal(M.formatClock(80), '01:20'); assert.equal(M.formatClock(61.2), '01:02'); assert.equal(M.formatClock(0), '00:00');
-  for (const gate of ['tutorial', 'paused', 'hidden', 'not-main-game']) { clock.tick(5, gate); assert.equal(clock.remaining, 180, `${gate} does not count`); }
+  assert.equal(clock.remaining, 300); assert.equal(M.formatClock(300), '05:00'); assert.equal(M.formatClock(80), '01:20'); assert.equal(M.formatClock(61.2), '01:02'); assert.equal(M.formatClock(0), '00:00');
+  for (const gate of ['tutorial', 'paused', 'hidden', 'not-main-game']) { clock.tick(5, gate); assert.equal(clock.remaining, 300, `${gate} does not count`); }
   const warnings = []; let expired = 0; clock.onWarning = (w) => warnings.push(w); clock.onExpired = () => expired++;
-  for (let i = 0; i < 149 * 10; i++) clock.tick(0.1, 'play');
+  for (let i = 0; i < 269 * 10; i++) clock.tick(0.1, 'play');
   assert.ok(Math.abs(clock.remaining - 31) < 1e-6); assert.deepEqual(warnings, []);
   for (let i = 0; i < 20; i++) clock.tick(0.1, 'play'); assert.deepEqual(warnings, [30]); assert.equal(clock.level, 'soft');
   for (let i = 0; i < 200; i++) clock.tick(0.1, 'play'); assert.deepEqual(warnings, [30, 10]); assert.equal(clock.level, 'urgent');
@@ -98,24 +98,24 @@ test('controller: real elapsed time — keeps running while Munch thinks/reacts/
   const store = new M.ItemSessionStore(memory()); const f = fakes();
   const c = new M.ChallengeController(f.game, store, 'c', f.encounters, f.ui);
   assert.equal(f.game.updaters.size, 1, 'one updater only');
-  f.step(10); assert.ok(Math.abs(c.clock.remaining - 170) < 1e-6);
+  f.step(10); assert.ok(Math.abs(c.clock.remaining - 290) < 1e-6);
   for (const st of ['thinking', 'visualizing', 'eating', 'leaving', 'explaining']) { f.encounters.interactionState = st; f.step(2); }
-  assert.ok(Math.abs(c.clock.remaining - 160) < 1e-6, 'decisions and explanations use real time');
+  assert.ok(Math.abs(c.clock.remaining - 280) < 1e-6, 'decisions and explanations use real time');
   f.encounters.interactionState = 'idle';
   f.ui.state.snapshot.gameplayEnabled = false; f.step(5); f.ui.state.snapshot.gameplayEnabled = true;   // pause / settings / map
   f.game.isGameplayEnabled = false; f.step(5); f.game.isGameplayEnabled = true;
   globalThis.document.hidden = true; f.step(5); globalThis.document.hidden = false;
   f.encounters.practiceActive = true; f.step(5); assert.equal(f.hud.at(-1).note, 'Practice'); f.encounters.practiceActive = false;
-  assert.ok(Math.abs(c.clock.remaining - 160) < 1e-6);
-  f.step(2); assert.ok(Math.abs(c.clock.remaining - 158) < 1e-6, 'resumes when control returns');
-  assert.equal(f.hud.at(-1).clock, '02:38'); assert.equal(f.hud.at(-1).running, true);
+  assert.ok(Math.abs(c.clock.remaining - 280) < 1e-6);
+  f.step(2); assert.ok(Math.abs(c.clock.remaining - 278) < 1e-6, 'resumes when control returns');
+  assert.equal(f.hud.at(-1).clock, '04:38'); assert.equal(f.hud.at(-1).running, true);
   c.dispose(); assert.equal(f.game.updaters.size, 0); assert.equal(f.hud.at(-1), null);
 });
 
 test('controller: time-out ends once, stops movement and new encounters; all-items ends early; resumed controller does not double-count', () => {
   const storage = memory(); const store = new M.ItemSessionStore(storage); const f = fakes();
   const c = new M.ChallengeController(f.game, store, 'e', f.encounters, f.ui); const ends = []; c.onEnd = (r) => ends.push(r);
-  f.step(140); c.dispose();
+  f.step(260); c.dispose();
   // reload: a second controller continues from the saved time (old one removed — no duplicate updaters)
   const f2 = fakes(); const c2 = new M.ChallengeController(f2.game, new M.ItemSessionStore(storage), 'e', f2.encounters, f2.ui); c2.onEnd = (r) => ends.push(r);
   assert.ok(Math.abs(c2.clock.remaining - 40) < 0.01, `remaining ${c2.clock.remaining}`);
@@ -130,7 +130,7 @@ test('controller: time-out ends once, stops movement and new encounters; all-ite
 test('controller: time runs out mid-prediction → that prediction finishes and is scored once, nothing new starts, the clue review finishes, then the round ends once', () => {
   const store = new M.ItemSessionStore(memory()); const f = fakes();
   const c = new M.ChallengeController(f.game, store, 'p', f.encounters, f.ui); const ends = []; c.onEnd = (r) => ends.push(r);
-  f.step(170); f.encounters.interactionState = 'visualizing'; f.encounters.predictionInFlight = true;
+  f.step(290); f.encounters.interactionState = 'visualizing'; f.encounters.predictionInFlight = true;
   f.step(12);
   assert.equal(c.clock.remaining, 0); assert.deepEqual(ends, [], 'waits for the decision under way');
   assert.equal(f.encounters.acceptingNew, false, 'no new encounter can start'); assert.equal(f.encounters.active, true, 'the current one is not aborted');
@@ -146,7 +146,7 @@ test('controller: time runs out mid-prediction → that prediction finishes and 
   assert.equal(f.encounters.active, false); assert.equal(f.locked, true);
   // an aborted decision (no record) also ends the round on the next frame
   const g = fakes(); const d = new M.ChallengeController(g.game, new M.ItemSessionStore(memory()), 'q', g.encounters, g.ui); const e2 = []; d.onEnd = (r) => e2.push(r);
-  g.encounters.predictionInFlight = true; g.step(181); assert.deepEqual(e2, []); g.encounters.predictionInFlight = false; g.step(0.2); assert.deepEqual(e2, ['time']);
+  g.encounters.predictionInFlight = true; g.step(301); assert.deepEqual(e2, []); g.encounters.predictionInFlight = false; g.step(0.2); assert.deepEqual(e2, ['time']);
 });
 
 test('controller: +100 / −50 pop once per saved prediction; replay (no save) awards nothing', () => {

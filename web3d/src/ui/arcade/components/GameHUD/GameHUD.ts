@@ -6,7 +6,7 @@ export type MinimapCorner = 'top-right' | 'top-left' | 'bottom-right' | 'bottom-
 export interface GameHUDProps {
   /** Remaining time in ms — read from YOUR timer engine every frame or tick. */
   timeRemainingMs: number;
-  /** Full challenge duration in ms (default 180 000 = the game's 3:00 challenge). */
+  /** Full challenge duration in ms (default 300 000 = the game's 5:00 challenge). */
   totalTimeMs?: number;
   score: number;
   correct: number;
@@ -35,7 +35,7 @@ export class GameHUD extends UIComponent<GameHUDProps> {
   private verdictEl?: HTMLElement;
 
   constructor(props: GameHUDProps) {
-    super({ totalTimeMs: 180_000, minimapCorner: 'top-right', lowTimeMs: 30_000, criticalTimeMs: 10_000, ...props }, 'mm-ui mm-hud');
+    super({ totalTimeMs: 300_000, minimapCorner: 'top-right', lowTimeMs: 30_000, criticalTimeMs: 10_000, ...props }, 'mm-ui mm-hud');
     this.prev = { score: props.score, correct: props.correct, wrong: props.wrong };
   }
 

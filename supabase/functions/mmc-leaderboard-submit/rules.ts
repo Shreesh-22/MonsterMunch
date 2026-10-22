@@ -7,7 +7,7 @@
 export const LEADERBOARD_RULES = {
   maxItems: 23, correctPoints: 100, wrongPoints: -50,
   /** Current rounds last three minutes; shorter historical rounds remain valid. */
-  maxDurationSeconds: 180,
+  maxDurationSeconds: 300,
   /** Every decision needs walking + thinking time: no more than one item per 2 s of play (plus one). */
   secondsPerItem: 2,
   maxFirstNameLength: 16,

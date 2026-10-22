@@ -42,7 +42,8 @@ All names below are columns, not new measurements. No student name or identity t
 | `training_item` | Original item ID, not a lookup against today's changing catalog. |
 | `presentation_order` | Original zero-based order; the first response has order 0. |
 | `student_selected_label` | Exact recorded class, displayed as `Food` or `Not Food`; original `non-food` means Not Food. Incorrect labels are never corrected. |
-| `correct_label`, `answer_correct` | **NULL**: the training response schema does not store the answer-key label at training time. These are explicitly unavailable placeholders, not false/incorrect answers. We do not infer them from later encounters or today's catalog. |
+| `correct_label`, `answer_correct` | Captured training-time answer key and correctness for new responses from the October 21 update. Historical rows remain **NULL**; keys are never inferred from today's catalog or later encounters. Student answers are preserved separately. |
+| `attempt` | Recorded attempt number for this item, when available; historical rows remain NULL. |
 | `response_seconds` | Recorded response duration, preserving source precision. |
 | `timing_basis` | `foreground-active` or historical `legacy-wall`. These measure different intervals and should be distinguished in analysis. |
 | `smell`, `texture`, `softness`, `color`, `shape` | Actual `features_displayed` values split into readable columns. Missing clues remain NULL. Original JSON retains any additional keys. |

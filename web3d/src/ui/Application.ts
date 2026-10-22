@@ -70,6 +70,7 @@ export class Application {
     const researchFragment=location.hash;if(new URLSearchParams(researchFragment.slice(1)).has('research'))history.replaceState(null,'',location.pathname+location.search);
     this.research.onSaved=sid=>this.researchSync.saved(sid);window.addEventListener('online',()=>this.researchSync.online());
     this.normalResearch=new NormalResearch(this.researchSync,message=>this.notify(message,'warning'),CENTRALIZED_COLLECTION_ENABLED);this.researchSync.start();
+    (window as unknown as {__mmcResearchDiagnostics:()=>unknown}).__mmcResearchDiagnostics=()=>({authorization:this.normalResearch.diagnostics(),synchronization:this.researchSync.diagnostics(this.session?.id)});
     const settingsEl = this.layers.SETTINGS.querySelector<HTMLElement>('[data-mmc="settings"]')!;
     this.settings = createSettings(settingsEl, { defaults: defaults(), initial: this.preferences, onApply: s => void this.applySettings(s), onClose: () => { if(this.state.snapshot.current === 'SETTINGS') this.state.close(); } });
     this.tutorial=new TutorialController(this.layers.TUTORIAL,()=>void this.finishTutorial());

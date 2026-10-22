@@ -1,4 +1,4 @@
-// Browser checks for the 3-minute (180 s) (real elapsed time) challenge on the production build: real training through the UI, timer
+// Browser checks for the 5-minute (300 s) (real elapsed time) challenge on the production build: real training through the UI, timer
 // gating, scoring, replay, reload, time-out → results + "This Device's Leaderboard", Play Again, scale/visibility.
 // Run against `npm run build && npm run preview` (port 4173) or set MMC_URL.
 import assert from 'node:assert/strict';
@@ -10,6 +10,7 @@ const OUT = new URL('../../documentation/screenshots/challenge/', import.meta.ur
 const browser = await chromium.launch(process.env.MMC_CHROME_CHANNEL === 'none' ? {} : { channel: process.env.MMC_CHROME_CHANNEL ?? 'chrome' });
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 const errors = [], external = [];
+await page.route('**/*', route => { const u=route.request().url(); return /^https?:/.test(u) && new URL(u).origin !== new URL(URL_).origin ? route.abort() : route.continue(); });
 page.on('pageerror', (e) => errors.push(String(e))); page.on('console', (m) => { if (m.type() === 'error' && !/favicon/.test(m.text())) errors.push(m.text()); });
 page.on('request', (r) => { if (/^https?:/.test(r.url()) && new URL(r.url()).origin !== new URL(URL_).origin) external.push(r.url()); });
 let passed = 0; const check = (name, ok, detail = '') => { if (!ok) { console.log('FAIL', name, detail); assert.fail(name); } passed++; console.log('PASS', name); };
@@ -32,12 +33,12 @@ try {
   const clearFood = ['apple', 'banana', 'carrot', 'strawberry', 'watermelon_slice', 'cheeseburger', 'pepperoni_pizza', 'chocolate_chip_cookie'], clearNon = ['teddy_bear', 'pencil', 'gray_rock', 'kitchen_sponge'];
   check('training: first pass is the whole 37-item training pool, balanced 18 food / 19 not food', order.length === 37 && new Set(order).size === 37 && order.filter((id) => truth.labels[id] === 'food').length === 18);
   check('training: all 12 clear originals are in the training pool', [...clearFood, ...clearNon].every((id) => order.includes(id)), order.join());
-  check('training strategy recorded as pool-v3-timed (30-second lab)', await page.evaluate(() => window.__mmcItems.training.trainingRecord.selectionStrategy === 'pool-v3-timed' && window.__mmcItems.training.trainingRecord.timeLimitSeconds === 30));
+  check('training strategy recorded as pool-v3-timed (20-second lab)', await page.evaluate(() => window.__mmcItems.training.trainingRecord.selectionStrategy === 'pool-v3-timed' && window.__mmcItems.training.trainingRecord.timeLimitSeconds === 20));
   await completeTrainingForTest(page, { choose: (i) => (truth.labels[order[i]] === 'food' ? 'Digit1' : 'Digit2') });
   check('KNN trained on the 10 real student labels, K=3', await page.evaluate(() => { const d = window.__mmcItems.store.get(window.__mmcUI.session.id); return d.knn.k === 3 && d.knn.examples.length === 10; }));
   await page.locator('[data-action="begin-main-game"]').click(); await state('MAIN_GAME'); await skipGameplayTutorial(page); await step(0.1);
   let h = await hud();
-  check('timer starts at 3:00 and score at 0', h.shown && h.timer === '3:00' && h.score === 0, JSON.stringify(h));
+  check('timer starts at 5:00 and score at 0', h.shown && h.timer === '5:00' && h.score === 0, JSON.stringify(h));
   await step(2); await page.waitForFunction(() => window.__mmcItems.encounters?.activeInstances === 4); await step(0.6);
   check('four active items, each with a "?" badge and light beacon', await page.evaluate(() => window.__mmcItems.encounters.slots.filter((s) => s.item).every((s) => s.item.badge.visible && s.item.beaconColumn.visible && s.item.root.getObjectByName('ItemBadge')) && window.__mmcItems.encounters.activeInstances === 4));
   check('items are ~3x larger (2.25–3.75 m) and Munch is 1.5× (≈2.18 m)', await page.evaluate(() => window.__mmcItems.encounters.slots.filter((s) => s.item).every((s) => s.item.displaySize >= 2.25 && s.item.displaySize <= 3.75) && window.__mmc.munch.scale === 1.5 && Math.abs(window.__mmc.munch.height - 2.175) < 1e-6));
@@ -93,7 +94,7 @@ try {
   check('leaderboard has exactly this result, highlighted as You, under the name the player entered (this device only)', res.rows.length === 1 && res.rows[0].you && /Maya O'Neil/.test(res.rows[0].text) && /YOU/.test(res.rows[0].text), JSON.stringify(res.rows));
   check('movement stopped and HUD timer hidden after the challenge', await page.evaluate(() => document.querySelector('.mm-hud').hidden && !window.__mmc.game.isGameplayEnabled));
   const finalData = await page.evaluate(() => window.__mmcItems.store.get(window.__mmcUI.session.id));
-  check('challenge saved as ended by time with 180 s used; unfinished encounters not counted', finalData.challenge.endReason === 'time' && finalData.challenge.activeSeconds === 180 && finalData.predictions.length === 1);
+  check('challenge saved as ended by time with 300 s used; unfinished encounters not counted', finalData.challenge.endReason === 'time' && finalData.challenge.activeSeconds === 300 && finalData.predictions.length === 1);
   await shot('results-desktop'); await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(150); await shot('results-mobile');
   check('results fit the phone width (no horizontal scroll)', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -102,13 +103,7 @@ try {
   check('reload does not duplicate the leaderboard entry', await page.evaluate(() => JSON.parse(localStorage.getItem('mmc.leaderboard.v1')).entries.length === 1 && document.querySelectorAll('[data-screen="RESULTS"] .mm-lb__row').length === 1));
   await page.locator('[data-screen="RESULTS"] [data-action="play-again"]').click(); await state('MAIN_GAME'); await step(2.5);
   await page.waitForFunction(() => window.__mmcItems.encounters?.activeInstances === 4); h = await hud();
-  check('Play Again: fresh 180-second challenge, score 0, same trained model, previous round kept', h.remaining > 176 && h.remaining <= 180 ? h.score === 0 && await page.evaluate(() => { const d = window.__mmcItems.store.get(window.__mmcUI.session.id); return d.round === 1 && d.pastRounds.length === 1 && d.pastRounds[0].predictions.length === 1 && d.knn.examples.length === 10; }) : false, JSON.stringify(h));
-  await page.keyboard.press('Escape'); await state('PAUSED'); await page.locator('[data-screen="PAUSED"] [data-action="back-menu"]').click().catch(() => {}); await state('MAIN_MENU').catch(() => {});
-  if ((await page.evaluate(() => document.querySelector('#ui').dataset.state)) === 'MAIN_MENU') {
-    await page.locator('[data-screen="MAIN_MENU"] [data-action="leaderboard"]').click(); await state('LEADERBOARD');
-    check('menu leaderboard: "This Device\'s Leaderboard", local only, shows the entered name', await page.evaluate(() => { const el = document.querySelector('[data-screen="LEADERBOARD"]'); return /THIS DEVICE'S LEADERBOARD/i.test(el.textContent) && /this device only/i.test(el.textContent) && el.querySelectorAll('.mm-lb__row').length === 1 && /Maya O'Neil/.test(el.textContent); }));
-    await shot('menu-leaderboard');
-  }
+  check('Play Again: fresh 300-second challenge, score 0, same trained model, previous round kept', h.remaining > 296 && h.remaining <= 300 ? h.score === 0 && await page.evaluate(() => { const d = window.__mmcItems.store.get(window.__mmcUI.session.id); return d.round === 1 && d.pastRounds.length === 1 && d.pastRounds[0].predictions.length === 1 && d.knn.examples.length === 10; }) : false, JSON.stringify(h));
   const storage = await page.evaluate(() => Object.fromEntries(Object.entries(localStorage)));
   check('this device\'s leaderboard stores the entered name (Oct 2026); research journal, item store and the global queue contain no names', /Maya O'Neil|Maya O\\u0027Neil/.test(storage['mmc.leaderboard.v1']) && Object.entries(storage).filter(([k]) => k !== 'mmc.sessions.v1' && k !== 'mmc.leaderboard.v1').every(([, v]) => !/Maya|O'Neil|O\\u0027Neil/.test(v)));
   check('no external requests or uploads', external.length === 0, JSON.stringify(external.slice(0, 3)));

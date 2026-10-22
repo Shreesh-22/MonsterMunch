@@ -321,7 +321,7 @@ export class ItemEncounterSystem {
       relaxLevel: choice.relaxLevel, pathFromPlayer: Number.isFinite(choice.pathFromPlayer) ? r3(choice.pathFromPlayer) : undefined,
       separation: Number.isFinite(choice.separation) ? r3(choice.separation) : null, playerAt: [r3(player.x), r3(player.z)],
     };
-    this.store.logEncounter(this.sessionId, entry);
+    this.store.logEncounter(this.sessionId, {...entry,features:{...this.catalog.get(id)!.features}});
     this.publishMarkers(true);
     void this.loadInto(slot, id);
   }

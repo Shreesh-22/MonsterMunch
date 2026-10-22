@@ -94,8 +94,8 @@ export function selectTrainingItems(truth: GroundTruth, available: ReadonlySet<I
   return order;
 }
 
-/** Timed Training Lab (Oct 2026): 30 seconds; students label as many items as they can. */
-export const TRAINING_TIME_LIMIT_SECONDS = 30;
+/** Timed Training Lab (Oct 2026): 20 seconds; students label as many items as they can. */
+export const TRAINING_TIME_LIMIT_SECONDS = 20;
 export const TIMED_SELECTION_STRATEGY = 'simple-v2-timed';
 /**
  * Item for presentation `index` in timed training. The first pass is the session's balanced set (`base`, the usual
@@ -148,7 +148,7 @@ export const CHALLENGE_ITEMS_PER_ROUND = 23;
 
 /**
  * First pass for the timed Training Lab: EVERY available training-pool item once, food and non-food alternating
- * (balanced at any point in the 30 seconds), deterministic per session. Returns [] when the catalog does not contain
+ * (balanced at any point in the 20 seconds), deterministic per session. Returns [] when the catalog does not contain
  * the expansion (callers then fall back to simple-v2).
  */
 export function selectTimedTrainingPool(truth: GroundTruth, available: ReadonlySet<ItemId>, seed: string): ItemId[] {

@@ -1,4 +1,4 @@
-// Timed (30-second) Training Lab: unlimited answers, repeats of the session's set, one model example per item with the
+// Timed (20-second) Training Lab: unlimited answers, repeats of the session's set, one model example per item with the
 // latest label, every answer recorded, and the research pipeline (normalizer → disposable PostgreSQL → readable
 // views) accepting any number of training responses. Synthetic data in memory only; nothing is sent anywhere.
 import test from 'node:test';
@@ -30,7 +30,7 @@ function timedSession(n, sid = 'synthetic-timed') {
     if (i > 0) store.appendTrainingItem(sid, C.timedTrainingItem(base, i, sid), i);
     const id = store.get(sid).training.order[i], item = catalog.get(id);
     const label = i < base.length ? (i % 2 ? 'non-food' : 'food') : (i % 2 ? 'food' : 'non-food');   // repeats answered the other way
-    store.recordResponse(sid, { itemId: id, order: i, studentLabel: label, featuresShown: item.features, shownAt: iso, answeredAt: iso, responseSeconds: 0.5 + i / 100, responseTimeBasis: 'foreground-active' });
+    store.recordResponse(sid, { itemId: id, order: i, studentLabel: label,groundTruthLabel:truth.label(id),answerCorrect:label===(truth.label(id)==='food'?'food':'non-food'), featuresShown: item.features, shownAt: iso, answeredAt: iso, responseSeconds: 0.5 + i / 100, responseTimeBasis: 'foreground-active' });
   }
   return { st, rec, store, sid };
 }
@@ -42,7 +42,7 @@ test('timed selection: first pass is the balanced set, then the SAME set repeats
   for (let k = 1; k < 4; k++) assert.deepEqual([...seq.slice(k * base.length, (k + 1) * base.length)].sort(), [...base].sort(), `pass ${k + 1} repeats the set once each`);
   assert.ok(seq.every((id, i) => i === 0 || id !== seq[i - 1]), 'never the same item twice in a row');
   assert.deepEqual(seq, Array.from({ length: 45 }, (_, i) => C.timedTrainingItem(base, i, 'synthetic-timed')), 'deterministic (a refresh shows the same next item)');
-  assert.equal(C.TRAINING_TIME_LIMIT_SECONDS, 30);
+  assert.equal(C.TRAINING_TIME_LIMIT_SECONDS, 20);
 });
 
 test('more than 10 answers are kept; repeats are numbered; the plan equals what was presented', () => {
@@ -54,7 +54,7 @@ test('more than 10 answers are kept; repeats are numbered; the plan equals what 
   assert.ok(t.responses.slice(0, 10).every((r) => r.attempt === 1));
   assert.ok(t.responses.slice(10).every((r) => r.attempt === 2), 'second pass marked attempt 2');
   assert.throws(() => store.recordResponse(sid, { ...t.responses[16] }), /does not match/, 'a double click on the same position is rejected');
-  assert.equal(t.timeLimitSeconds, 30); assert.equal(t.baseCount, base.length);
+  assert.equal(t.timeLimitSeconds, 20); assert.equal(t.baseCount, base.length);
 });
 
 test('KNN: one example per item with the student\'s LATEST label; labels never corrected; K stays 3', () => {
@@ -82,21 +82,21 @@ test('1–2 answers use the existing effective-K behaviour; no examples are inve
   }
 });
 
-test('time is saved monotonically, capped at 30 s, frozen once complete; 0-answer attempts restart cleanly', () => {
+test('time is saved monotonically, capped at 20 s, frozen once complete; 0-answer attempts restart cleanly', () => {
   const st = storage(), store = new C.ItemSessionStore(st), sid = 'synthetic-clock';
-  store.startTraining(sid, [base[0]], C.TIMED_SELECTION_STRATEGY, { timeLimitSeconds: 30, baseCount: base.length });
+  store.startTraining(sid, [base[0]], C.TIMED_SELECTION_STRATEGY, { timeLimitSeconds: 20, baseCount: base.length });
   store.saveTrainingTime(sid, 12.3456); assert.equal(store.get(sid).training.activeSeconds, 12.346);
   store.saveTrainingTime(sid, 5); assert.equal(store.get(sid).training.activeSeconds, 12.346, 'never goes back (refresh cannot reset the clock)');
-  store.saveTrainingTime(sid, 99); assert.equal(store.get(sid).training.activeSeconds, 30, 'never above the limit');
+  store.saveTrainingTime(sid, 99); assert.equal(store.get(sid).training.activeSeconds, 20, 'never above the limit');
   // a reload reads the same saved time
-  assert.equal(new C.ItemSessionStore(st).get(sid).training.activeSeconds, 30);
+  assert.equal(new C.ItemSessionStore(st).get(sid).training.activeSeconds, 20);
   const r = store.restartEmptyTraining(sid, base[0]); assert.equal(r.activeSeconds, 0); assert.deepEqual(r.order, [base[0]]);
   store.appendTrainingItem(sid, base[1], 1); assert.equal(store.get(sid).training.order.length, 2);
   store.appendTrainingItem(sid, base[1], 1); assert.equal(store.get(sid).training.order.length, 2, 'append is idempotent');
   store.recordResponse(sid, { itemId: base[0], order: 0, studentLabel: 'food', featuresShown: catalog.get(base[0]).features, shownAt: iso, answeredAt: iso, responseSeconds: 1, responseTimeBasis: 'foreground-active' });
   assert.throws(() => store.restartEmptyTraining(sid, base[0]), /empty/, 'an attempt with answers is never discarded');
-  const done = store.completeTraining(sid, 'time'); assert.equal(done.endReason, 'time'); assert.equal(done.activeSeconds, 30);
-  store.saveTrainingTime(sid, 1); assert.equal(store.get(sid).training.activeSeconds, 30, 'frozen after completion');
+  const done = store.completeTraining(sid, 'time'); assert.equal(done.endReason, 'time'); assert.equal(done.activeSeconds, 20);
+  store.saveTrainingTime(sid, 1); assert.equal(store.get(sid).training.activeSeconds, 20, 'frozen after completion');
 });
 
 test('research events record count, attempts/repeats, start + completion; bundle validates with 23 answers', () => {
@@ -108,7 +108,7 @@ test('research events record count, attempts/repeats, start + completion; bundle
   assert.deepEqual(labels.map((e) => e.metadata.attempt), store.get(sid).training.responses.map((r) => r.attempt));
   assert.ok(labels.slice(10).every((e) => e.metadata.repeat === true));
   const started = events.find((e) => e.type === 'training_started'), done = events.find((e) => e.type === 'training_completed');
-  assert.equal(started.metadata.timeLimitSeconds, 30); assert.equal(started.metadata.timed, true);
+  assert.equal(started.metadata.timeLimitSeconds, 20); assert.equal(started.metadata.timed, true);
   assert.equal(done.metadata.count, 23); assert.equal(done.metadata.distinctItems, base.length); assert.equal(done.metadata.repeatResponses, 23 - base.length);
   assert.equal(done.metadata.endReason, 'time');
   const session = { id: sid, displayName: 'Synthetic', identityCollected: false, checkpoint: 'TRAINING_COMPLETE', tutorialComplete: true, trainingComplete: true, lastSavedAt: iso };
@@ -139,6 +139,9 @@ test('Supabase pipeline: normalizer → all migrations (disposable PostgreSQL) �
     await C.persistResearch(adapter, b, 'synthetic_delivery_key_timed', sid);
     const one = async (sql) => (await db.query(sql, [sid])).rows[0];
     assert.equal(Number((await one('SELECT count(*) AS c FROM public.training_lab_results WHERE session_id=$1')).c), 23, 'training_lab_results: one row per answer');
+    const observed=(await db.query('SELECT ground_truth_label,answer_correct,attempt,student_label FROM mmc_research.training_responses WHERE session_id=$1 ORDER BY presentation_order',[sid])).rows;
+    observed.forEach((row,i)=>{const src=store.get(sid).training.responses[i];assert.equal(row.student_label,src.studentLabel);assert.equal(row.ground_truth_label,src.groundTruthLabel);assert.equal(row.answer_correct,src.answerCorrect);assert.equal(row.attempt,src.attempt);});
+    const readable=(await db.query('SELECT correct_label,answer_correct FROM public.training_lab_results WHERE session_id=$1 ORDER BY presentation_order',[sid])).rows;assert.ok(readable.every((x,i)=>x.correct_label===(observed[i].ground_truth_label==='food'?'Food':'Not Food')&&x.answer_correct===observed[i].answer_correct));
     const repeats = (await db.query('SELECT training_item, count(*) AS c FROM public.training_lab_results WHERE session_id=$1 GROUP BY 1 HAVING count(*)>1', [sid])).rows;
     assert.ok(repeats.length >= 1, 'repeated items appear as separate rows');
     assert.equal(Number((await one('SELECT training_responses FROM public.student_sessions WHERE session_id=$1')).training_responses), 23);

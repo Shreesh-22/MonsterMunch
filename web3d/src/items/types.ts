@@ -39,6 +39,8 @@ export interface TrainingResponse {
   order: number;
   /** Timed training: 1 for the first time this item was answered, 2+ for a repeat of the same item. */
   attempt?: number;
+  groundTruthLabel?: GroundTruthLabel;
+  answerCorrect?: boolean;
   studentLabel: StudentLabel;
   /** Feature values that were on screen when the student answered. */
   featuresShown: ItemFeatures;
@@ -56,7 +58,7 @@ export interface TrainingRecord {
   completed: boolean;
   startedAt: string;
   completedAt?: string;
-  /** Timed Training Lab (Oct 2026): seconds allowed (30). Absent on older 10-item sessions, which stay untimed. */
+  /** Timed Training Lab (Oct 2026): seconds allowed (20). Absent on older 10-item sessions, which stay untimed. */
   timeLimitSeconds?: number;
   /** Active (foreground, unpaused) training seconds used so far; monotonic, never above the limit. */
   activeSeconds?: number;
@@ -74,6 +76,8 @@ export type InteractionState = 'idle' | 'thinking' | 'predicting' | 'visualizing
 
 export interface EncounterLogEntry {
   encounterId?: string;
+  /** Actual feature snapshot captured at spawn, absent on legacy records. */
+  features?: ItemFeatures;
   itemId: ItemId;
   slot: number;
   spawnedAt: string;

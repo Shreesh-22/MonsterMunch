@@ -33,10 +33,10 @@ test('public name is first name + last initial only; full last names never appea
 
 test('submission validation: scoring rule, counts, duration, plausibility, no extra fields', () => {
   assert.ok(C.validateSubmission(good()).ok);
-  assert.ok(C.validateSubmission(good({ durationSeconds: 180 })).ok);
+  assert.ok(C.validateSubmission(good({ durationSeconds: 300 })).ok);
   const bad = { score: 999, correct: 2, items: 9, wrong: -1, durationSeconds: 0, submissionKey: 'short', displayName: 'Maya Lopez' };
   for (const [k, v] of Object.entries(bad)) assert.ok(!C.validateSubmission(good({ [k]: v })).ok, k);
-  assert.ok(!C.validateSubmission(good({ durationSeconds: 181 })).ok);
+  assert.ok(!C.validateSubmission(good({ durationSeconds: 301 })).ok);
   assert.ok(!C.validateSubmission(good({ correct: 20, wrong: 0, items: 20, score: 2000, durationSeconds: 20 })).ok, 'implausibly fast');
   assert.ok(C.validateSubmission(good({ correct: 20, wrong: 0, items: 20, score: 2000, durationSeconds: 80 })).ok);
   assert.ok(!C.validateSubmission({ ...good(), sessionId: 'x' }).ok, 'research ids are not accepted');
@@ -63,9 +63,9 @@ test('offline queue: one entry per round, same key on every retry, never lost, n
   };
   const g = new C.GlobalLeaderboard(cfg, s, fetchImpl, () => t);
   const r = { score: 250, correct: 3, wrong: 1, items: 4, durationSeconds: 80 };
-  const longRound=g.enqueue('long#0','Maya','Lopez',{...r,durationSeconds:180});
-  assert.equal(longRound.payload.durationSeconds,180);
-  assert.equal(g.enqueue('invalid-duration#0','Maya','Lopez',{...r,durationSeconds:181}),null);
+  const longRound=g.enqueue('long#0','Maya','Lopez',{...r,durationSeconds:300});
+  assert.equal(longRound.payload.durationSeconds,300);
+  assert.equal(g.enqueue('invalid-duration#0','Maya','Lopez',{...r,durationSeconds:301}),null);
   s.m.clear();
   const a = g.enqueue('sess#0', 'Maya', 'Lopez', r); const again = g.enqueue('sess#0', 'Maya', 'Lopez', r);
   assert.equal(a.submissionKey, again.submissionKey); assert.equal(g.pending.length, 1);
@@ -246,5 +246,5 @@ test('Production handler rejects identifying display names and accepts generated
  let writes=0;const handler=H.createHandler({pseudonymsOnly:true,configured:true,allowedOrigins:['https://game.example'],rateLimitSalt:'isolated-salt-'.repeat(4),submit:async()=>{writes++;return {data:[{entry_id:'e1',rank:1,duplicate:false}],error:null};}});
  const req=b=>new Request('https://local.example',{method:'POST',headers:{origin:'https://game.example','content-type':'application/json'},body:JSON.stringify(b)});
  assert.equal((await handler(req(good()))).status,422);assert.equal(writes,0);
- assert.equal((await handler(req(good({displayName:C.generatedDisplayName(good().submissionKey),durationSeconds:180})))).status,201);assert.equal(writes,1);
+ assert.equal((await handler(req(good({displayName:C.generatedDisplayName(good().submissionKey),durationSeconds:300})))).status,201);assert.equal(writes,1);
 });

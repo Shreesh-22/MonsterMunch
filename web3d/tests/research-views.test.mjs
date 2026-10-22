@@ -25,6 +25,7 @@ test('Readable views preserve source rows, exact values, missingness, cardinalit
  await db.exec(await readFile(new URL('../../documentation/research/audit/20261020_workspace_comments_rollback.sql',import.meta.url),'utf8'));
  assert.doesNotMatch((await db.query("select obj_description('public.student_sessions'::regclass,'pg_class') as description")).rows[0].description,/A1 - Primary/);
  await db.exec(comments);assert.deepEqual(await snapshot(),before);
+ await db.exec(await readFile(new URL('202610210001_training_observations_and_five_minute_rounds.sql',dir),'utf8'));
  const reports=await db.exec(await readFile(new URL('../../supabase/queries/research_workspace.sql',import.meta.url),'utf8'));assert.equal(reports.length,5);for(const report of reports)assert.equal(report.fields.at(-1).name,'session_id');
  assert.equal((await db.query('select * from public.student_sessions')).rows.length,2);
  const t=(await db.query('select * from public.training_lab_results')).rows[0];assert.equal(t.student_selected_label,'Not Food');assert.equal(t.correct_label,null);assert.equal(t.answer_correct,null);assert.equal(t.presentation_order,0);assert.equal(t.response_seconds,.123456789);assert.equal(t.smell,'sweet');assert.equal(t.texture,null);

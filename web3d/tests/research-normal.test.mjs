@@ -14,3 +14,9 @@ test('Anonymous normal gameplay never requests authorization or infers consent f
 test('Verified browser enrolls after explicit own-test participation; decline stops uploads',async()=>{const f=fixture(true);await f.obj.prepareNew();assert.equal(f.calls.length,1);assert.equal(f.accepted.length,0);const input=f.elements[0].children[0];input.checked=true;input.change();await f.obj.prepareNew();assert.equal(f.calls[1].body.action,'issue');assert.equal(f.calls[1].body.selfTest,true);assert.equal(f.accepted.length,1);input.checked=false;input.change();await new Promise(r=>setTimeout(r,0));assert.deepEqual(f.stopped,['own-session']);assert.equal(f.calls.at(-1).body.action,'revoke');assert.equal(f.data.has('mmc.research.admin.selftest.v1'),false);});
 
 test('Remembered participation renews the existing authorization and issues the next adventure automatically',async()=>{const f=fixture(true,true);await f.obj.prepareNew();assert.deepEqual(f.calls.filter(x=>x.body?.action).map(x=>x.body.action),['renew','issue']);assert.equal(f.calls[1].body.sessionId,'existing-own-session');assert.equal(f.accepted.length,2);});
+
+test('Normal-URL diagnostics distinguish missing identity and authorized participation without exposing credentials',async()=>{
+ const local=fixture();await local.obj.prepareNew();assert.equal(local.obj.diagnostics().state,'local_only_no_browser_identity');
+ const own=fixture(true,true);await own.obj.prepareNew();assert.equal(own.obj.diagnostics().state,'authorized_own_test');assert.equal(own.obj.diagnostics().participation,true);
+ assert.doesNotMatch(JSON.stringify(own.obj.diagnostics()),/verified-fixture|refresh-fixture|signed-fixture|consentReference/);
+});

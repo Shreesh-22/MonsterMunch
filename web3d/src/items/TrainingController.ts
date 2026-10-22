@@ -24,10 +24,10 @@ export const FEATURE_LABELS: Record<keyof ItemFeatures, { label: string; icon: s
  * records exactly what the student chose, resumes mid-way after a reload, and reports completion through the
  * existing Application contracts (setTraining / setTrainingCompletion / showTrainingCompletion).
  *
- * Timed Training Lab (Oct 2026): new sessions get 30 seconds of active time to label as many items as they can.
+ * Timed Training Lab (Oct 2026): new sessions get 20 seconds of active time to label as many items as they can.
  * The countdown starts when the first item is on screen, runs only while the Training Lab is the active screen and
  * the tab is visible (pause / hidden tab stop it), is saved about once a second (a refresh resumes with the time
- * left, never a fresh 30 s), and at 0 locks the buttons and builds the model from every answer given. After the
+ * left, never a fresh 20 s), and at 0 locks the buttons and builds the model from every answer given. After the
  * first pass through the session's balanced set the same items repeat (see timedTrainingItem). Older untimed
  * sessions (no timeLimitSeconds) keep the original 10-item flow.
  */
@@ -48,7 +48,7 @@ export class TrainingController {
   private lastSaved = 0;
   private shownLeft = -1;
   private expired = false;
-  /** After a 0-answer attempt: the clock waits at 30 s until the student's first answer. */
+  /** After a 0-answer attempt: the clock waits at 20 s until the student's first answer. */
   private waitingForFirst = false;
   private shownPerf = 0;
   /** Ignore answers this soon after a new item appears (a double click must not label the next item). */
@@ -117,13 +117,13 @@ export class TrainingController {
     if (!this.record!.responses.length) { this.retryEmpty(); return; }
     await this.finish('time');
   }
-  /** 0 answers when time ran out: no model is built; a fresh 30 s attempt starts with the student's first answer. */
+  /** 0 answers when time ran out: no model is built; a fresh 20 s attempt starts with the student's first answer. */
   private retryEmpty(): void {
     const sessionId = this.sessionId!, base = this.record!.order.slice(0, this.record!.baseCount ?? this.record!.order.length);
     this.record = this.store.restartEmptyTraining(sessionId, timedTrainingItem(base.length ? base : this.record!.order, 0, sessionId));
     this.active = 0; this.lastSaved = 0; this.expired = false; this.waitingForFirst = true; this.shownLeft = -1;
-    this.ui.notify('Time’s up — Munch needs at least one example! Press Food or Not Food to start a new 30-second round.', 'warning');
-    this.show(0, 'Time’s up! Munch needs at least one example. Your 30 seconds start with your first answer.');
+    this.ui.notify('Time’s up — Munch needs at least one example! Press Food or Not Food to start a new 20-second round.', 'warning');
+    this.show(0, 'Time’s up! Munch needs at least one example. Your 20 seconds start with your first answer.');
   }
 
   private async start(sessionId: string): Promise<void> {
@@ -134,7 +134,7 @@ export class TrainingController {
       // new sessions: the timed lab. The first pass is the usual balanced set; it is stored as the first `baseCount`
       // plan entries as items are shown, so the plan always equals what was actually presented.
       // Oct 2026: the whole training pool (37 items) in a balanced food / non-food order, so students see as many
-      // DIFFERENT items as they can in 30 s; catalogs without the expansion fall back to the 10-item simple-v2 set
+      // DIFFERENT items as they can in 20 s; catalogs without the expansion fall back to the 10-item simple-v2 set
       const pool = selectTimedTrainingPool(this.truth, available, sessionId);
       const strategy = pool.length ? POOL_SELECTION_STRATEGY : TIMED_SELECTION_STRATEGY;
       const base = pool.length ? pool : selectSimpleTrainingItems(this.truth, available, sessionId);
@@ -207,7 +207,8 @@ export class TrainingController {
       const item = this.catalog.get(e.itemId)!;
       const now = new Date();
       this.record = this.store.recordResponse(sessionId, {
-        itemId: e.itemId, order: this.index, studentLabel: e.choice, featuresShown: { ...item.features },
+        itemId: e.itemId, order: this.index, studentLabel: e.choice,
+        ...(this.truth.label(e.itemId)?{groundTruthLabel:this.truth.label(e.itemId),answerCorrect:e.choice===(this.truth.label(e.itemId)==='food'?'food':'non-food')}:{}), featuresShown: { ...item.features },
         shownAt:this.shownTimestamp, answeredAt:now.toISOString(), responseTimeBasis:'foreground-active',
         responseSeconds: Math.max(0,this.ui.research.activeTime(sessionId,'TRAINING')-this.shownAt)/1000,
       });

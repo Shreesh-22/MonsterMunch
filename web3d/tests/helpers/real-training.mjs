@@ -3,7 +3,7 @@
 // `setTrainingCompletion({completed:true})` fixture, which could no longer unlock the main game after training
 // became mandatory (Application only allows "begin-main-game" for sessions with real training data).
 export async function completeTrainingForTest(page, { choose = (i) => (i % 2 ? 'Digit2' : 'Digit1'), count = 10 } = {}) {
-  // Timed Training Lab (Oct 2026): answer `count` items through the real UI (keyboard 1 / 2), then let the 30-second
+  // Timed Training Lab (Oct 2026): answer `count` items through the real UI (keyboard 1 / 2), then let the 20-second
   // clock run out (test-only fast-forward of the controller's active time, like the challenge-clock tests do).
   // Older untimed sessions finish on their own after their fixed list.
   await page.waitForFunction(() => window.__mmcItems?.training?.currentItemId, null, { timeout: 120000 });
@@ -13,6 +13,7 @@ export async function completeTrainingForTest(page, { choose = (i) => (i % 2 ? '
     await page.waitForFunction((i) => window.__mmcItems.training.currentItemId === window.__mmcItems.training.trainingRecord.order[i] && !document.querySelector('[data-screen="TRAINING"] [data-classify]').disabled, i, { timeout: 120000 });
     // the timed lab ignores answers within 250 ms of a new item (double-click guard): retry until this one is counted
     for (let tries = 0; tries < 40; tries++) {
+      if (timed) await page.waitForFunction(() => performance.now() - window.__mmcItems.training.shownPerf >= 300);
       await page.keyboard.press(choose(i));
       if (!timed) break;
       let ok = false;
@@ -21,7 +22,7 @@ export async function completeTrainingForTest(page, { choose = (i) => (i % 2 ? '
     }
     if (!timed && i < n - 1) await page.waitForFunction((k) => window.__mmcItems.training.trainingRecord.responses.length === k, i + 1, { timeout: 120000 });
   }
-  if (timed) await page.evaluate(() => { const t = window.__mmcItems.training; t.active = t.trainingRecord.timeLimitSeconds; });
+  if (timed) await page.evaluate(() => { const t = window.__mmcItems.training; t.active = t.trainingRecord.timeLimitSeconds; const g = window.__mmc.game; g.step(g.time + 1 / 30, 1 / 30, false); });
   await page.waitForFunction(() => document.querySelector('#ui').dataset.state === 'TRAINING_COMPLETE', null, { timeout: 120000 });
 }
 

@@ -1,3 +1,5 @@
+> Current defaults, October 21, 2026: new Training Labs last **20 seconds** and new gameplay rounds last **300 seconds (5:00)**. Saved rounds retain their original limits. Gameplay time continues through KNN explanations and decision animations; the existing in-progress-decision expiry gate remains. The material below includes historical implementation/test details and older limits. See [current diagnostic](research/RESEARCH_PIPELINE_DIAGNOSTIC_20261021.md).
+
 # Two-minute challenge, scoring, leaderboard, scale and training (October 2026)
 
 This work added to the existing game; it did not replace anything. These are unchanged:
