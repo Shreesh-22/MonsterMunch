@@ -182,7 +182,7 @@ export class Application {
     const resume=this.root.querySelector<HTMLButtonElement>('[data-action="continue-adventure"]')!;
     resume.disabled=true;
     let selector=this.root.querySelector<HTMLSelectElement>('#mmc-resume-session');
-    if(!selector){selector=document.createElement('select');selector.id='mmc-resume-session';selector.setAttribute('aria-label','Saved adventure to recover');this.root.querySelector('#mmc-continue-wrap')!.prepend(selector);selector.addEventListener('change',()=>{resume.disabled=!this.matches.some(s=>s.id===selector!.value);});}
+    if(!selector){selector=document.createElement('select');selector.id='mmc-resume-session';selector.style.cssText='width:100%;max-width:100%;min-width:0;box-sizing:border-box';selector.setAttribute('aria-label','Saved adventure to recover');this.root.querySelector('#mmc-continue-wrap')!.prepend(selector);selector.addEventListener('change',()=>{resume.disabled=!this.matches.some(s=>s.id===selector!.value);});}
     selector.hidden=false;selector.replaceChildren(new Option('Choose the exact session with your researcher',''));
     for(const s of this.matches)selector.append(new Option(`${new Date(s.lastSavedAt).toLocaleString()} · ${s.checkpoint} · ${s.id}`,s.id));
     this.root.querySelector('#mmc-resume-message')!.textContent='Play always starts a new adventure. Only recover a saved adventure with your researcher, after checking its full session ID.';
