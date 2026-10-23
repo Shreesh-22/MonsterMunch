@@ -1,4 +1,4 @@
-# Global leaderboard: private names, shared scores
+# Global leaderboard reliability — public pseudonyms
 
 The public game deliberately displays a generated per-round pseudonym. Public names must remain pseudonymized. Existing leaderboard rows had no research-session link, so joining them to identity by name, score or time would be unreliable and is not attempted.
 
@@ -10,13 +10,13 @@ One shared Supabase leaderboard remains authoritative. Visible results/leaderboa
 
 Open https://supabase.com/dashboard/project/rkuwptrqfxgatnhyrnih/sql/new as the existing authorized postgres role. Run `supabase/queries/researcher_named_leaderboard.sql` and save it privately. It displays rank, exact first/last/full name, game points, exact session UUID/round and source entry ID. It reads the same central entries and existing private identity mapping, with the original ranking rules. Identical names are never merged, and repeated rounds retain separate entries. NULL means unlinked/missing identity; no names are guessed. SQL Editor result grids update when the query runs, not as a realtime subscription.
 
-There is **no active researcher-display authentication boundary in the public game**. Therefore no names endpoint, hidden-URL switch, local-storage researcher flag or name-unmasking game control was added. A named browser leaderboard with automatic updates requires an agreed researcher-only access mechanism. Student logins or changes to gameplay are not required. Until that choice is made, the private SQL query is the named interface and the public game stays pseudonymized.
+**Current scope is the public pseudonymized leaderboard only.** No researcher sign-in, Supabase Auth workflow, allowlist, setup screen or separate browser profile is being added. The previous private SQL query remains available to existing authorized dashboard users; it is not part of student gameplay. No named browser leaderboard is enabled or required.
 
 ## Data and security
 
 No research tables, reports, collection logic, scores or leaderboard entries were deleted/rebuilt. Nullable association fields and a service-role-only RPC were added to the existing leaderboard table. No new table or schema was created. Existing grants, RLS policies and public read RPC are unchanged. Deleting a research session through a future approved deletion procedure clears its private leaderboard FK, preserving only the pseudonymized score. Database access and existing session capability remain distinct: a session capability cannot read any participant names.
 
-New queues retain required-link state and retry if session authority is temporarily unavailable. Existing legacy queues keep their prior public submission behavior. The normal enrollment renewal mechanism remains responsible for renewing valid saved-session authority. Historical saves are not adopted. Local backups are retained; local queued scores are never described as hosted scores.
+Public score submission no longer depends on research-session authority. A private UUID link is attempted only when already available. Missing authority, or an explicit expired/unsynced-link response, uses the existing validated pseudonym-only public submission with the identical idempotency key. Older persisted required-link flags no longer strand valid scores. Other server/network failures retain the existing retry/backoff behavior; no research permissions are broadened. Concurrent foreground refreshes of the same board share an in-flight request. Local backups remain intact; queued scores are never described as hosted scores. Research collection, enrollment, identity storage, scoring and gameplay code are unchanged by this reliability correction.
 
 ## Verification
 
@@ -32,3 +32,7 @@ Both sessions are explicitly tagged engineering verification, not participant ob
 The existing nine leaderboard entries retain their original field values; their unverified UUID/name links remain NULL. No records were removed. The backend function is version 8, ACTIVE. Migration history records `20261023020047 / leaderboard_session_links`; the local file is `202610230001_leaderboard_session_links.sql`. The source checksum and verified protected backup are recorded in the [sanitized evidence](research/audit/GLOBAL_LEADERBOARD_VERIFICATION_20261022.json). Production commit `8521c52` reached READY and was tested at the normal URL. A follow-up caption correction removes outdated first-name/initial wording without altering layout or behavior.
 
 Existing harmless Zod/Rollup comment-annotation warnings remain. No privileged credentials, real participant names or submission/capability keys are included in verification evidence. The public ranking now includes the two genuine engineering scores above; deletion requires separate approval and was not performed.
+
+## Follow-up reliability verification
+
+The remaining research-capability dependency was found during the public-only reliability audit. Focused regression coverage includes missing authority with an old persisted required-link flag, expired/unsynced link fallback with the same key, public validation/privacy, rate limits, duplicate prevention and background refresh. TypeScript and production build pass. The hosted recovery check reuses the original two engineering scores and original submission keys in isolated browsers; it creates no new game sessions or score keys. Production results are recorded after deployment. Existing dependency comment-annotation warnings remain harmless.

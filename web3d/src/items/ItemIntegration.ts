@@ -36,6 +36,7 @@ export class ItemIntegration {
   });
   private updates:LeaderboardUpdates;
   private refreshFlight:Promise<void>|null=null;
+  private refreshContext='';
   private game: Game | null = null;
   private encounterSession: string | null = null;
   private completing = false;
@@ -155,7 +156,9 @@ export class ItemIntegration {
   /** Upload anything pending, then fetch the global top 10 (+ this round's row if it is further down). */
   private wakeLeaderboard=()=>{if(!document.hidden)void this.updates.tick().catch(()=>{});};
   private async refreshGlobal(target:'results'|'menu',localId?:string,background=false):Promise<void>{
-    if(this.refreshFlight){if(background)return;await this.refreshFlight;}
+    const context=target+':'+(localId??'');
+    if(this.refreshFlight){if(background||this.refreshContext===context)return this.refreshFlight;await this.refreshFlight;}
+    this.refreshContext=context;
     const flight=this.loadGlobal(target,localId,background);this.refreshFlight=flight;try{await flight;}finally{if(this.refreshFlight===flight)this.refreshFlight=null;}
   }
   private async loadGlobal(target:'results'|'menu',localId?:string,background=false):Promise<void>{

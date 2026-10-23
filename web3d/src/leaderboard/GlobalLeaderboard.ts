@@ -69,7 +69,7 @@ export class GlobalLeaderboard {
     const displayName = generatedDisplayName(submissionKey);
     const v = validateSubmission({ displayName, score: r.score, correct: r.correct, wrong: r.wrong, items: r.items, durationSeconds: Math.round(r.durationSeconds), submissionKey });
     if (!v.ok) return null;
-    const rec: QueuedResult = { localEntryId, submissionKey, payload: v.value, ...(this.sessionLink?{sessionLinkRequired:true}:{}), state: 'pending', attempts: 0, createdAt: new Date(this.now()).toISOString() };
+    const rec: QueuedResult = { localEntryId, submissionKey, payload: v.value, state: 'pending', attempts: 0, createdAt: new Date(this.now()).toISOString() };
     q.push(rec); return this.write(q)?rec:null;
   }
 
@@ -100,10 +100,16 @@ export class GlobalLeaderboard {
       // Replace names in any older pending queue before sending. No identity leaves this device.
       const payload = { ...rec.payload, displayName: generatedDisplayName(rec.submissionKey) };
       this.update(rec.localEntryId, { payload });
-      const link=this.sessionLink?.(rec.localEntryId);
-      if(rec.sessionLinkRequired&&!link)throw Error('session_link_pending');
+      // Private research association is optional; ignore old persisted required-link flags.
+      let link:ReturnType<NonNullable<typeof this.sessionLink>>;
+      try{link=this.sessionLink?.(rec.localEntryId);}catch{link=undefined;}
       const body=link?{...payload,sessionId:link.sessionId,round:link.round}:payload;
-      const res = await this.request(`${this.config.url}/functions/v1/mmc-leaderboard-submit`, body,link?.capability);
+      let res = await this.request(`${this.config.url}/functions/v1/mmc-leaderboard-submit`, body,link?.capability);
+      if(link&&[401,403,503].includes(res.status)){
+        const failure=await res.clone().json().catch(()=>null) as {error?:string}|null;
+        if(failure?.error==='session_not_authorized'||failure?.error==='session_not_synced')
+          res=await this.request(`${this.config.url}/functions/v1/mmc-leaderboard-submit`,payload);
+      }
       if (res.status === 200 || res.status === 201) {
         const body = await res.json() as { entryId?: string; rank?: number };
         if (typeof body.entryId==='string'&&body.entryId.length>0&&typeof body.rank==='number'&&Number.isSafeInteger(body.rank)&&body.rank>0) this.update(rec.localEntryId, { state: 'submitted', entryId: body.entryId, rank: body.rank, reason: undefined });
