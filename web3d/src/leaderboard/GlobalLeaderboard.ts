@@ -1,3 +1,4 @@
+import {installDisplayPermission,readDisplayPermission,type BrowserDisplayPermission} from './DisplayPermission';
 import { isValidDisplayName, validateSubmission, type LeaderboardSubmission } from './rules';
 
 /**
@@ -9,7 +10,7 @@ import { isValidDisplayName, validateSubmission, type LeaderboardSubmission } fr
  * - Offline-first: every finished round is queued on this device with a random submission key and retried
  *   later with the SAME key, so a result is never lost and never counted twice. Queued results are shown as
  *   "not uploaded yet", never as global entries.
- * - Privacy: public rankings contain only generated per-round pseudonyms. Names are never sent here;
+ * - Privacy: public rankings contain approved display snapshots or generated per-round pseudonyms. Names are copied server-side;
  *   an existing session capability verifies a private UUID/round association at submission.
  *   A private, capability-verified session link is optional; public reads never expose it.
  */
@@ -28,7 +29,7 @@ export const GLOBAL_QUEUE_KEY = 'mmc.leaderboard.global.v1';
 export type QueueState = 'pending' | 'submitted' | 'rejected';
 export interface QueuedResult {
   localEntryId: string; submissionKey: string; payload: LeaderboardSubmission; state: QueueState;
-  sessionLinkRequired?: boolean; entryId?: string; rank?: number; attempts: number; lastTriedAt?: number; reason?: string; createdAt: string;
+  displayPermission?:BrowserDisplayPermission; nameStatus?:'pending'|'published'|'ineligible'; sessionLinkRequired?: boolean; entryId?: string; rank?: number; attempts: number; lastTriedAt?: number; reason?: string; createdAt: string;
 }
 export interface GlobalRow { rank: number; displayName: string; score: number; correct: number; items: number; you: boolean }
 export interface RankedBoard {rows:GlobalRow[];total:number;version:string;own?:GlobalRow}
@@ -46,7 +47,7 @@ export class GlobalLeaderboard {
     private readonly storage: Pick<Storage, 'getItem' | 'setItem'> | null = (() => { try { return localStorage; } catch { return null; } })(),
     private readonly fetchImpl: Fetch | null = typeof fetch === 'function' ? fetch.bind(globalThis) : null,
     private readonly now: () => number = () => Date.now(),
-    private readonly sessionLink?: (localEntryId:string)=>{sessionId:string;round:number;capability:string}|undefined) {}
+    private readonly sessionLink?: (localEntryId:string)=>{sessionId:string;round:number;capability:string}|undefined) {installDisplayPermission(this.storage);}
 
   get enabled(): boolean { return this.config.enabled && !!this.fetchImpl; }
 
@@ -58,7 +59,7 @@ export class GlobalLeaderboard {
   }
   private write(q:QueuedResult[]):boolean {
     if(this.queueUnreadable||!this.storage)return false;
-    try{const active=q.filter(r=>r.state!=='submitted'),history=q.filter(r=>r.state==='submitted').slice(-200);this.storage.setItem(GLOBAL_QUEUE_KEY,JSON.stringify([...history,...active]));return true;}catch{return false;}
+    try{const active=q.filter(r=>r.state!=='submitted'||r.nameStatus==='pending'),history=q.filter(r=>r.state==='submitted'&&r.nameStatus!=='pending').slice(-200);this.storage.setItem(GLOBAL_QUEUE_KEY,JSON.stringify([...history,...active]));return true;}catch{return false;}
   }
   record(localEntryId: string): QueuedResult | undefined { return this.read().find((r) => r.localEntryId === localEntryId); }
   get pending(): QueuedResult[] { return this.read().filter((r) => r.state === 'pending'); }
@@ -71,6 +72,7 @@ export class GlobalLeaderboard {
     const v = validateSubmission({ displayName, score: r.score, correct: r.correct, wrong: r.wrong, items: r.items, durationSeconds: Math.round(r.durationSeconds), submissionKey });
     if (!v.ok) return null;
     const rec: QueuedResult = { localEntryId, submissionKey, payload: v.value, state: 'pending', attempts: 0, createdAt: new Date(this.now()).toISOString() };
+    const permission=readDisplayPermission(this.storage);if(permission){rec.displayPermission=permission;rec.nameStatus='pending';}
     q.push(rec); return this.write(q)?rec:null;
   }
 
@@ -80,7 +82,7 @@ export class GlobalLeaderboard {
     if (this.inFlight) return this.inFlight;
     const run = (async () => {
       await Promise.resolve();   // always async, so the in-flight marker below is set before it is cleared
-      for (const rec of this.pending) {
+      for (const rec of this.read().filter(r=>r.state==='pending'||(r.state==='submitted'&&r.nameStatus==='pending'))) {
         const wait = BACKOFF[Math.min(rec.attempts, BACKOFF.length - 1)];
         if (!force && rec.lastTriedAt && this.now() - rec.lastTriedAt < wait) continue;
         await this.send(rec);
@@ -105,17 +107,17 @@ export class GlobalLeaderboard {
       let link:ReturnType<NonNullable<typeof this.sessionLink>>;
       try{link=this.sessionLink?.(rec.localEntryId);}catch{link=undefined;}
       const body=link?{...payload,sessionId:link.sessionId,round:link.round}:payload;
-      let res = await this.request(`${this.config.url}/functions/v1/mmc-leaderboard-submit`, body,link?.capability);
+      let res = await this.request(`${this.config.url}/functions/v1/mmc-leaderboard-submit`, body,link?.capability,rec.displayPermission);
       if(link&&[401,403,503].includes(res.status)){
         const failure=await res.clone().json().catch(()=>null) as {error?:string}|null;
         if(failure?.error==='session_not_authorized'||failure?.error==='session_not_synced')
-          res=await this.request(`${this.config.url}/functions/v1/mmc-leaderboard-submit`,payload);
+          res=await this.request(`${this.config.url}/functions/v1/mmc-leaderboard-submit`,payload,undefined,rec.displayPermission);
       }
       if (res.status === 200 || res.status === 201) {
-        const body = await res.json() as { entryId?: string; rank?: number };
-        if (typeof body.entryId==='string'&&body.entryId.length>0&&typeof body.rank==='number'&&Number.isSafeInteger(body.rank)&&body.rank>0) this.update(rec.localEntryId, { state: 'submitted', entryId: body.entryId, rank: body.rank, reason: undefined });
+        const body = await res.json() as { entryId?: string; rank?: number; nameStatus?:'pending'|'published'|'ineligible' };
+        if (typeof body.entryId==='string'&&body.entryId.length>0&&typeof body.rank==='number'&&Number.isSafeInteger(body.rank)&&body.rank>0) this.update(rec.localEntryId, { state: 'submitted', entryId: body.entryId, rank: body.rank, reason: undefined, ...(rec.displayPermission?{nameStatus:body.nameStatus==='published'||body.nameStatus==='ineligible'?body.nameStatus:'pending'}:{}) });
       } else if (res.status === 422 || res.status === 409) {
-        this.update(rec.localEntryId, { state: 'rejected', reason: 'invalid' });   // never retried
+        this.update(rec.localEntryId, rec.state==='submitted'?{nameStatus:'ineligible'}:{state:'rejected',reason:'invalid'});   // never retried
       } else {
         this.update(rec.localEntryId, { reason: res.status === 429 ? 'busy' : 'server' });
       }
@@ -143,7 +145,7 @@ export class GlobalLeaderboard {
         if(!res.ok)throw Error(`HTTP ${res.status}`);const body=await res.json();
         if(typeof body.version!=='string'||!Number.isSafeInteger(body.total)||body.total<0||!Array.isArray(body.rows))throw Error('bad page');
         if(body.changed){changed=true;break;}if(version&&version!==body.version)throw Error('mixed page versions');version=body.version;total=body.total;
-        const parse=(r:any):GlobalRow=>{if(!r||!Number.isSafeInteger(Number(r.rank))||Number(r.rank)<1||typeof r.display_name!=='string'||!/^[A-Za-z]+ [A-Za-z]+ [A-F0-9]{4}$/.test(r.display_name)||!Number.isInteger(r.items_completed)||r.items_completed<0||r.items_completed>23||!Number.isInteger(r.correct_count)||r.correct_count<0||r.correct_count>r.items_completed||r.score!==100*r.correct_count-50*(r.items_completed-r.correct_count))throw Error('bad page row');return {rank:Number(r.rank),displayName:r.display_name,score:r.score,correct:r.correct_count,items:r.items_completed,you:r.is_you===true};};
+        const parse=(r:any):GlobalRow=>{if(!r||!Number.isSafeInteger(Number(r.rank))||Number(r.rank)<1||typeof r.display_name!=='string'||(r.display_name.length<1||r.display_name.length>61||/[\x00-\x1f\x7f]/.test(r.display_name))||!Number.isInteger(r.items_completed)||r.items_completed<0||r.items_completed>23||!Number.isInteger(r.correct_count)||r.correct_count<0||r.correct_count>r.items_completed||r.score!==100*r.correct_count-50*(r.items_completed-r.correct_count))throw Error('bad page row');return {rank:Number(r.rank),displayName:r.display_name,score:r.score,correct:r.correct_count,items:r.items_completed,you:r.is_you===true};};
         const next:GlobalRow[]=body.rows.map(parse);if(next.some((r,i)=>r.rank!==rows.length+i+1)||(!next.length&&rows.length<total))throw Error('noncontiguous page');rows.push(...next);own=body.own?parse(body.own):undefined;
       }while(rows.length<Math.min(count,total));
       if(!changed)return {rows,total,version:version!,own};
@@ -151,11 +153,12 @@ export class GlobalLeaderboard {
     throw Error('rankings_changed');
   }
 
-  private async request(url: string, body: unknown, capability?:string): Promise<Response> {
+  private async request(url: string, body: unknown, capability?:string,displayPermission?:BrowserDisplayPermission): Promise<Response> {
     const ctl = typeof AbortController === 'function' ? new AbortController() : null;
     const timer = ctl ? setTimeout(() => ctl.abort(), TIMEOUT_MS) : null;
     const headers: Record<string, string> = { 'Content-Type': 'application/json', apikey: this.config.key };
     if(capability)headers['x-mmc-session-capability']=capability;
+    if(displayPermission){headers['x-mmc-display-permission']=displayPermission.token;headers['x-mmc-display-prepared-at']=String(displayPermission.preparedAt);}
     if (this.config.key.split('.').length === 3) headers.Authorization = `Bearer ${this.config.key}`;   // legacy anon JWT
     try { return await this.fetchImpl!(url, { method: 'POST', headers, body: JSON.stringify(body), signal: ctl?.signal, credentials: 'omit', cache: 'no-store' }); }
     finally { if (timer) clearTimeout(timer); }

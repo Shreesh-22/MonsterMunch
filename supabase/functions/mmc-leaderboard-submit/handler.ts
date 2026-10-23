@@ -1,11 +1,14 @@
 // Request handling for the `mmc-leaderboard-submit` Edge Function, kept free of Deno/Supabase APIs so it can be
 // tested directly (Node) and reused by index.ts. All secrets arrive through `deps`; nothing here logs them.
+import {verifyDisplayPermission} from './display-permission.ts';
 import {boundedJson,BodyError} from '../_shared/http.ts';
 import { validateSubmission, type LeaderboardSubmission } from './rules.ts';
 
 export interface SubmitRow { entry_id: string; rank: number | string; duplicate: boolean }
 export interface HandlerDeps {
   configured?:boolean;
+  displayPermissionKey?:string;
+  publishName?(args:Record<string,unknown>):Promise<{data:string|null;error:unknown}>;
   pseudonymsOnly?:boolean;
   /** Calls public.mmc_leaderboard_submit with the service role (server side only). Parameterised RPC, no SQL text. */
   submit(args: { p_display_name: string; p_score: number; p_correct: number; p_wrong: number; p_items: number; p_duration: number; p_submission_key_hash: string; p_client_hash: string }): Promise<{ data: SubmitRow[] | SubmitRow | null; error: { code?: string; message?: string } | null }>;
@@ -38,7 +41,7 @@ export function createHandler(deps: HandlerDeps): (req: Request) => Promise<Resp
     if (origin && deps.allowedOrigins.includes(origin)) {
       h['Access-Control-Allow-Origin'] = origin;
       h['Access-Control-Allow-Methods'] = 'POST, OPTIONS';
-      h['Access-Control-Allow-Headers'] = 'authorization, apikey, content-type, x-client-info, x-mmc-session-capability';
+      h['Access-Control-Allow-Headers'] = 'authorization, apikey, content-type, x-client-info, x-mmc-session-capability, x-mmc-display-permission, x-mmc-display-prepared-at';
       h['Access-Control-Max-Age'] = '600';
     }
     return h;
@@ -84,7 +87,20 @@ export function createHandler(deps: HandlerDeps): (req: Request) => Promise<Resp
     }
     const row = Array.isArray(res.data) ? res.data[0] : res.data;
     if (!row?.entry_id) { deps.log?.('db_no_row'); return json(500, { error: 'server' }, origin); }
+    // Score success never depends on name publication. Retry the same idempotency key if identity is delayed.
+    let nameStatus:'published'|'pending'|'ineligible'|undefined;
+    const displayToken=req.headers.get('x-mmc-display-permission');
+    if(displayToken){
+      const permission=await verifyDisplayPermission(displayToken,deps.displayPermissionKey??'');
+      const preparedAt=Number(req.headers.get('x-mmc-display-prepared-at'));
+      if(!permission||!Number.isSafeInteger(preparedAt)||preparedAt<permission.notBefore||preparedAt>Date.now())nameStatus='ineligible';
+      else if(!link||!deps.publishName)nameStatus='pending';
+      else try{
+        const published=await deps.publishName({p_entry:row.entry_id,p_session_id:link.sessionId,p_round:link.round,p_token_hash:await sha256Hex(link.token),p_permission_id:permission.id,p_not_before:new Date(preparedAt).toISOString()});
+        nameStatus=!published.error&&['published','ineligible'].includes(published.data??'')?published.data as 'published'|'ineligible':'pending';
+      }catch{nameStatus='pending';}
+    }
     deps.log?.(row.duplicate ? 'duplicate' : 'accepted');
-    return json(row.duplicate ? 200 : 201, { entryId: row.entry_id, rank: Number(row.rank), duplicate: !!row.duplicate }, origin);
+    return json(row.duplicate ? 200 : 201, { entryId: row.entry_id, rank: Number(row.rank), duplicate: !!row.duplicate, ...(nameStatus?{nameStatus}:{}) }, origin);
   };
 }

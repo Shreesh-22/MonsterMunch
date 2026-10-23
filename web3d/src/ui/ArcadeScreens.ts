@@ -189,8 +189,8 @@ export class ArcadeScreens {
       : m.state === 'no-name' ? 'This result is saved on this device.' : m.displayName&&m.rank?`Your leaderboard name: ${m.displayName} · Rank ${m.rank} · ${m.score} points`:'';
     note.textContent = !view || view.status === 'disabled' ? `${DEVICE_NOTE} · the global leaderboard is not connected`
       : view.status === 'error' ? "Couldn't reach the global leaderboard, so this device's results are shown. Your score is safe."
-      : view.status === 'loading' ? 'Players everywhere · generated names protect privacy'
-      : mineLine || 'Players everywhere · generated names protect privacy';
+      : view.status === 'loading' ? 'Players everywhere · approved display names or aliases'
+      : mineLine || 'Players everywhere · approved display names or aliases';
     note.dataset.mine = m?.state ?? '';
 
   }
