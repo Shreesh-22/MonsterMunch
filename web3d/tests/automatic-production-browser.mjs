@@ -19,10 +19,12 @@ const load=async()=>{await page.goto(base);await page.waitForFunction(()=>window
 let progress;try{
  await load();assert.equal(await page.evaluate(()=>window.__mmcResearchDiagnostics().synchronization.sourceSessions),0);assert.equal(await page.evaluate(()=>localStorage.getItem('mmc.research.admin.auth.v1')),null);assert.equal(await page.locator('#mmc-owner-access,#mmc-research-participation,#mmc-station-setup,#mmc-station-controls').count(),0);console.log('PASS fresh production browser: no login, prior storage, setup or research controls');
  for(let round=0;round<2;round++){
-  if(round)await load();await page.fill('#mmc-first-name','Verification');await page.fill('#mmc-last-name',label+(round?' Two':' One'));await page.getByRole('button',{name:'Play',exact:true}).click();await state('TUTORIAL');
+  const firstName=process.env.MMC_VERIFY_DISTINCT_NAMES==='true'?(round?'Verification Beta':'Verification Alpha'):'Verification';
+  if(round)await load();await page.fill('#mmc-first-name',firstName);await page.fill('#mmc-last-name',label+(round?' Two':' One'));await page.getByRole('button',{name:'Play',exact:true}).click();await state('TUTORIAL');
   const sid=await page.evaluate(()=>window.__mmcUI.session.id);assert.ok(!sessions.some(s=>s.sessionId===sid));
   await page.waitForFunction(sid=>JSON.parse(localStorage.getItem('mmc.research.authorizations.v1')??'{}')[sid]?.grant?.verification===true,sid,{timeout:45000});
-  console.log('PASS new hosted engineering session',sid);sessions.push({sessionId:sid,firstName:'Verification',lastName:label+(round?' Two':' One'),startedAt:new Date().toISOString()});
+  await page.waitForFunction(sid=>window.__mmcResearchDiagnostics().synchronization.sessions.find(s=>s.sessionId===sid)?.identityAcknowledged===true,sid,{timeout:90000});
+  console.log('PASS automatic identity acknowledgment before Training Lab',sid);sessions.push({sessionId:sid,firstName,lastName:label+(round?' Two':' One'),startedAt:new Date().toISOString(),identityAcknowledgedBeforeTraining:true});
   await writeFile(file,JSON.stringify({sessions},null,2));
   const t=page.locator('[data-screen="TUTORIAL"]');for(let i=0;i<3;i++)await t.locator('[data-action="next"]').click();await t.getByRole('button',{name:'Finish',exact:true}).click();await state('TRAINING');
   for(let i=0;i<(round?6:4);i++){

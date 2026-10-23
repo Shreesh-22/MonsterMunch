@@ -2,6 +2,10 @@
 
 The production reports are in the existing **mmc_identity** schema of project **rkuwptrqfxgatnhyrnih**. They contain names and are for authorized researchers only. No game login or research controls were added. Student flow stays **enter name → Play → automatic upload**.
 
+## Names first: open the consolidated student report
+
+For a readable names-first result grid, run [named_student_research_report.sql](../../supabase/queries/named_student_research_report.sql) in this project’s SQL Editor and save it privately as **Student names and research results**. It combines the existing private overview and details views by the exact session UUID, with first/last/full name first, readable Training Lab answers and gameplay/KNN decisions, accuracy, scores and completion. It creates no tables or views and changes no permissions. The public `student_sessions` view intentionally has no names.
+
 ## Open the reports
 
 1. Open [this project's SQL Editor](https://supabase.com/dashboard/project/rkuwptrqfxgatnhyrnih/sql/new).

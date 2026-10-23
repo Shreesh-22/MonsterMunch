@@ -1,0 +1,104 @@
+{
+  "project_ref": "rkuwptrqfxgatnhyrnih",
+  "code_commit": "c9d70a607c3e161ff2c7d42c260f4ed940692441",
+  "production_url": "https://monster-munch-six.vercel.app/",
+  "fresh_browser": true,
+  "same_browser_consecutive_students": true,
+  "authentication_requests": 0,
+  "ingestion_errors": 0,
+  "natural_five_minute_rounds": 2,
+  "leaderboard_test_submissions_suppressed": 3,
+  "sessions": [
+    {
+      "session_id": "4c0c78fe-fdbc-4cf9-94b6-7e158c47fe60",
+      "data_origin": "automated-verification",
+      "first_name": "Verification Alpha",
+      "last_name": "Identity One",
+      "name_mapping_exact": true,
+      "identity_acknowledged_before_training": true,
+      "named_report_exact": true,
+      "completed": true,
+      "counts": {
+        "research_sessions": 1,
+        "training_plans": 1,
+        "training_responses": 4,
+        "knn_models": 1,
+        "encounters": 5,
+        "prediction_explanations": 1,
+        "prediction_neighbors": 3,
+        "activity_events": 45,
+        "session_results": 1
+      },
+      "identity_rows": 1,
+      "view_rows": {
+        "student_sessions": 1,
+        "training_lab_results": 4,
+        "knn_models_summary": 1,
+        "gameplay_decisions": 5,
+        "final_game_results": 1
+      },
+      "game_score": -50,
+      "research_score": 0,
+      "completed_at": "2026-10-22 22:33:42.767+00",
+      "acknowledged_sequence": 32,
+      "all_values_match_local_source": true
+    },
+    {
+      "session_id": "a9451bd0-880d-4c20-a2f3-126e44ce0918",
+      "data_origin": "automated-verification",
+      "first_name": "Verification Beta",
+      "last_name": "Identity Two",
+      "name_mapping_exact": true,
+      "identity_acknowledged_before_training": true,
+      "named_report_exact": true,
+      "completed": true,
+      "counts": {
+        "research_sessions": 1,
+        "training_plans": 1,
+        "training_responses": 6,
+        "knn_models": 1,
+        "encounters": 5,
+        "prediction_explanations": 1,
+        "prediction_neighbors": 3,
+        "activity_events": 45,
+        "session_results": 1
+      },
+      "identity_rows": 1,
+      "view_rows": {
+        "student_sessions": 1,
+        "training_lab_results": 6,
+        "knn_models_summary": 1,
+        "gameplay_decisions": 5,
+        "final_game_results": 1
+      },
+      "game_score": 100,
+      "research_score": 1,
+      "completed_at": "2026-10-22 22:39:08.402+00",
+      "acknowledged_sequence": 33,
+      "all_values_match_local_source": true
+    }
+  ],
+  "security": {
+    "rls": {
+      "tables": 12,
+      "protected": true
+    },
+    "browser_table_grants": 0
+  },
+  "verified_at": "2026-10-23T01:00:35.433108+00:00",
+  "names_first_csv_roundtrip": true,
+  "all_sessions_audit": {
+    "session_count": 10,
+    "mapped_sessions": 9,
+    "completed_missing_identity": 0,
+    "overview_and_details_exact": true,
+    "orphan_identities": 0,
+    "missing_identity_session_ids": [
+      "6ea5d949-665a-4afd-a0be-01cb1fbeb012"
+    ],
+    "source_conservation_checks_passed": 20,
+    "private_report_role_denials_passed": 24
+  },
+  "interrupted_engineering_attempt_retained": "1226e555-ff82-40a1-85e0-b440b1a9f590",
+  "changes": "Researcher SELECT, documentation, and verification tests only; no application or hosted schema/permission changes."
+}
