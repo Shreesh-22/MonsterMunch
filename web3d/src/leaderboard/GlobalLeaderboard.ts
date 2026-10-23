@@ -4,7 +4,7 @@ import { isValidDisplayName, validateSubmission, type LeaderboardSubmission } fr
 /**
  * Global (cross-device) leaderboard client.
  *
- * - Reads: public RPC `mmc_leaderboard_top` (rank, generated pseudonym, score, correct, items only).
+ * - Reads: paginated public RPC `mmc_leaderboard_page` (rank, approved display name/alias, score, correct, items only).
  * - Writes: the `mmc-leaderboard-submit` Edge Function, which validates and stores the result server-side.
  *   The browser only ever holds the PUBLIC publishable key; it cannot write to the table itself.
  * - Offline-first: every finished round is queued on this device with a random submission key and retried
@@ -100,7 +100,7 @@ export class GlobalLeaderboard {
   private async send(rec: QueuedResult): Promise<void> {
     this.update(rec.localEntryId, { attempts: rec.attempts + 1, lastTriedAt: this.now() });
     try {
-      // Replace names in any older pending queue before sending. No identity leaves this device.
+      // Replace names in any older pending queue before sending. No identifying name is sent in the leaderboard request.
       const payload = { ...rec.payload, displayName: generatedDisplayName(rec.submissionKey) };
       this.update(rec.localEntryId, { payload });
       // Private research association is optional; ignore old persisted required-link flags.

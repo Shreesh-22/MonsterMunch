@@ -11,7 +11,7 @@ async function round(i){
  page.on('request',r=>{if(r.url().endsWith('/mmc-leaderboard-submit')&&r.method()==='POST')submission={url:r.url(),body:r.postData(),headers:Object.fromEntries(Object.entries(r.headers()).filter(([k])=>['content-type','apikey','authorization','x-mmc-session-capability','x-mmc-display-permission','x-mmc-display-prepared-at'].includes(k)))};});
  await context.route('**/functions/v1/mmc-research-ingest/enroll',r=>r.continue({headers:{...r.request().headers(),'x-mmc-verification':'automated-verification'}}));
  page.on('pageerror',e=>errors.push(e.message));const state=s=>page.waitForFunction(s=>document.querySelector('#ui').dataset.state===s,s,{timeout:s==='RESULTS'?360000:120000});
- await page.goto(link);await page.waitForFunction(()=>window.__mmcItems&&document.querySelector('#loading').hidden,null,{timeout:120000});assert.equal(new URL(page.url()).hash,'');assert.equal(await page.evaluate(()=>window.__mmcResearchDiagnostics().synchronization.sourceSessions),0);
+ try{await page.goto(link);}catch{throw Error('Private preparation navigation failed');}await page.waitForFunction(()=>window.__mmcItems&&document.querySelector('#loading').hidden,null,{timeout:120000});if(new URL(page.url()).hash)throw Error('Preparation token was not removed from the URL');assert.equal(await page.evaluate(()=>window.__mmcResearchDiagnostics().synchronization.sourceSessions),0);
  // Return to the normal URL: preparation is durable, and no research interface is shown.
  await page.goto(base);await page.waitForFunction(()=>window.__mmcItems&&document.querySelector('#loading').hidden);
  const firstName=i?'Verification Beta':'Verification Alpha',lastName=i?'Display-林 B':'Display-Élan A',fullName=firstName+' '+lastName;
@@ -42,4 +42,4 @@ try{
  const polls=[0,0];two.forEach((d,i)=>d.page.on('response',r=>{if(r.url().includes('/rpc/mmc_leaderboard_page')&&r.status()===200)polls[i]++;}));await new Promise(r=>setTimeout(r,17000));assert.ok(polls.every(n=>n>=1));
  for(let i=0;i<two.length;i++){await two[i].page.screenshot({path:new URL('global-'+i+'.png',out).pathname,fullPage:true});}
  const evidence={engineering_verification:true,sessions:two.map(({sessionId,entryId,fullName,score,correct,items})=>({sessionId,entryId,displayName:fullName,score,correct,items})),identical_rankings:true,reload_persistence:true,natural_five_minute_rounds:true,automatic_name_publication:true,refresh_requests:polls};await writeFile('/tmp/mmc-approved-names-production-verified.json',JSON.stringify(evidence,null,2));console.log('PASS two independent devices: exact names, scores, reload and automatic refresh');
-}finally{await Promise.allSettled(browsers.map(b=>b.close()));}
+}finally{for(const d of devices)await d.context.close();await Promise.allSettled(browsers.map(b=>b.close()));}

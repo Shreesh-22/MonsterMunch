@@ -32,3 +32,10 @@ test('name retry survives score success and reload with same submission key, wit
  const cfg={enabled:true,url:'https://game.supabase.co',key:'sb_publishable_example'},transport=async(url,init)=>{requests.push({body:JSON.parse(init.body),headers:init.headers});return new Response(JSON.stringify({entryId:a,rank:1,nameStatus:requests.length===1?'pending':'published'}));};
  const client=()=>new M.GlobalLeaderboard(cfg,storage,transport,Date.now,()=>({sessionId:a,round:0,capability:'session-proof'}));let g=client();g.enqueue(a+'#0','Private','Student',{score:100,correct:1,wrong:0,items:1,durationSeconds:300});await g.flush(true);assert.equal(g.record(a+'#0').state,'submitted');assert.equal(g.record(a+'#0').nameStatus,'pending');g=client();await g.flush(true);assert.equal(g.record(a+'#0').nameStatus,'published');await g.flush(true);assert.equal(requests.length,2);assert.equal(requests[0].body.submissionKey,requests[1].body.submissionKey);assert.equal(requests[1].headers['x-mmc-display-permission'],token);assert.ok(!JSON.stringify([...map.values()]).includes('Private'));
 });
+test('one-time browser preparation strips the URL token and preserves its original cutoff on repeat opens',async()=>{
+ const token=await permission(),map=new Map(),storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)};let replacement;
+ const previous=globalThis.window;
+ try{globalThis.window={location:{hash:'#leaderboard-display='+token+'&other=keep',pathname:'/',search:'?ordinary=yes'},history:{state:null,replaceState:(_state,_title,url)=>replacement=url}};
+ M.installDisplayPermission(storage);const first=M.readDisplayPermission(storage);assert.equal(first.token,token);assert.ok(first.preparedAt>Date.now()-1000);assert.equal(replacement,'/?ordinary=yes#other=keep');M.installDisplayPermission(storage);assert.deepEqual(M.readDisplayPermission(storage),first);
+ }finally{if(previous===undefined)delete globalThis.window;else globalThis.window=previous;}
+});

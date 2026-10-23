@@ -1,0 +1,279 @@
+{
+  "project_ref": "rkuwptrqfxgatnhyrnih",
+  "verified_date": "2026-10-23",
+  "migration": {
+    "project_ref": "rkuwptrqfxgatnhyrnih",
+    "migration": [
+      {
+        "version": "20261023182024",
+        "name": "approved_leaderboard_names"
+      }
+    ],
+    "sha256": "fd3f2e7a1607c3c0db2a236d19540a795cd518d221415706960feb09fafe8cbf",
+    "original_entries_unchanged": 12,
+    "old_functions_views_policies_grants_unchanged": true,
+    "backup_verified": true
+  },
+  "engineering_sessions": [
+    {
+      "entry_id": "852735cc-e64c-4ea4-ada2-b2f2d32bdf53",
+      "session_id": "1f3cecfd-32c9-45c0-8b4b-6105493a8733",
+      "research_round": 0,
+      "score": -50,
+      "correct_count": 0,
+      "items_completed": 1,
+      "identity_snapshot_matches": true,
+      "public_name_saved": true,
+      "status": "completed",
+      "prospective_enrollment": true,
+      "result_records": 1
+    },
+    {
+      "entry_id": "761d2572-a866-4d81-9793-c2a3c79b1100",
+      "session_id": "b62127bb-a9c9-4d6c-a88d-045e95421de3",
+      "research_round": 0,
+      "score": 100,
+      "correct_count": 1,
+      "items_completed": 1,
+      "identity_snapshot_matches": true,
+      "public_name_saved": true,
+      "status": "completed",
+      "prospective_enrollment": true,
+      "result_records": 1
+    }
+  ],
+  "hosted_record_counts": {
+    "training_plans": [
+      {
+        "session_id": "b62127bb-a9c9-4d6c-a88d-045e95421de3",
+        "records": 1
+      },
+      {
+        "session_id": "1f3cecfd-32c9-45c0-8b4b-6105493a8733",
+        "records": 1
+      }
+    ],
+    "training_responses": [
+      {
+        "session_id": "1f3cecfd-32c9-45c0-8b4b-6105493a8733",
+        "records": 4
+      },
+      {
+        "session_id": "b62127bb-a9c9-4d6c-a88d-045e95421de3",
+        "records": 5
+      }
+    ],
+    "knn_models": [
+      {
+        "session_id": "1f3cecfd-32c9-45c0-8b4b-6105493a8733",
+        "records": 1
+      },
+      {
+        "session_id": "b62127bb-a9c9-4d6c-a88d-045e95421de3",
+        "records": 1
+      }
+    ],
+    "encounters": [
+      {
+        "session_id": "1f3cecfd-32c9-45c0-8b4b-6105493a8733",
+        "records": 5
+      },
+      {
+        "session_id": "b62127bb-a9c9-4d6c-a88d-045e95421de3",
+        "records": 5
+      }
+    ],
+    "prediction_explanations": [
+      {
+        "session_id": "1f3cecfd-32c9-45c0-8b4b-6105493a8733",
+        "records": 1
+      },
+      {
+        "session_id": "b62127bb-a9c9-4d6c-a88d-045e95421de3",
+        "records": 1
+      }
+    ],
+    "prediction_neighbors": [
+      {
+        "session_id": "1f3cecfd-32c9-45c0-8b4b-6105493a8733",
+        "records": 3
+      },
+      {
+        "session_id": "b62127bb-a9c9-4d6c-a88d-045e95421de3",
+        "records": 3
+      }
+    ],
+    "activity_events": [
+      {
+        "session_id": "1f3cecfd-32c9-45c0-8b4b-6105493a8733",
+        "records": 45
+      },
+      {
+        "session_id": "b62127bb-a9c9-4d6c-a88d-045e95421de3",
+        "records": 47
+      }
+    ],
+    "session_results": [
+      {
+        "session_id": "b62127bb-a9c9-4d6c-a88d-045e95421de3",
+        "records": 1
+      },
+      {
+        "session_id": "1f3cecfd-32c9-45c0-8b4b-6105493a8733",
+        "records": 1
+      }
+    ]
+  },
+  "five_research_views": {
+    "student_sessions": [
+      {
+        "session_id": "1f3cecfd-32c9-45c0-8b4b-6105493a8733",
+        "records": 1
+      },
+      {
+        "session_id": "b62127bb-a9c9-4d6c-a88d-045e95421de3",
+        "records": 1
+      }
+    ],
+    "training_lab_results": [
+      {
+        "session_id": "b62127bb-a9c9-4d6c-a88d-045e95421de3",
+        "records": 5
+      },
+      {
+        "session_id": "1f3cecfd-32c9-45c0-8b4b-6105493a8733",
+        "records": 4
+      }
+    ],
+    "knn_models_summary": [
+      {
+        "session_id": "1f3cecfd-32c9-45c0-8b4b-6105493a8733",
+        "records": 1
+      },
+      {
+        "session_id": "b62127bb-a9c9-4d6c-a88d-045e95421de3",
+        "records": 1
+      }
+    ],
+    "gameplay_decisions": [
+      {
+        "session_id": "1f3cecfd-32c9-45c0-8b4b-6105493a8733",
+        "records": 5
+      },
+      {
+        "session_id": "b62127bb-a9c9-4d6c-a88d-045e95421de3",
+        "records": 5
+      }
+    ],
+    "final_game_results": [
+      {
+        "session_id": "b62127bb-a9c9-4d6c-a88d-045e95421de3",
+        "records": 1
+      },
+      {
+        "session_id": "1f3cecfd-32c9-45c0-8b4b-6105493a8733",
+        "records": 1
+      }
+    ]
+  },
+  "historical_entries_preserved_and_pseudonymized": 12,
+  "total_leaderboard_entries": 14,
+  "browser": {
+    "engineering_verification": true,
+    "sessions": [
+      {
+        "sessionId": "1f3cecfd-32c9-45c0-8b4b-6105493a8733",
+        "entryId": "852735cc-e64c-4ea4-ada2-b2f2d32bdf53",
+        "displayName": "Verification Alpha Display-\u00c9lan A",
+        "score": -50,
+        "correct": 0,
+        "items": 1
+      },
+      {
+        "sessionId": "b62127bb-a9c9-4d6c-a88d-045e95421de3",
+        "entryId": "761d2572-a866-4d81-9793-c2a3c79b1100",
+        "displayName": "Verification Beta Display-\u6797 B",
+        "score": 100,
+        "correct": 1,
+        "items": 1
+      }
+    ],
+    "identical_rankings": true,
+    "reload_persistence": true,
+    "natural_five_minute_rounds": true,
+    "automatic_name_publication": true,
+    "refresh_requests": [
+      1,
+      1
+    ]
+  },
+  "access_rejection_checks": [
+    {
+      "path": "/rest/v1/rpc/mmc_leaderboard_publish_name",
+      "status": 401,
+      "unauthorized_access_rejected": true
+    },
+    {
+      "path": "/rest/v1/session_identity",
+      "status": 406,
+      "unauthorized_access_rejected": true
+    }
+  ],
+  "edge_function": [
+    {
+      "slug": "mmc-leaderboard-submit",
+      "version": 10,
+      "status": "ACTIVE",
+      "verify_jwt": false
+    }
+  ],
+  "focused_tests_passed": 23,
+  "typescript_passed": true,
+  "production_build_passed": true,
+  "local_complete_board_browser": {
+    "fixture_only": true,
+    "initial_rows": 57,
+    "updated_rows": 58,
+    "checks": [
+      "25\u219250\u219257 incremental load",
+      "all ranks ordered and reachable",
+      "fixed header and scrolling",
+      "distinct gold/silver/bronze",
+      "automatic 58th score on both devices",
+      "scroll retained across refresh",
+      "identical cross-device rankings",
+      "results board loads every fixture row",
+      "all five columns accessible on mobile"
+    ],
+    "page_requests": [
+      4,
+      4
+    ]
+  },
+  "advisor": {
+    "errors": 0,
+    "warnings": 5,
+    "info": 1,
+    "notes": [
+      "Four intentional public ranking SECURITY DEFINER execution warnings; no identity join in public reads.",
+      "Existing Supabase Auth leaked-password protection warning; Auth is not used by this student flow.",
+      "Capability budget RLS has no public policy, intentionally denying browser access."
+    ]
+  },
+  "production_deployment": {
+    "commit": "6586cff17f2140ab45eef968dc975393c593b57f",
+    "deployment_id": "dpl_4tpECi2UUrmMykXSrGL19BCbLi3t",
+    "status": "READY",
+    "url": "https://monster-munch-six.vercel.app/"
+  },
+  "public_browser_layout_check": {
+    "passed": true,
+    "desktop_and_mobile": true,
+    "exact_unicode_titles": true,
+    "no_browser_preparation_required_to_read_public_snapshots": true
+  },
+  "browser_harness_note": "All production assertions and evidence writing passed. Chrome processes closed, but the original harness retained a Node process during cleanup; that test process was terminated after verification. Explicit context cleanup was added. A separate final read-only browser layout check exited successfully.",
+  "build_warnings": [
+    "Existing zod PURE annotation warnings; Vite removes the annotations. Build succeeds."
+  ]
+}
