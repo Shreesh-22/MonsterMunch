@@ -9,8 +9,9 @@ import { isValidDisplayName, validateSubmission, type LeaderboardSubmission } fr
  * - Offline-first: every finished round is queued on this device with a random submission key and retried
  *   later with the SAME key, so a result is never lost and never counted twice. Queued results are shown as
  *   "not uploaded yet", never as global entries.
- * - Privacy: only a generated per-round pseudonym leaves the device; the full name, research session id and research data never do.
- *   Nothing here touches research collection (which stays disabled).
+ * - Privacy: public rankings contain only generated per-round pseudonyms. Names are never sent here;
+ *   an existing session capability verifies a private UUID/round association at submission.
+ *   A private, capability-verified session link is optional; public reads never expose it.
  */
 export interface GlobalConfig { url: string; key: string; enabled: boolean }
 export function globalConfigFromEnv(env: Record<string, string | boolean | undefined> = (import.meta.env ?? {})): GlobalConfig {
@@ -27,7 +28,7 @@ export const GLOBAL_QUEUE_KEY = 'mmc.leaderboard.global.v1';
 export type QueueState = 'pending' | 'submitted' | 'rejected';
 export interface QueuedResult {
   localEntryId: string; submissionKey: string; payload: LeaderboardSubmission; state: QueueState;
-  entryId?: string; rank?: number; attempts: number; lastTriedAt?: number; reason?: string; createdAt: string;
+  sessionLinkRequired?: boolean; entryId?: string; rank?: number; attempts: number; lastTriedAt?: number; reason?: string; createdAt: string;
 }
 export interface GlobalRow { rank: number; displayName: string; score: number; correct: number; items: number; you: boolean }
 export interface RoundResult { score: number; correct: number; wrong: number; items: number; durationSeconds: number }
@@ -43,7 +44,8 @@ export class GlobalLeaderboard {
   constructor(readonly config: GlobalConfig = globalConfigFromEnv(),
     private readonly storage: Pick<Storage, 'getItem' | 'setItem'> | null = (() => { try { return localStorage; } catch { return null; } })(),
     private readonly fetchImpl: Fetch | null = typeof fetch === 'function' ? fetch.bind(globalThis) : null,
-    private readonly now: () => number = () => Date.now()) {}
+    private readonly now: () => number = () => Date.now(),
+    private readonly sessionLink?: (localEntryId:string)=>{sessionId:string;round:number;capability:string}|undefined) {}
 
   get enabled(): boolean { return this.config.enabled && !!this.fetchImpl; }
 
@@ -67,7 +69,7 @@ export class GlobalLeaderboard {
     const displayName = generatedDisplayName(submissionKey);
     const v = validateSubmission({ displayName, score: r.score, correct: r.correct, wrong: r.wrong, items: r.items, durationSeconds: Math.round(r.durationSeconds), submissionKey });
     if (!v.ok) return null;
-    const rec: QueuedResult = { localEntryId, submissionKey, payload: v.value, state: 'pending', attempts: 0, createdAt: new Date(this.now()).toISOString() };
+    const rec: QueuedResult = { localEntryId, submissionKey, payload: v.value, ...(this.sessionLink?{sessionLinkRequired:true}:{}), state: 'pending', attempts: 0, createdAt: new Date(this.now()).toISOString() };
     q.push(rec); return this.write(q)?rec:null;
   }
 
@@ -98,7 +100,10 @@ export class GlobalLeaderboard {
       // Replace names in any older pending queue before sending. No identity leaves this device.
       const payload = { ...rec.payload, displayName: generatedDisplayName(rec.submissionKey) };
       this.update(rec.localEntryId, { payload });
-      const res = await this.request(`${this.config.url}/functions/v1/mmc-leaderboard-submit`, payload);
+      const link=this.sessionLink?.(rec.localEntryId);
+      if(rec.sessionLinkRequired&&!link)throw Error('session_link_pending');
+      const body=link?{...payload,sessionId:link.sessionId,round:link.round}:payload;
+      const res = await this.request(`${this.config.url}/functions/v1/mmc-leaderboard-submit`, body,link?.capability);
       if (res.status === 200 || res.status === 201) {
         const body = await res.json() as { entryId?: string; rank?: number };
         if (typeof body.entryId==='string'&&body.entryId.length>0&&typeof body.rank==='number'&&Number.isSafeInteger(body.rank)&&body.rank>0) this.update(rec.localEntryId, { state: 'submitted', entryId: body.entryId, rank: body.rank, reason: undefined });
@@ -121,10 +126,11 @@ export class GlobalLeaderboard {
     return rows.map((r) => ({ rank: Number(r.rank), displayName: String(r.display_name), score: Number(r.score), correct: Number(r.correct_count), items: Number(r.items_completed), you: !!r.is_you }));
   }
 
-  private async request(url: string, body: unknown): Promise<Response> {
+  private async request(url: string, body: unknown, capability?:string): Promise<Response> {
     const ctl = typeof AbortController === 'function' ? new AbortController() : null;
     const timer = ctl ? setTimeout(() => ctl.abort(), TIMEOUT_MS) : null;
     const headers: Record<string, string> = { 'Content-Type': 'application/json', apikey: this.config.key };
+    if(capability)headers['x-mmc-session-capability']=capability;
     if (this.config.key.split('.').length === 3) headers.Authorization = `Bearer ${this.config.key}`;   // legacy anon JWT
     try { return await this.fetchImpl!(url, { method: 'POST', headers, body: JSON.stringify(body), signal: ctl?.signal, credentials: 'omit', cache: 'no-store' }); }
     finally { if (timer) clearTimeout(timer); }

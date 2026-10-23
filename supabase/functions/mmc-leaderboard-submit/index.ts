@@ -25,6 +25,7 @@ Deno.serve(createHandler({
     const { data, error } = await admin.rpc('mmc_leaderboard_submit', args);
     return { data, error: error ? { code: error.code, message: error.message } : null };
   },
+  submitLinked:async args=>{if(!admin)return {data:null,error:{code:'not_configured'}};const {data,error}=await admin.rpc('mmc_leaderboard_submit_linked',args);return {data,error:error?{code:error.code,message:error.message}:null};},
   rateLimitSalt: Deno.env.get('MMC_LEADERBOARD_SALT') ?? '',
   allowedOrigins: (Deno.env.get('MMC_ALLOWED_ORIGINS') ?? '').split(',').map((s) => s.trim()).filter(Boolean),
   log: (event, detail) => console.log(JSON.stringify({ fn: 'mmc-leaderboard-submit', event, ...(detail ?? {}) })),

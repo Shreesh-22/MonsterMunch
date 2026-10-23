@@ -9,6 +9,7 @@ export interface HandlerDeps {
   pseudonymsOnly?:boolean;
   /** Calls public.mmc_leaderboard_submit with the service role (server side only). Parameterised RPC, no SQL text. */
   submit(args: { p_display_name: string; p_score: number; p_correct: number; p_wrong: number; p_items: number; p_duration: number; p_submission_key_hash: string; p_client_hash: string }): Promise<{ data: SubmitRow[] | SubmitRow | null; error: { code?: string; message?: string } | null }>;
+  submitLinked?(args:Record<string,unknown>):Promise<{data:SubmitRow[]|SubmitRow|null;error:{code?:string;message?:string}|null}>;
   /** Server-only secret used to HMAC the caller's IP for rate limiting (raw IPs are never stored). */
   rateLimitSalt: string;
   /** Exact origins allowed to call (CORS). Empty = only same-origin/non-browser callers. */
@@ -37,7 +38,7 @@ export function createHandler(deps: HandlerDeps): (req: Request) => Promise<Resp
     if (origin && deps.allowedOrigins.includes(origin)) {
       h['Access-Control-Allow-Origin'] = origin;
       h['Access-Control-Allow-Methods'] = 'POST, OPTIONS';
-      h['Access-Control-Allow-Headers'] = 'authorization, apikey, content-type, x-client-info';
+      h['Access-Control-Allow-Headers'] = 'authorization, apikey, content-type, x-client-info, x-mmc-session-capability';
       h['Access-Control-Max-Age'] = '600';
     }
     return h;
@@ -55,6 +56,12 @@ export function createHandler(deps: HandlerDeps): (req: Request) => Promise<Resp
     if (!deps.rateLimitSalt || deps.rateLimitSalt.length < 32) { deps.log?.('misconfigured_salt'); return json(503, { error: 'not_configured' }, origin); }
     if (!(req.headers.get('content-type') ?? '').toLowerCase().startsWith('application/json')) return json(415, { error: 'content_type' }, origin);
     let body:unknown;try{body=await boundedJson(req,MAX_BODY_BYTES);}catch(error){return json(error instanceof BodyError?error.status:400,{error:'body'},origin);}
+    let link:{sessionId:string;round:number;token:string}|undefined;
+    if(body&&typeof body==='object'&&!Array.isArray(body)&&('sessionId' in body||'round' in body)){
+      const b=body as Record<string,unknown>,token=req.headers.get('x-mmc-session-capability')??'';
+      if(typeof b.sessionId!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(b.sessionId)||!Number.isSafeInteger(b.round)||(b.round as number)<0||(b.round as number)>2147483647||!token||token.length>4096)return json(422,{error:'invalid',reason:'session_link'},origin);
+      link={sessionId:b.sessionId,round:b.round as number,token};const {sessionId,round,...payload}=b;body=payload;
+    }
     const v = validateSubmission(body);
     if (!v.ok) { deps.log?.('rejected', { reason: v.error }); return json(422, { error: 'invalid', reason: v.error }, origin); }
     const s: LeaderboardSubmission = v.value;
@@ -63,10 +70,13 @@ export function createHandler(deps: HandlerDeps): (req: Request) => Promise<Resp
     try{[keyHash,clientHash]=await Promise.all([sha256Hex(`mmc-leaderboard:${s.submissionKey}`),hmacHex(deps.rateLimitSalt,clientIp(req))]);}catch{return json(503,{error:'unavailable'},origin);}
     let res;
     try {
-      res = await deps.submit({ p_display_name: s.displayName, p_score: s.score, p_correct: s.correct, p_wrong: s.wrong, p_items: s.items, p_duration: s.durationSeconds, p_submission_key_hash: keyHash, p_client_hash: clientHash });
+      const args={ p_display_name: s.displayName, p_score: s.score, p_correct: s.correct, p_wrong: s.wrong, p_items: s.items, p_duration: s.durationSeconds, p_submission_key_hash: keyHash, p_client_hash: clientHash };
+      if(link){if(!deps.submitLinked)return json(503,{error:'not_configured'},origin);res=await deps.submitLinked({...args,p_session_id:link.sessionId,p_round:link.round,p_token_hash:await sha256Hex(link.token)});}else res=await deps.submit(args);
     } catch { deps.log?.('db_unreachable'); return json(503, { error: 'unavailable' }, origin); }
     if (res.error) {
       const msg = res.error.message ?? '';
+      if(/session_not_authorized/.test(msg))return json(403,{error:'session_not_authorized'},origin);
+      if(/session_not_synced/.test(msg))return json(503,{error:'session_not_synced'},origin);
       if (/submission_conflict/.test(msg))return json(409,{error:'submission_conflict'},origin);
       if (/rate_limited/.test(msg)) { deps.log?.('rate_limited'); return json(429, { error: 'rate_limited' }, origin); }
       if (res.error.code === '23514' || res.error.code === '22023') { deps.log?.('db_rejected', { code: res.error.code }); return json(422, { error: 'invalid', reason: 'constraint' }, origin); }

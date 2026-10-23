@@ -12,6 +12,7 @@ import { ChallengeController } from './ChallengeController';
 import { GameplayTutorial } from './GameplayTutorial';
 import { scoreFromPredictions, formatClock } from './Challenge';
 import { LocalLeaderboard, entryIdFor } from './Leaderboard';
+import { LeaderboardUpdates } from '../leaderboard/LeaderboardUpdates';
 import { GlobalLeaderboard } from '../leaderboard/GlobalLeaderboard';
 import type { GlobalBoardView } from '../ui/contracts';
 
@@ -29,13 +30,21 @@ export class ItemIntegration {
   tutorial: GameplayTutorial | null = null;
   readonly leaderboard = new LocalLeaderboard();
   /** Cross-device leaderboard (separate from research; uploads a generated per-round pseudonym and the score). */
-  readonly global = new GlobalLeaderboard();
+  readonly global = new GlobalLeaderboard(undefined,undefined,undefined,undefined,localId=>{
+    const m=/^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})#(\d+)$/i.exec(localId);if(!m)return;
+    const capability=this.ui.researchSync.leaderboardCapability(m[1]);return capability?{sessionId:m[1],round:Number(m[2]),capability}:undefined;
+  });
+  private updates:LeaderboardUpdates;
+  private refreshFlight:Promise<void>|null=null;
   private game: Game | null = null;
   private encounterSession: string | null = null;
   private completing = false;
   private unavailableSession: string | null = null;
 
   private constructor(private readonly ui: Application, readonly catalog: ItemCatalog, private readonly truth: GroundTruth) {
+    this.updates=new LeaderboardUpdates(()=>this.global.flush(),()=>!document.hidden&&['RESULTS','LEADERBOARD'].includes(this.ui.state.snapshot.screen),()=>this.refreshGlobal(this.ui.state.snapshot.screen==='RESULTS'?'results':'menu',this.ui.state.snapshot.screen==='RESULTS'&&this.ui.session?entryIdFor(this.ui.session.id,this.store.get(this.ui.session.id).round??0):undefined,true));
+    this.updates.start();
+    window.addEventListener('online',this.wakeLeaderboard);document.addEventListener('visibilitychange',this.wakeLeaderboard);
     this.store = new ItemSessionStore(localStorage,ui.research);
     this.assets = new ItemAssetLibrary(catalog);
     this.training = new TrainingController(ui, catalog, this.assets, truth, this.store);
@@ -144,11 +153,16 @@ export class ItemIntegration {
   }
   private globalRefresh=0;
   /** Upload anything pending, then fetch the global top 10 (+ this round's row if it is further down). */
-  private async refreshGlobal(target:'results'|'menu',localId?:string):Promise<void>{
+  private wakeLeaderboard=()=>{if(!document.hidden)void this.updates.tick().catch(()=>{});};
+  private async refreshGlobal(target:'results'|'menu',localId?:string,background=false):Promise<void>{
+    if(this.refreshFlight){if(background)return;await this.refreshFlight;}
+    const flight=this.loadGlobal(target,localId,background);this.refreshFlight=flight;try{await flight;}finally{if(this.refreshFlight===flight)this.refreshFlight=null;}
+  }
+  private async loadGlobal(target:'results'|'menu',localId?:string,background=false):Promise<void>{
     if(!this.global.enabled){this.ui.setGlobalBoard(target,this.globalView(localId,'disabled',[]));return;}
     const ticket=++this.globalRefresh;
-    this.ui.setGlobalBoard(target,this.globalView(localId,'loading',[]));
-    try{await this.global.flush(true);}catch{/* stays queued */}
+    if(!background)this.ui.setGlobalBoard(target,this.globalView(localId,'loading',[]));
+    try{await this.global.flush(!background);}catch{/* stays queued */}
     const entryId=localId?this.global.record(localId)?.entryId:undefined;
     let view:GlobalBoardView;
     try{view=this.globalView(localId,'ready',await this.global.top(10,entryId));}
@@ -176,5 +190,5 @@ export class ItemIntegration {
     catch(err){console.error(err);this.ui.notify('A new challenge could not start. Please try again.','warning');}
   }
 
-  dispose(): void { this.detachGame(); this.training.dispose(); this.assets.dispose(); disposeFloatingShared(); }
+  dispose(): void { this.updates.dispose();window.removeEventListener('online',this.wakeLeaderboard);document.removeEventListener('visibilitychange',this.wakeLeaderboard);this.detachGame(); this.training.dispose(); this.assets.dispose(); disposeFloatingShared(); }
 }

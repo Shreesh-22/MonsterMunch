@@ -85,6 +85,8 @@ export class ResearchSync {
   };
   try{if(typeof navigator!=='undefined'&&navigator.locks)await navigator.locks.request('mmc-research-sync',work);else await work();}catch{this.fail();}
  }
+ /** Write-only session authority for the private leaderboard association, never for reading identity. */
+ leaderboardCapability(sid:string):string|undefined{const e=this.enrollments[sid];return this.o.enabled&&this.valid(e)?e.token:undefined;}
  diagnostics(currentSessionId?:string){
   let items:Record<string,ItemSessionData>={};try{items=JSON.parse(this.o.storage.getItem('mmc.items.v1')??'{"sessions":{}}').sessions??{};}catch{}
   const ids=[...new Set([...Object.keys(items),...Object.keys(this.enrollments),...(currentSessionId?[currentSessionId]:[])])];
