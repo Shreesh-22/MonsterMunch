@@ -1,0 +1,44 @@
+{
+  "devices": [
+    {
+      "device": "A",
+      "entry_id": "3e6323b7-4bd5-4884-bd84-201edd411238",
+      "score": 100,
+      "recovered_without_research_authority": true,
+      "retry_without_opening_board": true,
+      "post_attempts": 2,
+      "automatic_reads": 3,
+      "replies_all_original_duplicate": true,
+      "reload_preserved_rankings": true,
+      "research_sessions_created": 0
+    },
+    {
+      "device": "B",
+      "entry_id": "54779cf1-d497-42d5-84d8-51229428f4fb",
+      "score": -50,
+      "recovered_without_research_authority": true,
+      "retry_without_opening_board": true,
+      "post_attempts": 1,
+      "automatic_reads": 4,
+      "replies_all_original_duplicate": true,
+      "reload_preserved_rankings": true,
+      "research_sessions_created": 0
+    }
+  ],
+  "identical_rankings": true,
+  "visible_poll_seconds": 15,
+  "verification": "original real engineering score keys replayed; no new scores",
+  "hosted_counts_before": {
+    "entries": 11,
+    "research_sessions": 13
+  },
+  "hosted_counts_after": {
+    "entries": 11,
+    "research_sessions": 13
+  },
+  "commit": "7f9921c7fda420cf73ba2195fcdd89e75868c8e0",
+  "deployment": "dpl_bX5H51nvohJjLgcKkpobbV2yzFEs",
+  "deployment_status": "READY",
+  "focused_tests_passed": 17,
+  "build": "passed"
+}
