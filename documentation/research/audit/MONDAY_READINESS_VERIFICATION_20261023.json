@@ -128,5 +128,25 @@
   "leaderboard_implementation_changed": false,
   "database_writes_or_deletions": false,
   "new_production_verification_records": 0,
-  "deployment": "pending automatic main deployment verification"
+  "deployment": {
+    "verified_commit": "f76806d4cfd5c9a48cd59eb640acfddd051d09d4",
+    "id": "dpl_3TMbXkZDzCzEHb2coRaVjiS3yTJt",
+    "status": "READY",
+    "production_url": "https://monster-munch-six.vercel.app/"
+  },
+  "production_smoke": {
+    "timer_seconds": 15,
+    "timing_mode": "per-item",
+    "eligible_items": 37,
+    "presented": 4,
+    "unique_presented": 4,
+    "responses": 3,
+    "knn_k": 3,
+    "model_examples": 3,
+    "end_reason": "time",
+    "research_label_events": 3,
+    "production_ui": true,
+    "hosted_function_requests_blocked": 1,
+    "hosted_writes": 0
+  }
 }
