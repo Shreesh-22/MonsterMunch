@@ -48,5 +48,40 @@
   "private_full_name_display_approval": "not documented; privacy-safe game aliases implemented",
   "focused_tests_passed": 19,
   "typecheck": "passed",
-  "build": "passed"
+  "build": "passed",
+  "production_browser_recovery": {
+    "devices": [
+      {
+        "device": "A",
+        "entry_id": "3e6323b7-4bd5-4884-bd84-201edd411238",
+        "score": 100,
+        "recovered_without_research_authority": true,
+        "retry_without_opening_board": true,
+        "post_attempts": 2,
+        "automatic_reads": 3,
+        "replies_all_original_duplicate": true,
+        "reload_preserved_rankings": true,
+        "research_sessions_created": 0
+      },
+      {
+        "device": "B",
+        "entry_id": "54779cf1-d497-42d5-84d8-51229428f4fb",
+        "score": -50,
+        "recovered_without_research_authority": true,
+        "retry_without_opening_board": true,
+        "post_attempts": 1,
+        "automatic_reads": 4,
+        "replies_all_original_duplicate": true,
+        "reload_preserved_rankings": true,
+        "research_sessions_created": 0
+      }
+    ],
+    "identical_rankings": true,
+    "visible_poll_seconds": 15,
+    "verification": "original real engineering score keys replayed; no new scores"
+  },
+  "production_commit": "67ad2d8d6c15a4282463fdb91e92bab7ad073b8e",
+  "production_status": "READY",
+  "verified_client_date": "2026-10-23",
+  "no_new_hosted_scores": true
 }
