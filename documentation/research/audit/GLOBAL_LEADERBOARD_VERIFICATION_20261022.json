@@ -1,0 +1,68 @@
+{
+  "project_ref": "rkuwptrqfxgatnhyrnih",
+  "production_url": "https://monster-munch-six.vercel.app/",
+  "verified_at": "2026-10-23T02:22:51.078162+00:00",
+  "independent_browsers": 2,
+  "sessions": [
+    {
+      "session_uuid": "7ba4f5c8-b799-42af-9c63-8fb4bd05d00e",
+      "entry_id": "3e6323b7-4bd5-4884-bd84-201edd411238",
+      "first_name": "Verification Alpha",
+      "last_name": "LeaderboardA One",
+      "game_points": 100,
+      "private_named_rank": 9,
+      "exact_uuid_name_score_match": true,
+      "round": 0,
+      "duplicate_retry_verified": true,
+      "leaderboard_post_attempts": 3,
+      "automatic_read_count": 7,
+      "research_session_completed": true,
+      "natural_round_seconds": 300
+    },
+    {
+      "session_uuid": "3e7f7f04-5c6c-4563-a9e8-5c7159f95810",
+      "entry_id": "54779cf1-d497-42d5-84d8-51229428f4fb",
+      "first_name": "Verification Alpha",
+      "last_name": "LeaderboardB One",
+      "game_points": -50,
+      "private_named_rank": 10,
+      "exact_uuid_name_score_match": true,
+      "round": 0,
+      "duplicate_retry_verified": true,
+      "leaderboard_post_attempts": 2,
+      "automatic_read_count": 7,
+      "research_session_completed": true,
+      "natural_round_seconds": 300
+    }
+  ],
+  "identical_menu_rankings_after_refresh": true,
+  "device_a_observed_device_b_arrival": true,
+  "public_names_remain_pseudonymized": true,
+  "legacy_unlinked_entries_retained": 9,
+  "public_total_entries": 11,
+  "named_interface": "Private Supabase SQL query; no public named browser endpoint",
+  "automatic_poll_seconds": 15,
+  "tests": {
+    "focused": 22,
+    "typecheck": "passed",
+    "production_build": "passed"
+  },
+  "migration": {
+    "project_ref": "rkuwptrqfxgatnhyrnih",
+    "migration": [
+      {
+        "version": "20261023020047",
+        "name": "leaderboard_session_links"
+      }
+    ],
+    "sha256": "7bccbae8d05fdfcb44825523dbe845aeb557f74a67977398150102d490ba8bd2",
+    "existing_entries_unchanged": 9,
+    "views_policies_and_table_grants_unchanged": true,
+    "backup_checksum_verified": true
+  },
+  "production_deployment": {
+    "id": "dpl_HWUXQMit7dkFdgHrjdQAKokpZGCc",
+    "state": "READY",
+    "commit": "8521c52e60ab18365c1f9435cc7415f4c59e352e"
+  }
+}

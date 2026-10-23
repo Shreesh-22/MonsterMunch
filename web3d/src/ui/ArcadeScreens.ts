@@ -188,8 +188,8 @@ export class ArcadeScreens {
       : m.state === 'no-name' ? 'The global leaderboard needs a first and last name. This result is saved on this device.' : '';
     note.textContent = !view || view.status === 'disabled' ? `${DEVICE_NOTE} · the global leaderboard is not connected`
       : view.status === 'error' ? "Couldn't reach the global leaderboard, so this device's results are shown. Your score is safe."
-      : view.status === 'loading' ? 'Players everywhere · names show as first name + last initial'
-      : mineLine || 'Players everywhere · names show as first name + last initial';
+      : view.status === 'loading' ? 'Players everywhere · generated names protect privacy'
+      : mineLine || 'Players everywhere · generated names protect privacy';
     note.dataset.mine = m?.state ?? '';
     refreshViewMore(board);
   }

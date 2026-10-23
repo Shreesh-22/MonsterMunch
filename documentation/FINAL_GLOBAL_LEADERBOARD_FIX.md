@@ -20,4 +20,15 @@ New queues retain required-link state and retry if session authority is temporar
 
 ## Verification
 
-Focused tests and production evidence will be recorded after the independent-browser checks. Existing completed test capabilities expired; two new real rounds are necessary to test the current session-scoped submission path without bypassing security. Their scores are genuine engineering observations, not participant records or fabricated high scores.
+**Passed:** 22 focused automated tests; TypeScript and production build; two independent fresh browsers completing natural five-minute production rounds. The earlier completed sessions' capabilities had expired, so two new real rounds tested current session-scoped submission without bypassing security.
+
+| Engineering session UUID | Points | Hosted rank at verification | Exact private name/UUID match |
+|---|---:|---:|---|
+| `7ba4f5c8-b799-42af-9c63-8fb4bd05d00e` | 100 | 9 | Yes |
+| `3e7f7f04-5c6c-4563-a9e8-5c7159f95810` | -50 | 10 | Yes |
+
+Both sessions are explicitly tagged engineering verification, not participant observations. Their exact entered names appear in the private SQL leaderboard and match existing identity mappings. Scores match actual KNN prediction outcomes and final research results. Each UUID/round has one leaderboard entry. Duplicate HTTP replays returned the original IDs. The first browser's intentionally interrupted delivery recovered automatically with no upload button or navigation needed. Both menus showed identical rankings after reload. Each browser made seven leaderboard reads; Computer A observed Computer B's new pseudonym arrive automatically while its board was open. Public calls returned only the original six allowed fields. A forged session capability and direct anonymous access to the new linking RPC were rejected; anonymous/authenticated roles cannot run the named query.
+
+The existing nine leaderboard entries retain their original field values; their unverified UUID/name links remain NULL. No records were removed. The backend function is version 8, ACTIVE. Migration history records `20261023020047 / leaderboard_session_links`; the local file is `202610230001_leaderboard_session_links.sql`. The source checksum and verified protected backup are recorded in the [sanitized evidence](research/audit/GLOBAL_LEADERBOARD_VERIFICATION_20261022.json). Production commit `8521c52` reached READY and was tested at the normal URL. A follow-up caption correction removes outdated first-name/initial wording without altering layout or behavior.
+
+Existing harmless Zod/Rollup comment-annotation warnings remain. No privileged credentials, real participant names or submission/capability keys are included in verification evidence. The public ranking now includes the two genuine engineering scores above; deletion requires separate approval and was not performed.
