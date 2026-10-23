@@ -184,3 +184,10 @@ export function selectChallengeItems(truth: GroundTruth, available: ReadonlySet<
   }
   return out;
 }
+
+/** New adventures: each eligible training ID once, with no class-based ordering. */
+export const UNIQUE_TRAINING_STRATEGY = 'pool-v4-per-item-no-repeat';
+export const TRAINING_ITEM_TIME_LIMIT_SECONDS = 15;
+export function selectUniqueTrainingPool(truth: GroundTruth, available: ReadonlySet<ItemId>, seed: string): ItemId[] {
+  return shuffle(TRAINING_POOL.filter(id => available.has(id) && truth.label(id)), rng(`${seed}:pool-v4-no-repeat`));
+}

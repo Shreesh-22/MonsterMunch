@@ -58,11 +58,19 @@ export interface TrainingRecord {
   completed: boolean;
   startedAt: string;
   completedAt?: string;
-  /** Timed Training Lab (Oct 2026): seconds allowed (20). Absent on older 10-item sessions, which stay untimed. */
+  /** Timed Training Lab (Oct 2026): seconds allowed (legacy whole-lab or per item). Absent on older 10-item sessions, which stay untimed. */
   timeLimitSeconds?: number;
-  /** Active (foreground, unpaused) training seconds used so far; monotonic, never above the limit. */
+  /** New adventures use a fresh countdown for each item; old saves retain their original whole-lab timer. */
+  timingMode?: 'per-item';
+  /** Full shuffled eligible sequence, saved once; order contains only items actually presented. */
+  itemSequence?: ItemId[];
+  /** Active seconds spent on the current item, preserved on interrupted-session recovery. */
+  itemActiveSeconds?: number;
+  /** Original presentation timestamp for the current item, retained across recovery. */
+  currentItemShownAt?: string;
+  /** Total active (foreground, unpaused) training seconds; legacy whole-lab saves cap this at their limit. */
   activeSeconds?: number;
-  /** Number of distinct items in the first pass; later presentations repeat this same set. */
+  /** Number of eligible items; only legacy timed sessions repeat their first-pass set. */
   baseCount?: number;
   /** Why training ended. */
   endReason?: 'time' | 'all-items';

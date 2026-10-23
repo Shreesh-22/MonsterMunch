@@ -1,0 +1,132 @@
+{
+  "date": "2026-10-23",
+  "target_date": "2026-10-26",
+  "automated_tests": {
+    "passed": 71,
+    "failed": 0
+  },
+  "typescript_and_build": "passed",
+  "browser": {
+    "local_only": true,
+    "checks": [
+      "15 seconds at first and every subsequent item",
+      "same UUID/sequence/remaining item time after reload",
+      "response duration includes pre-reload time",
+      "timeout builds K=3 from four actual labels",
+      "no answer fabricated for timed-out fifth item",
+      "five-minute game duration unchanged",
+      "new adventure has a fresh shuffle",
+      "all 37 eligible items answered once",
+      "catalog exhaustion ends without a 38th presentation",
+      "zero-answer timeout: no fabricated model or repeated item"
+    ],
+    "production_writes": 0,
+    "hosted_function_requests_blocked": 0
+  },
+  "backup_restore": {
+    "project_ref": "rkuwptrqfxgatnhyrnih",
+    "snapshot_at": "2026-10-23T21:37:34.353981+00:00",
+    "restored_into": "Disposable local PGlite PostgreSQL; no remote connection",
+    "all_checksums_verified": true,
+    "schema_checks": {
+      "columns": 285,
+      "constraints": 146,
+      "indexes": 48,
+      "policies": 41,
+      "relations": 19,
+      "functions": 15,
+      "views": 9,
+      "grants": 42,
+      "roles": 3,
+      "triggers": 0,
+      "function_permissions": 34,
+      "schema_permissions": 11,
+      "role_memberships": 3
+    },
+    "tables_restored": 15,
+    "rows_restored": 2413,
+    "all_row_values_verified": true,
+    "identity_mappings_verified": 18,
+    "foreign_keys_and_checks_enforced": true,
+    "identity_sequence_reseeded": true,
+    "timestamps_verified_in_utc": true,
+    "restore_order": [
+      "mmc_leaderboard.rate_events",
+      "mmc_research.research_sessions",
+      "mmc_ingestion.capability_budgets",
+      "mmc_leaderboard.entries",
+      "mmc_research.encounters",
+      "mmc_research.knn_models",
+      "mmc_research.training_plans",
+      "mmc_research.activity_events",
+      "mmc_research.session_results",
+      "mmc_identity.session_identity",
+      "mmc_research.training_responses",
+      "mmc_research.feedback_records",
+      "mmc_research.retraining_events",
+      "mmc_research.prediction_explanations",
+      "mmc_research.prediction_neighbors"
+    ]
+  },
+  "cleanup_simulation": {
+    "local_only": true,
+    "deleted_counts": {
+      "mmc_leaderboard.entries": 4,
+      "mmc_research.prediction_neighbors": 30,
+      "mmc_research.prediction_explanations": 10,
+      "mmc_research.retraining_events": 0,
+      "mmc_research.feedback_records": 0,
+      "mmc_research.training_responses": 47,
+      "mmc_identity.session_identity": 11,
+      "mmc_research.session_results": 10,
+      "mmc_research.activity_events": 456,
+      "mmc_research.training_plans": 10,
+      "mmc_research.knn_models": 10,
+      "mmc_research.encounters": 50,
+      "mmc_research.research_sessions": 11
+    },
+    "total_simulated_deletions": 649,
+    "existing_grants_revoked_and_retained": 14,
+    "new_score_deny_tombstones": 4,
+    "research_reenrollment_rejected": true,
+    "old_research_capabilities_rejected": true,
+    "expired_budget_pruning_preserves_denies": true,
+    "public_score_recreation_confirmed_without_guard": true,
+    "score_replays_rejected_with_proposed_guard": true,
+    "unapproved_rows_unchanged": true,
+    "guard_sha256": "a931ced46ff7f11618cfb5156841934af0aa86d84e703c0256d158bcbda2d6e8",
+    "production_modified": false
+  },
+  "hosted_security": {
+    "project_ref": "rkuwptrqfxgatnhyrnih",
+    "rls": [
+      {
+        "rls_enabled_on_all_application_tables": true
+      }
+    ],
+    "identity_access_and_proposed_guard": [
+      {
+        "anonymous_identity_access": false,
+        "authenticated_identity_access": false,
+        "proposed_guard_installed": false
+      }
+    ],
+    "advisor": {
+      "errors": 0,
+      "warnings": 5,
+      "info": 1,
+      "names": [
+        "anon_security_definer_function_executable",
+        "auth_leaked_password_protection",
+        "authenticated_security_definer_function_executable",
+        "rls_enabled_no_policy"
+      ]
+    },
+    "hosted_sessions": 19,
+    "hosted_leaderboard_entries": 16
+  },
+  "leaderboard_implementation_changed": false,
+  "database_writes_or_deletions": false,
+  "new_production_verification_records": 0,
+  "deployment": "pending automatic main deployment verification"
+}
