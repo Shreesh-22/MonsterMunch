@@ -240,10 +240,6 @@
 #ui [data-screen="RESULTS"] .mm-lb__name { font-size: 17px; }
 #ui [data-screen="RESULTS"] .mm-lb__score { font-size: 19px; }
 #ui [data-screen="RESULTS"] .mm-lb__cols { padding: 0 12px; font-size: 10px; margin-bottom: -2px; }
-#ui [data-screen="RESULTS"] .mm-lb.is-collapsed .mm-lb__row:not(.is-you):nth-child(n+4) { display: none; }
-#ui [data-screen="RESULTS"] .mm-lb:not(.is-collapsed) .mm-lb__list { max-height: 200px; overflow-y: auto; padding-right: 4px; }
-#ui .mm-lb__more { justify-self: center; min-height: 32px; padding: 4px 14px; font-size: 13px; }
-#ui .mm-lb__more[hidden] { display: none; }
 #ui [data-screen="RESULTS"] .mm-results__actions { gap: 12px; margin-top: 2px; }
 #ui [data-screen="RESULTS"] .mm-results__actions .mm-btn--lg { min-height: 50px; padding: 0 26px; font-size: 18px; }
 #ui [data-screen="RESULTS"] .mm-results__note { padding: 2px 10px; font-size: 13px; }
@@ -252,7 +248,6 @@
   #ui [data-screen="RESULTS"] .mm-stat { flex-direction: column; gap: 2px; padding: 5px 4px; }
   #ui [data-screen="RESULTS"] .mm-stat__icon { display: none; }
   #ui [data-screen="RESULTS"] .mm-stat__value { font-size: 24px; }
-  #ui [data-screen="RESULTS"] .mm-lb:not(.is-collapsed) .mm-lb__list { max-height: 160px; }
   #ui [data-screen="RESULTS"] .mm-results__actions .mm-btn--lg { flex: 1 1 140px; padding: 0 12px; }
 }
 /* the card itself says what is happening; the trailing "thinking" dots spilled past its edge */
@@ -346,3 +341,16 @@
   #ui:has(.mmc-knn-panel:not([hidden])) .mmc-encounter .mmc-encounter__actions { flex-wrap: nowrap; gap: 6px; }
   #ui:has(.mmc-knn-panel:not([hidden])) .mmc-encounter .mmc-encounter__actions .mmc-btn { white-space: nowrap; padding-inline: 10px; }
 }
+
+/* Complete rankings: a bounded viewport, never a bounded player list. */
+#ui .mm-lb__table { min-width:0; max-width:100%; max-height:min(52vh,560px); overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable; border-radius:12px; }
+#ui .mm-lb__table:focus-visible { outline:3px solid var(--mm-teal-700); outline-offset:3px; }
+#ui .mm-lb__cols { position:sticky; top:0; z-index:2; background:var(--mm-surface-raised,#fff9ed); padding:12px 16px; }
+#ui .mm-lb__cols,#ui .mm-lb__row { min-width:640px; grid-template-columns:44px minmax(200px,1fr) 90px 65px 65px; gap:8px; }
+#ui .mm-lb__cols span:last-child,#ui .mm-lb__row>:last-child { display:block; }
+#ui .mm-lb__count { margin:0; text-align:center; color:var(--mm-text-muted); font:700 12px/1.4 var(--mm-font-body); }
+#ui [data-screen="RESULTS"] .mm-lb__table { max-height:200px; }
+#ui [data-screen="RESULTS"] .mm-lb__list { max-height:none; overflow:visible; padding-right:0; }
+#ui [data-screen="RESULTS"] .mm-lb__cols { padding:10px 12px; }
+
+#ui .mm-lb__table .mm-lb__row { animation:none; }

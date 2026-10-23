@@ -1,0 +1,52 @@
+{
+  "local_browser": {
+    "fixture_only": true,
+    "initial_rows": 57,
+    "updated_rows": 58,
+    "checks": [
+      "25\u219250\u219257 incremental load",
+      "all ranks ordered and reachable",
+      "fixed header and scrolling",
+      "distinct gold/silver/bronze",
+      "automatic 58th score on both devices",
+      "scroll retained across refresh",
+      "identical cross-device rankings",
+      "results board loads every fixture row",
+      "all five columns accessible on mobile"
+    ],
+    "page_requests": [
+      4,
+      4
+    ]
+  },
+  "hosted": {
+    "project_ref": "rkuwptrqfxgatnhyrnih",
+    "all_hosted_rows": 12,
+    "all_ranks_verified": true,
+    "page_versions_consistent": true,
+    "private_names_not_returned": true,
+    "existing_two_engineering_uuid_score_identity_mappings_verified": true,
+    "own_alias_and_rank_match": true,
+    "stale_page_rejected": true,
+    "private_table_denials_passed": 2,
+    "research_reporting_checks_passed": 20,
+    "read_api_has_no_research_or_identity_dependencies": true
+  },
+  "migration": {
+    "project_ref": "rkuwptrqfxgatnhyrnih",
+    "migration": [
+      {
+        "version": "20261023030155",
+        "name": "complete_leaderboard"
+      }
+    ],
+    "sha256": "67b9dfdcab65ac983438937af33ff4800204c9dbe7f39f7b3824560e28aa0077",
+    "original_entries_unchanged": 12,
+    "old_functions_views_policies_grants_unchanged": true,
+    "backup_verified": true
+  },
+  "private_full_name_display_approval": "not documented; privacy-safe game aliases implemented",
+  "focused_tests_passed": 19,
+  "typecheck": "passed",
+  "build": "passed"
+}

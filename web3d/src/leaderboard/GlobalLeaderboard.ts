@@ -31,6 +31,7 @@ export interface QueuedResult {
   sessionLinkRequired?: boolean; entryId?: string; rank?: number; attempts: number; lastTriedAt?: number; reason?: string; createdAt: string;
 }
 export interface GlobalRow { rank: number; displayName: string; score: number; correct: number; items: number; you: boolean }
+export interface RankedBoard {rows:GlobalRow[];total:number;version:string;own?:GlobalRow}
 export interface RoundResult { score: number; correct: number; wrong: number; items: number; durationSeconds: number }
 
 type Fetch = typeof fetch;
@@ -130,6 +131,24 @@ export class GlobalLeaderboard {
     if (!Array.isArray(rows)) throw new Error('bad response');
     if(rows.some(r=>!isValidDisplayName(r.display_name)||!Number.isSafeInteger(Number(r.rank))||Number(r.rank)<1||!Number.isInteger(r.items_completed)||r.items_completed<0||r.items_completed>23||!Number.isInteger(r.correct_count)||r.correct_count<0||r.correct_count>r.items_completed||r.score!==100*r.correct_count-50*(r.items_completed-r.correct_count)))throw Error('bad response');
     return rows.map((r) => ({ rank: Number(r.rank), displayName: String(r.display_name), score: Number(r.score), correct: Number(r.correct_count), items: Number(r.items_completed), you: !!r.is_you }));
+  }
+
+  /** Fetch only the requested prefix in bounded pages. Restart if rankings change between pages. */
+  async ranked(count=25,entryId?:string):Promise<RankedBoard>{
+    if(!this.enabled)throw Error('disabled');
+    for(let retry=0;retry<3;retry++){
+      const rows:GlobalRow[]=[];let version:string|undefined,total=0,own:GlobalRow|undefined,changed=false;
+      do{
+        const res=await this.request(`${this.config.url}/rest/v1/rpc/mmc_leaderboard_page`,{p_offset:rows.length,p_limit:Math.min(100,Math.max(1,count-rows.length)),p_version:version??null,p_entry:entryId??null});
+        if(!res.ok)throw Error(`HTTP ${res.status}`);const body=await res.json();
+        if(typeof body.version!=='string'||!Number.isSafeInteger(body.total)||body.total<0||!Array.isArray(body.rows))throw Error('bad page');
+        if(body.changed){changed=true;break;}if(version&&version!==body.version)throw Error('mixed page versions');version=body.version;total=body.total;
+        const parse=(r:any):GlobalRow=>{if(!r||!Number.isSafeInteger(Number(r.rank))||Number(r.rank)<1||typeof r.display_name!=='string'||!/^[A-Za-z]+ [A-Za-z]+ [A-F0-9]{4}$/.test(r.display_name)||!Number.isInteger(r.items_completed)||r.items_completed<0||r.items_completed>23||!Number.isInteger(r.correct_count)||r.correct_count<0||r.correct_count>r.items_completed||r.score!==100*r.correct_count-50*(r.items_completed-r.correct_count))throw Error('bad page row');return {rank:Number(r.rank),displayName:r.display_name,score:r.score,correct:r.correct_count,items:r.items_completed,you:r.is_you===true};};
+        const next:GlobalRow[]=body.rows.map(parse);if(next.some((r,i)=>r.rank!==rows.length+i+1)||(!next.length&&rows.length<total))throw Error('noncontiguous page');rows.push(...next);own=body.own?parse(body.own):undefined;
+      }while(rows.length<Math.min(count,total));
+      if(!changed)return {rows,total,version:version!,own};
+    }
+    throw Error('rankings_changed');
   }
 
   private async request(url: string, body: unknown, capability?:string): Promise<Response> {

@@ -18,7 +18,8 @@ export interface ResultsData { score: number; accuracy: number; correctPredictio
 export interface GlobalBoardView {
   status: 'disabled' | 'loading' | 'ready' | 'error';
   rows: { rank: number; displayName: string; score: number; correct: number; items: number; you: boolean }[];
-  mine?: { state: 'pending' | 'submitted' | 'rejected' | 'no-name'; score: number; displayName?: string };
+  mine?: { state: 'pending' | 'submitted' | 'rejected' | 'no-name'; score: number; displayName?: string; rank?:number };
+  total?:number;hasMore?:boolean;onLoadMore?:()=>void;
 }
 export interface LearningSummaryData { k: number; tricky: { name: string; predicted: 'food' | 'non-food'; actual: 'food' | 'non-food'; neighbors: { name: string; label: 'food' | 'non-food'; distance: number }[] } | null }
 export interface HudData { objective?: string; instruction?: string; remainingSeconds?: number; score?: number }

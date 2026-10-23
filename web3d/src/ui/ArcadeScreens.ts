@@ -87,7 +87,7 @@ export class ArcadeScreens {
     this.resultsBoard.root.classList.add('mm-results__board');
     const deviceNote = document.createElement('p'); deviceNote.className = 'mm-lb__note'; deviceNote.textContent = DEVICE_NOTE;
     this.resultsBoard.root.querySelector('.mm-lb__head')!.after(deviceNote);
-    addViewMore(this.resultsBoard);
+
     // phase 3 order: POINTS → Correct/Wrong/Items → (learning summary) → TIME'S UP! (a divider) → leaderboard → buttons
     const resultsTitle = this.results.root.querySelector<HTMLElement>('.mm-results__title')!;
     resultsTitle.classList.add('mm-results__divider'); this.resultsBoard.root.before(resultsTitle);
@@ -98,7 +98,7 @@ export class ArcadeScreens {
       closeLabel: 'Back', onClose: () => host.action('back-menu') });
     this.menuBoard.mount(lb);
     const menuNote = deviceNote.cloneNode(true); this.menuBoard.root.querySelector('.mm-lb__head')!.after(menuNote);
-    addViewMore(this.menuBoard);
+
   }
 
   // ------------------------------------------------------------------ Training Lab
@@ -176,41 +176,27 @@ export class ArcadeScreens {
     if (global) {
       const rows = view!.status === 'ready' ? view!.rows : [];
       board.update({ title: 'GLOBAL LEADERBOARD', entries: rows.map((r) => ({ id: `g${r.rank}`, rank: r.rank, pseudonym: r.displayName, score: r.score, correct: r.correct, items: r.items })),
+        total:view!.total,hasMore:view!.hasMore,onLoadMore:view!.onLoadMore,
         currentPlayerId: rows.find((r) => r.you) ? `g${rows.find((r) => r.you)!.rank}` : null,
         emptyText: view!.status === 'loading' ? 'Loading the global leaderboard…' : isResults ? 'No global scores yet.' : 'No global scores yet. Finish a challenge to be the first!' });
     } else {
-      board.update({ title: "THIS DEVICE'S LEADERBOARD", entries: toEntries(local), currentPlayerId: currentId(local),
+      board.update({ title: "THIS DEVICE'S LEADERBOARD",total:undefined,hasMore:false,onLoadMore:undefined, entries: toEntries(local), currentPlayerId: currentId(local),
         emptyText: isResults ? 'No results on this device yet.' : 'No results on this device yet. Finish a challenge to be the first!' });
     }
     const m = view?.mine;
     const mineLine = !m ? '' : m.state === 'pending' ? `Your ${m.score} points are saved on this device and will be added to the global leaderboard when you're online.`
       : m.state === 'rejected' ? 'This result could not be added to the global leaderboard. It is saved on this device.'
-      : m.state === 'no-name' ? 'The global leaderboard needs a first and last name. This result is saved on this device.' : '';
+      : m.state === 'no-name' ? 'This result is saved on this device.' : m.displayName&&m.rank?`Your leaderboard name: ${m.displayName} · Rank ${m.rank} · ${m.score} points`:'';
     note.textContent = !view || view.status === 'disabled' ? `${DEVICE_NOTE} · the global leaderboard is not connected`
       : view.status === 'error' ? "Couldn't reach the global leaderboard, so this device's results are shown. Your score is safe."
       : view.status === 'loading' ? 'Players everywhere · generated names protect privacy'
       : mineLine || 'Players everywhere · generated names protect privacy';
     note.dataset.mine = m?.state ?? '';
-    refreshViewMore(board);
+
   }
 }
 
 const DEVICE_NOTE = 'Results from this device only · players appear under the name they entered';
-/** Top three first; "View more" reveals the rest (the player's own row always stays visible). */
-function addViewMore(board: Leaderboard): void {
-  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mm-btn mm-btn--ghost mm-btn--sm mm-lb__more';
-  btn.setAttribute('aria-expanded', 'false');
-  btn.addEventListener('click', () => { const panel = board.root.querySelector('.mm-lb')!; const collapsed = panel.classList.toggle('is-collapsed'); btn.setAttribute('aria-expanded', String(!collapsed)); btn.textContent = collapsed ? 'View more' : 'Show top 3'; });
-  board.root.querySelector('.mm-lb__list')!.after(btn); board.root.querySelector('.mm-lb')!.classList.add('is-collapsed');
-  refreshViewMore(board);
-}
-function refreshViewMore(board: Leaderboard): void {
-  const panel = board.root.querySelector('.mm-lb'); const btn = board.root.querySelector<HTMLButtonElement>('.mm-lb__more'); if (!panel || !btn) return;
-  const hiddenRows = [...panel.querySelectorAll('.mm-lb__row')].filter((r, i) => i >= 3 && !r.classList.contains('is-you')).length;
-  btn.hidden = hiddenRows === 0; if (hiddenRows === 0) { panel.classList.add('is-collapsed'); btn.setAttribute('aria-expanded', 'false'); }
-  if (panel.classList.contains('is-collapsed')) btn.textContent = `View more (${hiddenRows})`;
-}
-
 function toEntries(rows: readonly LeaderboardRow[]): LeaderboardEntry[] {
   return rows.map((r) => ({ id: `${r.rank}:${r.pseudonym}`, rank: r.rank, pseudonym: r.pseudonym, score: r.score, correct: r.correct, items: r.completed }));
 }

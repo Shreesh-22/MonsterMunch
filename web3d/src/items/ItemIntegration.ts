@@ -153,6 +153,7 @@ export class ItemIntegration {
     return {status,rows,mine};
   }
   private globalRefresh=0;
+  private loadedRows=25;
   /** Upload anything pending, then fetch the global top 10 (+ this round's row if it is further down). */
   private wakeLeaderboard=()=>{if(!document.hidden)void this.updates.tick().catch(()=>{});};
   private async refreshGlobal(target:'results'|'menu',localId?:string,background=false):Promise<void>{
@@ -168,7 +169,7 @@ export class ItemIntegration {
     try{await this.global.flush(!background);}catch{/* stays queued */}
     const entryId=localId?this.global.record(localId)?.entryId:undefined;
     let view:GlobalBoardView;
-    try{view=this.globalView(localId,'ready',await this.global.top(10,entryId));}
+    try{const page=await this.global.ranked(this.loadedRows,entryId);view=this.globalView(localId,'ready',page.rows);view.total=page.total;view.hasMore=page.rows.length<page.total;view.onLoadMore=()=>{if(this.refreshFlight)return;this.loadedRows+=25;void this.refreshGlobal(target,localId,true);};if(view.mine&&page.own){view.mine.displayName=page.own.displayName;view.mine.rank=page.own.rank;}}
     catch{view=this.globalView(localId,'error',[]);}
     if(ticket===this.globalRefresh)this.ui.setGlobalBoard(target,view);
   }

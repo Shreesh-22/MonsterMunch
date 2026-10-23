@@ -11,6 +11,7 @@ export interface LeaderboardProps {
   /** Max rows shown; the current player is always appended if outside the cut. */
   limit?: number;
   presorted?: boolean;
+  total?:number;hasMore?:boolean;onLoadMore?:()=>void;
   emptyText?: string;
   /** Render as a full-screen overlay (true) or an inline panel (false). */
   asScreen?: boolean;
@@ -22,7 +23,7 @@ export interface LeaderboardProps {
 
 /** Game-style local leaderboard. */
 export class Leaderboard extends UIComponent<LeaderboardProps> {
-  private els!: { title: HTMLElement; list: HTMLElement; foot: HTMLElement; panel: HTMLElement };
+  private els!: { title: HTMLElement; list: HTMLElement; foot: HTMLElement; panel: HTMLElement; count:HTMLElement;table:HTMLElement };
 
   constructor(props: LeaderboardProps) {
     super({ limit: 10, asScreen: true, ...props }, 'mm-ui');
@@ -34,15 +35,17 @@ export class Leaderboard extends UIComponent<LeaderboardProps> {
       h('span', {}, 'Rank'), h('span', {}, 'Player'), h('span', {}, 'Score'), h('span', {}, 'Correct'), h('span', {}, 'Items'));
     const list = h('ol', { class: 'mm-lb__list' });
     const foot = h('div', { class: 'mm-lb__foot' });
+    const table=h('div',{class:'mm-lb__table',tabindex:'0',role:'region','aria-label':'Complete ranked leaderboard'},cols,list);
+    const count=h('p',{class:'mm-lb__count','aria-live':'polite'});
     const panel = h('section', { class: 'mm-panel mm-lb mm-anim-pop', 'aria-labelledby': 'mm-lb-title' },
-      h('div', { class: 'mm-lb__head' }, title), cols, list, foot);
+      h('div', { class: 'mm-lb__head' }, title), table, count, foot);
     title.id = 'mm-lb-title';
     this.root.append(panel);
-    this.els = { title, list, foot, panel };
+    this.els = { title, list, foot, panel, count, table };
   }
 
   protected render() {
-    const p = this.props, e = this.els;
+    const p = this.props, e = this.els, scrollTop=e.table.scrollTop;
     this.root.classList.add('mm-ui'); this.root.classList.toggle('mm-screen', !!p.asScreen);   // keep classes added by the host (e.g. mm-results__board)
     e.title.innerHTML = `${icon('trophy')}<span>${esc(p.title ?? "THIS DEVICE'S LEADERBOARD")}</span>`;
 
@@ -57,16 +60,20 @@ export class Leaderboard extends UIComponent<LeaderboardProps> {
     } else {
       e.list.innerHTML = rows.map(({ en, rank }, i) => {
         const you = en.id === p.currentPlayerId;
-        return `<li class="mm-lb__row${you ? ' is-you' : ''}" data-rank="${rank}" style="--i:${i}"${you ? ' aria-current="true"' : ''}>` +
+        return `<li class="mm-lb__row${you ? ' is-you' : ''}" data-rank="${rank}" style="--i:${Math.min(i,12)}"${you ? ' aria-current="true"' : ''}>` +
           `<span class="mm-lb__rank">${rank}</span>` +
-          `<span class="mm-lb__name"><span style="overflow:hidden;text-overflow:ellipsis">${esc(en.pseudonym)}</span>${you ? '<span class="mm-lb__you">YOU</span>' : ''}</span>` +
+          `<span class="mm-lb__name" title="${esc(en.pseudonym)}"><span style="overflow:hidden;text-overflow:ellipsis">${esc(en.pseudonym)}</span>${you ? '<span class="mm-lb__you">YOU</span>' : ''}</span>` +
           `<span class="mm-lb__score">${esc(en.score.toLocaleString())}</span>` +
           `<span class="mm-lb__num" aria-label="${en.correct} correct">${esc(en.correct)}</span>` +
           `<span class="mm-lb__num" aria-label="${en.items} items">${esc(en.items)}</span></li>`;
       }).join('');
     }
 
+    e.table.scrollTop=scrollTop;
+    e.count.textContent=p.total===undefined?'':`Showing ${rows.length} of ${p.total} ranked players`;
+    e.count.hidden=p.total===undefined;
     e.foot.replaceChildren();
+    if(p.hasMore&&p.onLoadMore){const more=h('button',{class:'mm-btn mm-btn--ghost mm-btn--sm mm-lb__load',type:'button'},'Load more players');more.addEventListener('click',()=>{more.disabled=true;p.onLoadMore?.();});e.foot.append(more);}
     if (p.onPlayAgain) {
       const b = h('button', { class: 'mm-btn', type: 'button', html: `${icon('replay')}<span>${esc(p.playAgainLabel ?? 'Play Again')}</span>` });
       b.addEventListener('click', () => p.onPlayAgain?.());
