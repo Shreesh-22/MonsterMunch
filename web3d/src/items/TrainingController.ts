@@ -19,7 +19,7 @@ export const FEATURE_LABELS: Record<keyof ItemFeatures, { label: string; icon: s
 };
 
 /** New adventures: a saved shuffle of the 37 eligible training IDs, without replacement.
- * Each item receives 15 foreground-active seconds; a timeout ends training from actual answers only.
+ * The entire lab receives 15 foreground-active seconds; a timeout ends training from actual answers only.
  * Legacy saves retain their existing whole-lab timing and sequence for faithful recovery.
  */
 export class TrainingController {
@@ -110,7 +110,7 @@ export class TrainingController {
     // wait for an answer that is being saved right now, so it is counted
     for (let i = 0; i < 50 && this.busy; i++) await new Promise((r) => setTimeout(r, 20));
     if (!this.record!.responses.length) {
-      if(this.perItem){this.stopClock();this.record=this.store.completeTraining(this.sessionId!,'time');this.ui.setTrainingCompletion({exampleCount:0,completed:false});this.ui.notify('Time’s up — no answers were saved. Press Escape and return to the main menu to start a new adventure.', 'warning');return;}
+      if(this.record?.itemSequence){this.stopClock();this.record=this.store.completeTraining(this.sessionId!,'time');this.ui.setTrainingCompletion({exampleCount:0,completed:false});this.ui.notify('Time’s up — no answers were saved. Press Escape and return to the main menu to start a new adventure.', 'warning');return;}
       this.retryEmpty(); return;
     }
     await this.finish('time');
@@ -132,7 +132,7 @@ export class TrainingController {
       const base=selectUniqueTrainingPool(this.truth,available,sessionId);
       if(!base.length){this.ui.notify('No training items are available. Return to the main menu.', 'warning');return;}
       this.baseBySession.set(sessionId,base);
-      record=this.store.startTraining(sessionId,[base[0]],UNIQUE_TRAINING_STRATEGY,{timeLimitSeconds:TRAINING_ITEM_TIME_LIMIT_SECONDS,baseCount:base.length,timingMode:'per-item',itemSequence:base});
+      record=this.store.startTraining(sessionId,[base[0]],UNIQUE_TRAINING_STRATEGY,{timeLimitSeconds:TRAINING_ITEM_TIME_LIMIT_SECONDS,baseCount:base.length,timingMode:'session',itemSequence:base});
     }
     this.record = record;
     if (record.timeLimitSeconds !== undefined) {
@@ -140,7 +140,7 @@ export class TrainingController {
       this.waitingForFirst = false;
       void this.assets.preload(this.base(sessionId));
       if (record.completed) {
-        if(this.perItem&&!record.responses.length){this.show(Math.max(0,record.order.length-1));this.ui.setTrainingTime(0);this.ui.notify('This training attempt ended without answers. Press Escape and return to the main menu to start a new adventure.','warning');return;}
+        if(record.itemSequence&&!record.responses.length){this.show(Math.max(0,record.order.length-1));this.ui.setTrainingTime(0);this.ui.notify('This training attempt ended without answers. Press Escape and return to the main menu to start a new adventure.','warning');return;}
         await this.finish(); return;
       }
       if (this.active >= record.timeLimitSeconds) { this.index = record.responses.length; await this.expire(); return; }   // refreshed after time ran out
@@ -156,7 +156,7 @@ export class TrainingController {
   private readonly baseBySession = new Map<string, ItemId[]>();
   /** The session's first-pass set (recomputed deterministically after a reload). */
   private base(sessionId: string): ItemId[] {
-    if(this.record?.timingMode==='per-item'&&this.record.itemSequence)return [...this.record.itemSequence];
+    if(this.record?.itemSequence)return [...this.record.itemSequence];
     let b = this.baseBySession.get(sessionId);
     if (!b) {   // sessions keep the selection they started with (older timed sessions used simple-v2)
       const available = new Set(this.catalog.ids);
@@ -166,7 +166,7 @@ export class TrainingController {
     return b;
   }
   private show(index: number, instruction?: string): void {
-    if (this.timed && this.record!.order.length <= index) this.record = this.store.appendTrainingItem(this.sessionId!, this.perItem?this.base(this.sessionId!)[index]:timedTrainingItem(this.base(this.sessionId!), index, this.sessionId!), index);
+    if (this.timed && this.record!.order.length <= index) this.record = this.store.appendTrainingItem(this.sessionId!, this.record!.itemSequence?this.base(this.sessionId!)[index]:timedTrainingItem(this.base(this.sessionId!), index, this.sessionId!), index);
     const record = this.record!; this.index = index; this.shownPerf = typeof performance !== 'undefined' ? performance.now() : 0;
     const id = record.order[index]; const item = this.catalog.get(id)!;
     const token = ++this.renderToken;

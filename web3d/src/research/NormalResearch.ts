@@ -19,13 +19,24 @@ export class NormalResearch {
  }
  private renew():Promise<void>{if(this.work)return this.work;this.work=this.refresh().finally(()=>{this.work=null;if(this.rerun){this.rerun=false;void this.renew();}});return this.work;}
  private async refresh(){if(!this.enabled)return;
-  try{for(const entry of Object.values(this.entries())){
-   if(entry.expiresAt&&entry.expiresAt>Date.now()+6*60_000)continue;
-   const base=String(import.meta.env.VITE_SUPABASE_URL??'').replace(/\/+$/,''),response=await fetch(base+'/functions/v1/mmc-research-ingest/enroll',{method:'POST',headers:{apikey:import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY??'','Content-Type':'application/json'},body:JSON.stringify({sessionId:entry.sessionId,enrollmentKey:entry.enrollmentKey}),credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(8000)});
-   this.lastHttpStatus=response.status;if(!response.ok)throw Error('enrollment_unavailable');const d=await response.json();if(d.sessionId!==entry.sessionId||typeof d.capability!=='string'||!Number.isFinite(d.expiresAt))throw Error('invalid_enrollment');
-   this.sync.acceptAutomaticSession(entry.sessionId,d.capability);const entries=this.entries();entries[entry.sessionId]={...entry,expiresAt:d.expiresAt};localStorage.setItem(KEY,JSON.stringify(entries));
-  }this.blocked=false;this.sync.online();}
-  catch{if(!this.blocked){this.blocked=true;this.warn('Background saving is waiting for a connection. Your records remain on this computer and retry automatically.');}}
+  let latestFailed=false,latestStatus:number|null=null;
+  try{
+   // Old, revoked sessions may still have local retries after a research reset. They must never
+   // prevent a newly started adventure from enrolling, and their records stay untouched.
+   const entriesByAge=Object.values(this.entries()).sort((a,b)=>b.createdAt-a.createdAt);
+   for(const entry of entriesByAge){
+    if(entry.expiresAt&&entry.expiresAt>Date.now()+6*60_000)continue;
+    try{
+     const base=String(import.meta.env.VITE_SUPABASE_URL??'').replace(/\/+$/,''),response=await fetch(base+'/functions/v1/mmc-research-ingest/enroll',{method:'POST',headers:{apikey:import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY??'','Content-Type':'application/json'},body:JSON.stringify({sessionId:entry.sessionId,enrollmentKey:entry.enrollmentKey}),credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(8000)});
+     if(entry===entriesByAge[0])latestStatus=response.status;if(!response.ok)throw Error('enrollment_unavailable');const d=await response.json();if(d.sessionId!==entry.sessionId||typeof d.capability!=='string'||!Number.isFinite(d.expiresAt))throw Error('invalid_enrollment');
+     this.sync.acceptAutomaticSession(entry.sessionId,d.capability);const entries=this.entries();entries[entry.sessionId]={...entry,expiresAt:d.expiresAt};localStorage.setItem(KEY,JSON.stringify(entries));
+    }catch{if(entry===entriesByAge[0])latestFailed=true;}
+   }
+   this.sync.online();
+  }catch{latestFailed=true;}
+  if(latestStatus!==null)this.lastHttpStatus=latestStatus;
+  const wasBlocked=this.blocked;this.blocked=latestFailed;
+  if(latestFailed&&!wasBlocked)this.warn('Background saving is waiting for a connection. Your records remain on this computer and retry automatically.');
  }
  diagnostics(){return {enabled:this.enabled,state:!this.enabled?'collection_disabled':this.blocked?'automatic_retry_pending':'automatic_ready',lastHttpStatus:this.lastHttpStatus};}
 }

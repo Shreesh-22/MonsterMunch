@@ -71,7 +71,8 @@ export class GlobalLeaderboard {
     const displayName = generatedDisplayName(submissionKey);
     const v = validateSubmission({ displayName, score: r.score, correct: r.correct, wrong: r.wrong, items: r.items, durationSeconds: Math.round(r.durationSeconds), submissionKey });
     if (!v.ok) return null;
-    const rec: QueuedResult = { localEntryId, submissionKey, payload: v.value, state: 'pending', attempts: 0, createdAt: new Date(this.now()).toISOString() };
+    const needsResearchLink=String((import.meta.env??{}).VITE_RESEARCH_SYNC??'')==='true'&&/^[0-9a-f-]{36}#\d+$/i.test(localEntryId);
+    const rec: QueuedResult = { localEntryId, submissionKey, payload: v.value, state: 'pending', attempts: 0, createdAt: new Date(this.now()).toISOString(), sessionLinkRequired:needsResearchLink };
     const permission=readDisplayPermission(this.storage);if(permission){rec.displayPermission=permission;rec.nameStatus='pending';}
     q.push(rec); return this.write(q)?rec:null;
   }
@@ -103,16 +104,13 @@ export class GlobalLeaderboard {
       // Replace names in any older pending queue before sending. No identifying name is sent in the leaderboard request.
       const payload = { ...rec.payload, displayName: generatedDisplayName(rec.submissionKey) };
       this.update(rec.localEntryId, { payload });
-      // Private research association is optional; ignore old persisted required-link flags.
+      // New research rounds wait for their private session link. Otherwise a score submitted
+      // before research sync cannot later publish the approved name for that UUID.
       let link:ReturnType<NonNullable<typeof this.sessionLink>>;
       try{link=this.sessionLink?.(rec.localEntryId);}catch{link=undefined;}
+      if(rec.sessionLinkRequired&&!link){this.update(rec.localEntryId,{reason:'research_pending'});return;}
       const body=link?{...payload,sessionId:link.sessionId,round:link.round}:payload;
-      let res = await this.request(`${this.config.url}/functions/v1/mmc-leaderboard-submit`, body,link?.capability,rec.displayPermission);
-      if(link&&[401,403,503].includes(res.status)){
-        const failure=await res.clone().json().catch(()=>null) as {error?:string}|null;
-        if(failure?.error==='session_not_authorized'||failure?.error==='session_not_synced')
-          res=await this.request(`${this.config.url}/functions/v1/mmc-leaderboard-submit`,payload,undefined,rec.displayPermission);
-      }
+      const res = await this.request(`${this.config.url}/functions/v1/mmc-leaderboard-submit`, body,link?.capability,rec.displayPermission);
       if (res.status === 200 || res.status === 201) {
         const body = await res.json() as { entryId?: string; rank?: number; nameStatus?:'pending'|'published'|'ineligible' };
         if (typeof body.entryId==='string'&&body.entryId.length>0&&typeof body.rank==='number'&&Number.isSafeInteger(body.rank)&&body.rank>0) this.update(rec.localEntryId, { state: 'submitted', entryId: body.entryId, rank: body.rank, reason: undefined, ...(rec.displayPermission?{nameStatus:body.nameStatus==='published'||body.nameStatus==='ineligible'?body.nameStatus:'pending'}:{}) });

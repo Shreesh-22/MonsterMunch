@@ -44,15 +44,15 @@ export class ItemSessionStore {
 
   /** Start training. With `timeLimitSeconds` the lab is timed: `order` holds only the first item, later items are
    *  appended one at a time as they are shown (see appendTrainingItem), so the plan is exactly what was presented. */
-  startTraining(sessionId: string, order: ItemId[], strategy: string, timed?: { timeLimitSeconds: number; baseCount: number; timingMode?: 'per-item'; itemSequence?: ItemId[] }): TrainingRecord {
-    const record=this.update(sessionId, (s) => { s.training = { order: [...order], selectionStrategy: strategy, responses: [], completed: false, startedAt: new Date().toISOString(), ...(timed ? { timeLimitSeconds: timed.timeLimitSeconds, activeSeconds: 0, baseCount: timed.baseCount, ...(timed.timingMode?{timingMode:timed.timingMode,itemSequence:[...timed.itemSequence!],itemActiveSeconds:0}:{}) } : {}) }; }).training!;
-    this.research?.record(sessionId,'training_started',{at:record.startedAt,metadata:{count:timed?timed.baseCount:order.length,strategy,...(timed?{timeLimitSeconds:timed.timeLimitSeconds,timed:true,...(timed.timingMode?{timeLimitScope:'item',withoutReplacement:true}:{})}:{})},dedupeKey:'training_started:'+record.startedAt});return record;
+  startTraining(sessionId: string, order: ItemId[], strategy: string, timed?: { timeLimitSeconds: number; baseCount: number; timingMode?: 'per-item' | 'session'; itemSequence?: ItemId[] }): TrainingRecord {
+    const record=this.update(sessionId, (s) => { s.training = { order: [...order], selectionStrategy: strategy, responses: [], completed: false, startedAt: new Date().toISOString(), ...(timed ? { timeLimitSeconds: timed.timeLimitSeconds, activeSeconds: 0, baseCount: timed.baseCount, ...(timed.timingMode?{timingMode:timed.timingMode,itemSequence:[...timed.itemSequence!],...(timed.timingMode==='per-item'?{itemActiveSeconds:0}:{})}:{}) } : {}) }; }).training!;
+    this.research?.record(sessionId,'training_started',{at:record.startedAt,metadata:{count:timed?timed.baseCount:order.length,strategy,...(timed?{timeLimitSeconds:timed.timeLimitSeconds,timed:true,...(timed.timingMode?{timeLimitScope:timed.timingMode==='per-item'?'item':'session',withoutReplacement:true}:{})}:{})},dedupeKey:'training_started:'+record.startedAt});return record;
   }
   /** Add the next presented item; per-item sessions enforce the saved sequence without repeats. */
   appendTrainingItem(sessionId: string, itemId: ItemId, expectedLength: number): TrainingRecord {
     return this.update(sessionId, (s) => {
       const t = s.training; if (!t || t.completed) throw new Error('Training is not active.');
-      if(t.timingMode==='per-item'&&(t.itemSequence?.[expectedLength]!==itemId||(t.order.length===expectedLength&&t.order.includes(itemId))))throw new Error('Training item is repeated or outside the saved sequence.');
+      if(t.itemSequence&&(t.itemSequence[expectedLength]!==itemId||(t.order.length===expectedLength&&t.order.includes(itemId))))throw new Error('Training item is repeated or outside the saved sequence.');
       if (t.order.length === expectedLength) t.order.push(itemId);   // idempotent: a second call for the same slot does nothing
     }).training!;
   }
@@ -91,7 +91,7 @@ export class ItemSessionStore {
   completeTraining(sessionId: string, endReason?: 'time' | 'all-items'): TrainingRecord {
     const record=this.update(sessionId, (s) => { if (s.training) { s.training.completed = true; s.training.completedAt ??= new Date().toISOString(); if (endReason) s.training.endReason ??= endReason; if (endReason === 'time' && s.training.timeLimitSeconds !== undefined) {if(s.training.timingMode==='per-item')s.training.itemActiveSeconds=s.training.timeLimitSeconds;else s.training.activeSeconds=s.training.timeLimitSeconds;} } }).training!;
     const distinct = new Set(record.responses.map((r) => r.itemId)).size;
-    this.research?.record(sessionId,'training_completed',{metadata:{count:record.responses.length,distinctItems:distinct,repeatResponses:record.responses.length-distinct,modelExamples:distinct,...(record.timeLimitSeconds!==undefined?{timeLimitSeconds:record.timeLimitSeconds,activeSeconds:record.activeSeconds??null,...(record.timingMode?{timeLimitScope:'item',itemActiveSeconds:record.itemActiveSeconds??null}:{}),endReason:record.endReason??null}:{})},dedupeKey:'training_completed'});return record;
+    this.research?.record(sessionId,'training_completed',{metadata:{count:record.responses.length,distinctItems:distinct,repeatResponses:record.responses.length-distinct,modelExamples:distinct,...(record.timeLimitSeconds!==undefined?{timeLimitSeconds:record.timeLimitSeconds,activeSeconds:record.activeSeconds??null,...(record.timingMode?{timeLimitScope:record.timingMode==='per-item'?'item':'session',...(record.timingMode==='per-item'?{itemActiveSeconds:record.itemActiveSeconds??null}:{})}:{}),endReason:record.endReason??null}:{})},dedupeKey:'training_completed'});return record;
   }
 
   logEncounter(sessionId: string, entry: EncounterLogEntry): number {
